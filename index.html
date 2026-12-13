@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply chain monitor</title>
+<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, rotating news headlines on ports, freight, fuel, trade and drug supply, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04140d;--panel:#0a2117;--line:#17382a;--ink:#e8f3ee;--mute:#8fb3a3;--em:#00a86b;--pink:#ffd6e0;--red:#ff6b7f;--amb:#ffc857;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.app{display:grid;grid-template-rows:auto auto 1fr auto;height:100vh;gap:10px;padding:12px 16px}
+header{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h1 small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:4px;letter-spacing:0}
+.clocks{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.clock b{display:block;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.clock span{font-size:13px;color:var(--mute)}
+.clock.home b{color:var(--em)}
+.wx{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:10px;padding:8px 14px}
+.wx b{font-size:28px}
+.wx div{font-size:13px;color:var(--mute)}
+.tape{min-height:46px;background:var(--panel);border-radius:10px;overflow:hidden}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1.05fr);gap:12px;min-height:0}
+.col{display:grid;gap:12px;min-height:0}
+.c1{grid-template-rows:minmax(0,1fr) auto}
+.c2{grid-template-rows:minmax(0,1fr) 190px}
+.c3{grid-template-rows:minmax(0,1fr) minmax(0,.55fr) auto}
+.tvb .tabs{flex-wrap:nowrap;overflow-x:auto}.tvb .tabs button{padding:3px 9px;font-size:13px;flex:none}
+.tvf{aspect-ratio:16/9;display:flex}.tvf iframe{height:100%}
+section{background:var(--panel);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+h2{font-size:17px;margin:0 0 8px;font-weight:800;display:flex;align-items:baseline;gap:8px}
+h2 em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-left:auto}
+.body{overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+.item{padding:7px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item h3{margin:0;font-size:15px;font-weight:700;display:flex;gap:8px;align-items:baseline}
+.item p{margin:2px 0 0;color:#cfe3da;font-size:14px}
+.tag{font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.hi{background:var(--red);color:#2a0008}.md{background:var(--amb);color:#2b1d00}.lo{background:var(--em);color:#00200f}
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dt{background:var(--bg);border-radius:8px;padding:8px}
+.dt b{font-size:24px;font-weight:800;color:var(--pink);display:block;line-height:1.05}
+.dt span{font-size:13px;color:var(--mute);display:block}
+.dt.past b{color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{min-height:32px;padding:4px 12px;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--em);color:#00200f;border-color:var(--em);font-weight:700}
+.news .item h3{font-weight:600;font-size:16px}
+.news .meta{font-size:13px;color:var(--mute)}
+.charts{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:12px}
+.charts>div{background:var(--panel);border-radius:12px;overflow:hidden}
+.ppl{padding:10px 12px;display:flex;flex-direction:column}.ppl h2{font-size:15px;margin:0 0 2px}.ppl .q{flex:1;min-height:0;overflow:hidden}.ppl .src{margin-top:2px}
+.sh .item h3{justify-content:space-between}
+.sum{display:flex;gap:16px;margin-bottom:6px}
+.sum b{font-size:28px;font-weight:800;color:var(--pink);display:block;line-height:1}
+.sum span{font-size:13px;color:var(--mute)}
+iframe{border:0;width:100%;flex:1;border-radius:8px;min-height:0}
+footer{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
+footer .sp{margin-left:auto}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:560px;width:92vw}
+dialog::backdrop{background:#000a}
+textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+@media (max-width:1200px){.app{height:auto}main{grid-template-columns:1fr}.col{grid-template-rows:none!important}section{max-height:none}.c2>section{height:70vh}.c3 section:last-child{height:360px}.charts{grid-template-columns:1fr;height:auto}.charts>div{height:170px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Supply chain monitor<small>Piramal Critical Care · US</small></h1>
+  <div class="wx" id="wx" title="Open-Meteo forecast for Bethlehem, PA, updated hourly"><b>--°</b><div>Bethlehem weather loading</div></div>
+  <div class="clocks" id="clocks"></div>
+</header>
+
+<div class="tape" id="tape"></div>
+
+<main>
+  <div class="col c1">
+    <section>
+      <h2>Situation brief <em id="briefDate"></em></h2>
+      <div class="body" id="brief"></div>
+      <div class="src">Researched by Claude from Drewry, Xeneta, Flexport, Maersk, EIA, Mansfield, USTR and NRF reports. Not live; refresh on request.</div>
+    </section>
+    <section>
+      <h2>Key dates <em>days to go</em></h2>
+      <div class="dates" id="dates"></div>
+    </section>
+  </div>
+
+  <div class="col c2">
+    <section class="news">
+      <h2>Live headlines <em id="newsUp">loading</em></h2>
+      <div class="tabs" id="tabs" role="toolbar" aria-label="Headline topics"></div>
+      <div class="body" id="news"></div>
+      <div class="src">Google News and industry RSS feeds, refreshed every 15 minutes. Topics rotate every 45 seconds.</div>
+    </section>
+    <div class="charts" id="charts"></div>
+  </div>
+
+  <div class="col c3">
+    <section class="sh">
+      <h2>FDA drug shortages <em id="fdaUp">loading</em></h2>
+      <div class="sum" id="fdaSum"></div>
+      <div class="body" id="fda"></div>
+      <div class="src">openFDA drug shortages API, refreshed every 6 hours. <button id="editWatch" style="min-height:28px;padding:2px 10px;font-size:13px">Edit watchlist</button></div>
+    </section>
+    <section>
+      <h2>Weather alerts <em id="nwsUp">loading</em></h2>
+      <div class="body" id="nws"></div>
+      <div class="src">National Weather Service: Bethlehem area, plus severe alerts in PA, NJ, NY, DE, MD.</div>
+    </section>
+    <section class="tvb">
+      <h2>Live TV <em id="tvNote">muted · click the video for sound</em></h2>
+      <div class="tabs" id="tvTabs" role="toolbar" aria-label="Live channels"></div>
+      <div class="tvf"><iframe id="tv" title="Live TV" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="src" id="tvSrc"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span id="status">Starting up</span>
+  <span class="sp">Page reloads itself every 6 hours. Press F11 for full screen.</span>
+  <button id="diag">Check feeds</button>
+  <button id="fs">Full screen</button>
+</footer>
+</div>
+
+<dialog id="dlg">
+  <h2>FDA shortage watchlist</h2>
+  <p class="empty">Drug names to track, separated by commas. Saved in this browser only.</p>
+  <textarea id="watchTxt" aria-label="Watchlist"></textarea>
+  <p style="display:flex;gap:8px;justify-content:flex-end"><button id="cancelW">Cancel</button><button id="saveW" style="background:var(--em);color:#00200f;font-weight:700">Save</button></p>
+</dialog>
+<dialog id="dlg2"><h2>Feed check</h2><div id="diagOut" class="body" style="max-height:60vh"></div><p style="display:flex;justify-content:flex-end"><button id="closeD">Close</button></p></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?esc(u):'#';
+const tfetch=(u,o={},ms=12000)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
+const hm=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const ago=d=>{const m=Math.round((Date.now()-d)/60000);return m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
+const stat={};
+const setStat=(k,v)=>{stat[k]=v;$('status').textContent=Object.entries(stat).map(([a,b])=>a+': '+b).join(' · ')};
+
+/* ---------- Clocks ---------- */
+const ZONES=[['Bethlehem','America/New_York',1],['US Central','America/Chicago'],['Mumbai','Asia/Kolkata'],['London','Europe/London'],['Shanghai','Asia/Shanghai']];
+function clocks(){
+  const now=new Date();
+  $('clocks').innerHTML=ZONES.map(([n,z,h])=>`<div class="clock${h?' home':''}"><b>${now.toLocaleTimeString('en-US',{timeZone:z,hour:'numeric',minute:'2-digit'})}</b><span>${n} · ${now.toLocaleDateString('en-US',{timeZone:z,weekday:'short'})}</span></div>`).join('');
+}
+clocks();setInterval(clocks,15000);
+
+/* ---------- Situation brief (curated, dated) ---------- */
+const BRIEF_DATE='Dec 13, 2026';
+const BRIEF=[
+ ['hi','Ocean transit times','China to US transits averaged 44.4 days in November, the longest since Aug 2022 and 11 days slower than a year ago (Flexport). Build buffer into Asia-origin API and component lead times.'],
+ ['hi','Tariffs: Section 301 proposal','USTR proposed tariffs of about 10 to 35% on 14 economies including India, China, the EU and Japan (up to 40% for China). Comments close Dec 30. Section 232 pharma tariffs still exempt generics and their ingredients. The US-China tariff truce expires in under a month.'],
+ ['md','Red Sea and Suez reopening','Maersk and Hapag-Lloyd are moving Gemini Asia-Europe services back through Suez from late December to Jan 14. Bab el-Mandeb transits hit 1,380 in November, highest since 2023. Expect short-term bunching and congestion at European ports.'],
+ ['md','North Europe and UK port congestion','Felixstowe berthing delays averaged 32 hours (rated congested); London Gateway and Southampton also hit, with winter weather in Biscay and the North Atlantic adding delays. Relevant for UK-origin shipments.'],
+ ['md','US import surge','NRF forecasts December US imports of 2.32M TEU, up 15.5% year on year, as retailers front-load ahead of possible tariffs. Claude\'s read: watch East Coast drayage and warehouse capacity.'],
+ ['lo','Fuel easing','Brent fell to about $84 and WTI to about $77 on Dec 11, down roughly 7.5% on the week as Iran conflict risk eased. US diesel averaged $5.29/gal on Dec 8 (EIA), down 19 cents and the sixth straight weekly drop.'],
+ ['lo','Freight rates','Drewry World Container Index rose 1% to $4,358 per 40ft on Dec 10, after a 7% jump the week before. Air freight Far East to North America about $10.33/kg.'],
+ ['md','Sanctions and export controls','EU 22nd Russia sanctions package could be adopted Dec 14. BIS added seven Malaysia, Singapore and Thailand firms to the Entity List; the savings clause for earlier shipments ends about Dec 23.'],
+ ['md','Cargo theft','Overhaul reports US cargo theft down 8% in Q3, but the share happening at truck stops tripled. Worth a reminder to carriers moving controlled substances.']
+];
+$('briefDate').textContent='as of '+BRIEF_DATE;
+const LBL={hi:'High',md:'Watch',lo:'Easing'};
+$('brief').innerHTML=BRIEF.map(([s,t,p])=>`<div class="item"><h3><span class="tag ${s}">${LBL[s]}</span>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
+
+const DATES=[['2026-12-14','EU 22nd Russia sanctions package vote'],['2026-12-20','First Maersk AE3 sailing via Suez (Shanghai)'],['2026-12-23','BIS Entity List savings clause ends'],['2026-12-30','USTR Section 301 comment deadline'],['2026-12-30','EU Deforestation Regulation applies'],['2027-01-14','Maersk AE1 returns to Suez']];
+function dates(){
+  const t=new Date();t.setHours(0,0,0,0);
+  $('dates').innerHTML=DATES.map(([d,l])=>{const [y,m,dd]=d.split('-').map(Number);const n=Math.round((new Date(y,m-1,dd)-t)/864e5);
+    return `<div class="dt${n<0?' past':''}"><b>${n<0?'Done':n===0?'Today':n+'d'}</b><span>${new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><span>${esc(l)}</span></div>`}).join('');
+}
+dates();setInterval(dates,3600e3);
+
+/* ---------- Weather (Open-Meteo) ---------- */
+const WMO=c=>c===0?'Clear':c<=3?'Partly cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Thunderstorms';
+async function weather(){
+  try{
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=40.6259&longitude=-75.3705&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=3');
+    const j=await r.json();const c=j.current,d=j.daily;
+    const days=d.time.slice(1).map((t,i)=>{const [y,m,dd]=t.split('-').map(Number);return `${new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'short'})} ${Math.round(d.temperature_2m_max[i+1])}°/${Math.round(d.temperature_2m_min[i+1])}° ${WMO(d.weather_code[i+1])}`}).join('<br>');
+    $('wx').innerHTML=`<b>${Math.round(c.temperature_2m)}°F</b><div>${esc(WMO(c.weather_code))}, wind ${Math.round(c.wind_speed_10m)} mph<br>${days}<br>Updated ${hm(new Date())}, next in 1 hour</div>`;
+    setStat('Weather',hm(new Date()));
+  }catch(e){setStat('Weather','offline')}
+}
+weather();setInterval(weather,60*60e3);
+
+/* ---------- NWS alerts ---------- */
+async function nws(){
+  const get=u=>tfetch(u).then(r=>r.json()).then(j=>j.features||[]).catch(()=>null);
+  const [loc,reg]=await Promise.all([get('https://api.weather.gov/alerts/active?point=40.6259,-75.3705'),get('https://api.weather.gov/alerts/active?area=PA,NJ,NY,DE,MD&severity=Severe,Extreme')]);
+  if(!loc&&!reg){$('nws').innerHTML='<div class="empty">Could not reach the National Weather Service.</div>';$('nwsUp').textContent='offline';return}
+  const seen=new Set(),all=[];
+  for(const [f,local] of [...(loc||[]).map(f=>[f,1]),...(reg||[]).map(f=>[f,0])]){const p=f.properties;if(seen.has(p.id))continue;seen.add(p.id);all.push({...p,local})}
+  $('nws').innerHTML=all.length?all.slice(0,12).map(p=>`<div class="item"><h3><span class="tag ${/Extreme|Severe/.test(p.severity)?'hi':'md'}">${p.local?'Local':esc(p.severity)}</span>${esc(p.event)}</h3><p>${esc((p.areaDesc||'').slice(0,140))}${p.ends||p.expires?' · until '+esc(new Date(p.ends||p.expires).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})):''}</p></div>`).join(''):'<div class="empty">No active alerts for Bethlehem and no severe alerts in the region.</div>';
+  $('nwsUp').textContent='updated '+hm(new Date());
+}
+nws();setInterval(nws,10*60e3);
+
+/* ---------- FDA drug shortages ---------- */
+const DEF_WATCH='sevoflurane, isoflurane, desflurane, baclofen, propofol, fentanyl, rocuronium, vecuronium, midazolam, sodium bicarbonate';
+let watch;try{watch=localStorage.getItem('scd.watch')||DEF_WATCH}catch(e){watch=DEF_WATCH}
+const pd=s=>{if(!s)return 0;const m=String(s).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return new Date(+m[3],m[1]-1,+m[2]).getTime();const n=String(s).match(/^(\d{4})-?(\d{2})-?(\d{2})/);return n?new Date(+n[1],n[2]-1,+n[3]).getTime():0};
+async function fda(){
+  try{
+    let recs=[],skip=0,total=1;
+    while(skip<total&&skip<3000){
+      const r=await fetch(`https://api.fda.gov/drug/shortages.json?search=status:%22Current%22&limit=1000&skip=${skip}`);
+      const j=await r.json();if(!j.results)break;total=j.meta.results.total;recs=recs.concat(j.results);skip+=1000;
+    }
+    const g={};
+    for(const x of recs){const n=(x.generic_name||x.openfda?.generic_name?.[0]||x.proprietary_name||'Unknown').trim();const k=n.toLowerCase();
+      (g[k]=g[k]||{name:n,n:0,last:0,reason:'',avail:'',co:new Set()});g[k].n++;const t=pd(x.update_date);if(t>=g[k].last){g[k].last=t;g[k].reason=x.shortage_reason||g[k].reason;g[k].avail=x.availability||g[k].avail}if(x.company_name)g[k].co.add(x.company_name)}
+    const groups=Object.values(g);
+    const terms=watch.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+    const hits=terms.map(t=>({t,m:groups.filter(x=>x.name.toLowerCase().includes(t))}));
+    const recent=groups.filter(x=>x.last).sort((a,b)=>b.last-a.last).slice(0,8);
+    const wk=Date.now()-7*864e5;
+    $('fdaSum').innerHTML=`<div><b>${groups.length}</b><span>drugs in current shortage</span></div><div><b>${hits.filter(h=>h.m.length).length}/${terms.length}</b><span>on your watchlist</span></div><div><b>${groups.filter(x=>x.last>=wk).length}</b><span>updated in 7 days</span></div>`;
+    const row=(x,tag,cls)=>`<div class="item"><h3><span>${esc(x.name)}</span><span class="tag ${cls}">${tag}</span></h3><p>${x.last?'Updated '+new Date(x.last).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' · ':''}${esc([...x.co].slice(0,2).join(', '))}${x.reason?' · '+esc(x.reason):''}</p></div>`;
+    $('fda').innerHTML='<div class="empty" style="color:var(--pink);font-weight:700">Watchlist</div>'+
+      hits.map(h=>h.m.length?h.m.map(x=>row(x,'Shortage','hi')).join(''):`<div class="item"><h3><span>${esc(h.t)}</span><span class="tag lo">Clear</span></h3></div>`).join('')+
+      '<div class="empty" style="color:var(--pink);font-weight:700;margin-top:8px">Most recently updated</div>'+recent.map(x=>row(x,'Current','md')).join('');
+    $('fdaUp').textContent='updated '+hm(new Date());setStat('FDA',hm(new Date()));
+  }catch(e){$('fda').innerHTML='<div class="empty">Could not reach openFDA. Will retry.</div>';$('fdaUp').textContent='offline';setStat('FDA','offline')}
+}
+fda();setInterval(fda,6*3600e3);
+const dlg=$('dlg');
+$('editWatch').onclick=()=>{$('watchTxt').value=watch;dlg.showModal()};
+$('cancelW').onclick=()=>dlg.close();
+$('saveW').onclick=()=>{watch=$('watchTxt').value.trim()||DEF_WATCH;try{localStorage.setItem('scd.watch',watch)}catch(e){}dlg.close();fda()};
+
+/* ---------- Headlines ---------- */
+const GN=q=>'https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:2d')+'&hl=en-US&gl=US&ceid=US:en';
+const TOPICS=[
+ {k:'Ports & shipping',f:[GN('port congestion OR port strike OR container shipping OR Suez Canal OR Panama Canal'),'https://gcaptain.com/feed/']},
+ {k:'Pharma supply',f:[GN('drug shortage OR sterile injectable OR anesthesia drug supply OR pharmaceutical supply chain')]},
+ {k:'Trade & geopolitics',f:[GN('tariffs OR sanctions OR "Section 301" OR "Strait of Hormuz" OR "Red Sea" shipping')]},
+ {k:'Fuel & freight',f:[GN('diesel prices OR oil prices OR freight rates OR trucking capacity'),'https://www.freightwaves.com/news/feed']},
+ {k:'Regional',f:[GN('"Lehigh Valley" OR "Port of New York and New Jersey" OR "Port of Philadelphia" OR "Port of Baltimore"')]}
+];
+const parseXml=txt=>{const x=new DOMParser().parseFromString(txt,'text/xml');const ch=x.querySelector('channel>title')?.textContent||'';
+  return [...x.querySelectorAll('item')].map(i=>({t:i.querySelector('title')?.textContent,l:i.querySelector('link')?.textContent,d:new Date(i.querySelector('pubDate')?.textContent),s:i.querySelector('source')?.textContent||ch}))};
+const ROUTES=[
+ ['rss2json',async u=>{const j=await (await tfetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u))).json();if(j.status!=='ok')throw Error(j.message||'error');
+   return j.items.map(i=>({t:i.title,l:i.link,d:new Date((i.pubDate||'').replace(' ','T')+'Z'),s:j.feed?.title||''}))}],
+ ['allorigins',async u=>{const r=await tfetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u));if(!r.ok)throw Error('HTTP '+r.status);return parseXml(await r.text())}],
+ ['codetabs',async u=>{const r=await tfetch('https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(u));if(!r.ok)throw Error('HTTP '+r.status);return parseXml(await r.text())}]];
+const routeLog={};
+async function getFeed(url){
+  for(const [n,fn] of ROUTES){
+    try{const items=await fn(url);if(items&&items.length){routeLog[n]='ok';return items}routeLog[n]=routeLog[n]||'empty'}
+    catch(e){routeLog[n]=routeLog[n]==='ok'?'ok':(e.name==='AbortError'?'timed out':String(e.message||e).slice(0,60))}
+  }
+  return null;
+}
+const NEWS={};let cur=0,okCount=0;
+async function loadNews(){
+  okCount=0;
+  if(location.protocol!=='file:'){
+    try{const j=await (await tfetch('news.json?'+Date.now())).json();
+      if(j&&j.topics&&Date.now()-j.at<3*3600e3){
+        for(const tp of TOPICS){const l=j.topics[tp.k];if(l&&l.length){okCount++;NEWS[tp.k]=l.map(i=>({...i,d:new Date(i.d)}))}}
+        if(okCount){$('newsUp').textContent='updated '+hm(new Date(j.at))+' · '+okCount+'/'+TOPICS.length+' topics';setStat('News',hm(new Date(j.at)));renderNews();return}
+      }}catch(e){}
+  }
+  for(const tp of TOPICS){
+    const res=(await Promise.all(tp.f.map(getFeed))).filter(Boolean);
+    if(!res.length)continue;okCount++;
+    const seen=new Set();
+    NEWS[tp.k]=res.flat().map(i=>{let t=(i.t||'').trim(),s=i.s;const m=t.match(/^(.*) - ([^-]{2,60})$/);if(m&&/news\.google/.test(i.l||'')){t=m[1];s=m[2]}return{...i,t,s}})
+      .filter(i=>{const k=i.t.toLowerCase().slice(0,60);if(!i.t||seen.has(k))return false;seen.add(k);return true})
+      .sort((a,b)=>(b.d||0)-(a.d||0)).slice(0,14);
+  }
+  if(okCount){try{localStorage.setItem('scd.news',JSON.stringify({at:Date.now(),n:NEWS}))}catch(e){}}
+  else{try{const c=JSON.parse(localStorage.getItem('scd.news'));if(c){for(const k in c.n)NEWS[k]=c.n[k].map(i=>({...i,d:new Date(i.d)}));$('newsUp').textContent='feeds down, showing '+ago(c.at)}}catch(e){}}
+  if(okCount)$('newsUp').textContent='updated '+hm(new Date())+' · '+okCount+'/'+TOPICS.length+' topics';else if(!$('newsUp').textContent.startsWith('feeds down'))$('newsUp').textContent='feeds unreachable';
+  setStat('News',okCount?hm(new Date()):'offline');
+  renderNews();
+}
+function renderNews(){
+  $('tabs').innerHTML=TOPICS.map((t,i)=>`<button aria-pressed="${i===cur}" data-i="${i}">${esc(t.k)}</button>`).join('');
+  const list=NEWS[TOPICS[cur].k];
+  $('news').innerHTML=list&&list.length?list.map(i=>`<div class="item"><h3><a href="${safeUrl(i.l)}" target="_blank" rel="noopener">${esc(i.t)}</a></h3><div class="meta">${esc(i.s)}${isNaN(i.d)?'':' · '+ago(i.d)}</div></div>`).join(''):'<div class="empty">No headlines yet for this topic. Feeds may be blocked on this network.</div>';
+  $('news').scrollTop=0;
+}
+let paused=0;
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;paused=Date.now();renderNews()});
+setInterval(()=>{if(Date.now()-paused<120e3)return;cur=(cur+1)%TOPICS.length;renderNews()},45e3);
+loadNews();setInterval(loadNews,15*60e3);
+
+/* ---------- TradingView widgets ---------- */
+function tv(el,name,cfg){
+  const w=document.createElement('div');w.className='tradingview-widget-container';w.style.height='100%';
+  w.innerHTML='<div class="tradingview-widget-container__widget" style="height:100%"></div>';
+  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';s.async=true;s.text=JSON.stringify(cfg);
+  w.appendChild(s);el.appendChild(w);
+}
+tv($('tape'),'ticker-tape',{symbols:[
+  {proName:'NSE:PPLPHARMA',title:'Piramal Pharma NSE'},{proName:'BSE:PPLPHARMA',title:'Piramal Pharma BSE 543635'},{proName:'TVC:UKOIL',title:'Brent crude'},{proName:'TVC:USOIL',title:'WTI crude'},{proName:'FX_IDC:USDINR',title:'USD/INR'},
+  {proName:'FX:EURUSD',title:'EUR/USD'},{proName:'FX:GBPUSD',title:'GBP/USD'},{proName:'FX_IDC:USDCNY',title:'USD/CNY'},
+  {proName:'TVC:DXY',title:'US dollar index'},{proName:'TVC:US10Y',title:'US 10Y yield'},{proName:'FOREXCOM:SPXUSD',title:'S&P 500'}],
+  showSymbolLogo:false,isTransparent:true,displayMode:'adaptive',colorTheme:'dark',locale:'en'});
+/* Piramal Pharma block: NSE + BSE quotes */
+{
+  const d=document.createElement('div');d.className='ppl';$('charts').appendChild(d);
+  d.innerHTML='<h2>Piramal Pharma <em>INR, delayed</em></h2><div class="q" id="qN"></div><div class="q" id="qB"></div><div class="src" id="pplSrc">NSE: PPLPHARMA · BSE: 543635</div>';
+  tv($('qN'),'single-quote',{symbol:'NSE:PPLPHARMA',width:'100%',isTransparent:true,colorTheme:'dark',locale:'en'});
+  tv($('qB'),'single-quote',{symbol:'BSE:PPLPHARMA',width:'100%',isTransparent:true,colorTheme:'dark',locale:'en'});
+  setTimeout(()=>{if(!d.querySelector('iframe'))$('pplSrc').innerHTML='Quotes blocked on this network. Open on <a style="text-decoration:underline" href="https://www.nseindia.com/get-quotes/equity?symbol=PPLPHARMA" target="_blank" rel="noopener">NSE</a> or <a style="text-decoration:underline" href="https://www.bseindia.com/stock-share-price/piramal-pharma-ltd/pplpharma/543635/" target="_blank" rel="noopener">BSE</a>.'},12000);
+}
+for(const [sym] of [['TVC:UKOIL'],['FX_IDC:USDINR'],['TVC:DXY']]){
+  const d=document.createElement('div');$('charts').appendChild(d);
+  tv(d,'mini-symbol-overview',{symbol:sym,width:'100%',height:'100%',locale:'en',dateRange:'1M',colorTheme:'dark',isTransparent:true,autosize:true,chartOnly:false});
+}
+
+/* ---------- Live TV ---------- */
+const YT=id=>'https://www.youtube-nocookie.com/embed/live_stream?channel='+id+'&autoplay=1&mute=1&playsinline=1';
+const TV=[
+ ['Bloomberg',YT('UCIALMKvObZNtJ6AmdCLP7Lg'),'https://www.youtube.com/@markets/live','Bloomberg Television live on YouTube'],
+ ['ABC News',YT('UCBi2mrWuNuyYy4gbM6fU18Q'),'https://www.youtube.com/@ABCNews/live','ABC News Live on YouTube'],
+ ['Sky News',YT('UCoMdktPbSTixAyNGwb-UYkQ'),'https://www.youtube.com/@SkyNews/live','Sky News live on YouTube'],
+ ['DW News',YT('UCknLrEdhRCp1aegoMqRaCZg'),'https://www.youtube.com/@dwnews/live','DW News live on YouTube'],
+ ['Al Jazeera',YT('UCNye-wNBqNL5ZzHSJj3l8Bg'),'https://www.youtube.com/@aljazeeraenglish/live','Al Jazeera English live on YouTube'],
+ ['Wind map','https://embed.windy.com/embed2.html?lat=35&lon=-45&detailLat=40.63&detailLon=-75.37&zoom=3&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=true&type=map&location=coordinates&detail=&metricWind=mph&metricTemp=%C2%B0F&radarRange=-1','https://www.windy.com','Windy live wind map of the North Atlantic']];
+let tvi=0;try{tvi=Math.min(+localStorage.getItem('scd.tv')||0,TV.length-1)}catch(e){}
+function tvShow(i){tvi=i;try{localStorage.setItem('scd.tv',i)}catch(e){}
+  const [n,u,l,d]=TV[i];$('tv').src=u;$('tv').title=d;
+  $('tvTabs').innerHTML=TV.map((t,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${esc(t[0])}</button>`).join('');
+  $('tvNote').textContent=i<TV.length-1?'muted · click the video for sound':'live';
+  $('tvSrc').innerHTML=`${esc(d)}. If it won't play, <a href="${esc(l)}" target="_blank" rel="noopener" style="text-decoration:underline">open it in a new window</a>.`;}
+$('tvTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tvShow(+b.dataset.i)});
+tvShow(tvi);
+setInterval(()=>{const s=$('tv').src;$('tv').src='about:blank';setTimeout(()=>$('tv').src=s,500)},3*3600e3);
+
+/* ---------- Slow auto-scroll for long panels (pauses on hover) ---------- */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(const id of ['brief','fda','nws']){
+    const el=$(id);let hold=60,pos=0;
+    el.addEventListener('mouseenter',()=>hold=1e9);el.addEventListener('mouseleave',()=>{hold=40;pos=el.scrollTop});
+    setInterval(()=>{if(hold>0){hold--;return}if(el.scrollHeight<=el.clientHeight+2)return;
+      pos+=0.5;el.scrollTop=pos;if(el.scrollTop+el.clientHeight>=el.scrollHeight-1){hold=80;setTimeout(()=>{pos=0;el.scrollTop=0;hold=60},4000)}},50);
+  }
+}
+
+/* ---------- Feed check ---------- */
+const CHECKS=[
+ ['Weather (Open-Meteo)','https://api.open-meteo.com/v1/forecast?latitude=40.6&longitude=-75.4&current=temperature_2m',1],
+ ['Weather alerts (NWS)','https://api.weather.gov/alerts/active?point=40.6259,-75.3705',1],
+ ['FDA shortages (openFDA)','https://api.fda.gov/drug/shortages.json?limit=1',1],
+ ['Headlines (this site)','news.json',1],
+ ['Headlines route 1 (rss2json)','https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://gcaptain.com/feed/'),1],
+ ['Headlines route 2 (allorigins)','https://api.allorigins.win/raw?url='+encodeURIComponent('https://gcaptain.com/feed/'),1],
+ ['Headlines route 3 (codetabs)','https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent('https://gcaptain.com/feed/'),1],
+ ['Tickers and charts (TradingView)','https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js',0],
+ ['Live TV (YouTube)','https://www.youtube-nocookie.com/favicon.ico',0],
+ ['Wind map (Windy)','https://embed.windy.com/favicon.ico',0]];
+$('diag').onclick=async()=>{
+  $('dlg2').showModal();const out=$('diagOut');
+  out.innerHTML=`<p class="empty">Page opened from: ${esc(location.protocol==='file:'?'a file on this computer':location.origin)}</p>`+CHECKS.map((c,i)=>`<div class="item"><h3><span>${esc(c[0])}</span><span class="tag md" id="dc${i}">checking</span></h3></div>`).join('');
+  await Promise.all(CHECKS.map(async([n,u,cors],i)=>{const el=$('dc'+i);const t0=performance.now();
+    try{const r=await tfetch(u,cors?{}:{mode:'no-cors'},10000);if(cors&&!r.ok)throw Error('HTTP '+r.status);el.className='tag lo';el.textContent='OK '+Math.round(performance.now()-t0)+' ms'}
+    catch(e){el.className='tag hi';el.textContent=e.name==='AbortError'?'Timed out':cors?'Blocked or failed':'Blocked'}}));
+};
+$('closeD').onclick=()=>$('dlg2').close();
+
+/* ---------- Housekeeping ---------- */
+$('fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})};
+setTimeout(()=>location.reload(),6*3600e3);
+}
+</script>
+</body>
+</html>
