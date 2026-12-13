@@ -1,0 +1,28 @@
+{
+  "asof": "2026-12-13",
+  "today": [
+    {"level": "hi", "title": "Section 301 tariff comments due Dec 30", "text": "USTR's proposal covers 14 economies including India and China, at about 10 to 35% (up to 40% for China). Generics stay exempt from the separate Section 232 pharma tariffs. Worth confirming with trade counsel whether any India-origin items fall in scope before the comment window closes.", "src": "USTR via Globalior, Dec 11"},
+    {"level": "hi", "title": "Asia to US ocean transits at a 3-year high", "text": "China to US averaged 44.4 days in November, 11 days slower than a year ago. Keep safety stock on Asia-origin APIs and components until this eases.", "src": "Flexport Ocean Timeliness Indicator"},
+    {"level": "md", "title": "EU votes on 22nd Russia sanctions package Dec 14", "text": "If adopted, foreign ministers sign off Monday. Check for any Russia-linked suppliers, carriers or transit routes.", "src": "Globalior, Dec 11"},
+    {"level": "md", "title": "Suez return starts Dec 20", "text": "Maersk's first AE3 sailing via Suez leaves Shanghai Dec 20, with AE1 following Jan 14. Asia to Europe lead times should shorten, but expect bunching at North European ports in early January.", "src": "Maersk market update, Dec 9"},
+    {"level": "lo", "title": "Fuel costs falling", "text": "Brent dropped about 7.5% last week to roughly $84 as Iran conflict risk eased, and US diesel fell for a sixth straight week. Expect carrier fuel surcharges to ease into January.", "src": "Mansfield Energy, EIA"}
+  ],
+  "standing": [
+    {"level": "hi", "title": "Ocean transit times", "text": "China to US transits averaged 44.4 days in November, the longest since Aug 2022 and 11 days slower than a year ago (Flexport). Build buffer into Asia-origin API and component lead times."},
+    {"level": "hi", "title": "Tariffs: Section 301 proposal", "text": "USTR proposed tariffs of about 10 to 35% on 14 economies including India, China, the EU and Japan (up to 40% for China). Comments close Dec 30. Section 232 pharma tariffs still exempt generics and their ingredients. The US-China tariff truce expires in under a month."},
+    {"level": "md", "title": "Red Sea and Suez reopening", "text": "Maersk and Hapag-Lloyd are moving Gemini Asia-Europe services back through Suez from late December to Jan 14. Bab el-Mandeb transits hit 1,380 in November, highest since 2023. Expect short-term bunching and congestion at European ports."},
+    {"level": "md", "title": "North Europe and UK port congestion", "text": "Felixstowe berthing delays averaged 32 hours (rated congested); London Gateway and Southampton also hit, with winter weather in Biscay and the North Atlantic adding delays. Relevant for UK-origin shipments."},
+    {"level": "md", "title": "US import surge", "text": "NRF forecasts December US imports of 2.32M TEU, up 15.5% year on year, as retailers front-load ahead of possible tariffs. Watch East Coast drayage and warehouse capacity."},
+    {"level": "lo", "title": "Fuel easing", "text": "Brent fell to about $84 and WTI to about $77 on Dec 11, down roughly 7.5% on the week as Iran conflict risk eased. US diesel averaged $5.29/gal on Dec 8 (EIA), down 19 cents and the sixth straight weekly drop."},
+    {"level": "md", "title": "Sanctions and export controls", "text": "EU 22nd Russia sanctions package could be adopted Dec 14. BIS added seven Malaysia, Singapore and Thailand firms to the Entity List; the savings clause for earlier shipments ends about Dec 23."},
+    {"level": "md", "title": "Cargo theft", "text": "Overhaul reports US cargo theft down 8% in Q3, but the share happening at truck stops tripled. Worth a reminder to carriers moving controlled substances."}
+  ],
+  "dates": [
+    ["2026-12-14", "EU 22nd Russia sanctions package vote"],
+    ["2026-12-20", "First Maersk AE3 sailing via Suez (Shanghai)"],
+    ["2026-12-23", "BIS Entity List savings clause ends"],
+    ["2026-12-30", "USTR Section 301 comment deadline"],
+    ["2026-12-30", "EU Deforestation Regulation applies"],
+    ["2027-01-14", "Maersk AE1 returns to Suez"]
+  ]
+}

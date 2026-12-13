@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply chain monitor</title>
-<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, rotating news headlines on ports, freight, fuel, trade and drug supply, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
+<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, rotating views of live port vessel traffic, freight rates, a world risk map and a daily brief, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -54,8 +54,34 @@ h2 em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .tabs button{min-height:32px;padding:4px 12px;font-size:14px}
 .tabs button[aria-pressed=true]{background:var(--em);color:#00200f;border-color:var(--em);font-weight:700}
-.news .item h3{font-weight:600;font-size:16px}
-.news .meta{font-size:13px;color:var(--mute)}
+.views{position:relative}
+.vbody{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column;min-height:0;overflow:hidden}
+.view.on{display:flex}
+.view iframe{flex:1;border-radius:8px}
+.tabs.sm button{min-height:30px;padding:3px 10px;font-size:13px}
+.vbar{height:3px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.vbar i{display:block;height:100%;width:0;background:var(--em)}
+.fr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;height:100%;min-height:0}
+.card{background:var(--bg);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.card h3{margin:0;font-size:15px;font-weight:700;color:var(--mute)}
+.big{font-size:40px;font-weight:800;line-height:1}.big small{font-size:16px;font-weight:600;margin-left:8px}
+.up{color:var(--red)}.dn{color:var(--em)}.flat{color:var(--mute)}
+.spark{width:100%;height:56px;display:block}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) 64px 52px;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.lane .bar{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px}.lane .bar i{display:block;height:100%;background:var(--pink);border-radius:3px}
+.lane b{text-align:right}.lane span:last-child{text-align:right}
+.est{font-size:12px;font-weight:700;background:var(--amb);color:#2b1d00;border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:middle}
+.rmap{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;height:100%;min-height:0}
+.rmap svg{width:100%;height:auto;max-height:44vh;display:block}
+.rlist{overflow:auto;scrollbar-width:none;font-size:13px;columns:2;column-gap:18px}.rlist .item{break-inside:avoid;border-top:0}
+.rlist .item{padding:5px 0}.rlist .item h3{font-size:14px}.rlist .item p{font-size:13px}
+.num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;flex:none}
+.num.hi{background:var(--red);color:#2a0008}.num.md{background:var(--amb);color:#2b1d00}.num.lo{background:var(--em);color:#00200f}.num.gd{background:#ff9f43;color:#2b1200}
+.pulse{animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+.db{display:grid;gap:12px}
+#v3{overflow:auto;scrollbar-width:none}
+.db .item h3{font-size:19px}.db .item p{font-size:16px;line-height:1.45}.db .item small{color:var(--mute);font-size:13px}
 .charts{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:12px}
 .charts>div{background:var(--panel);border-radius:12px;overflow:hidden}
 .ppl{padding:10px 12px;display:flex;flex-direction:column}.ppl h2{font-size:15px;margin:0 0 2px}.ppl .q{flex:1;min-height:0;overflow:hidden}.ppl .src{margin-top:2px}
@@ -98,11 +124,17 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--bg);c
   </div>
 
   <div class="col c2">
-    <section class="news">
-      <h2>Live headlines <em id="newsUp">loading</em></h2>
-      <div class="tabs" id="tabs" role="toolbar" aria-label="Headline topics"></div>
-      <div class="body" id="news"></div>
-      <div class="src">Google News and industry RSS feeds, refreshed every 15 minutes. Topics rotate every 45 seconds.</div>
+    <section class="views">
+      <h2><span id="vTitle">Loading</span> <em id="vSub"></em></h2>
+      <div class="tabs" id="vTabs" role="toolbar" aria-label="Views"></div>
+      <div class="vbody">
+        <div class="view" id="v0"><div class="tabs sm" id="pTabs" role="toolbar" aria-label="Ports"></div><iframe id="vf" title="Live vessel positions" loading="lazy"></iframe></div>
+        <div class="view" id="v1"></div>
+        <div class="view" id="v2"><div class="rmap"><svg id="wmap" role="img" aria-label="World supply chain risk map"></svg><div class="rlist" id="rlist"></div></div></div>
+        <div class="view" id="v3"></div>
+      </div>
+      <div class="src" id="vSrc"></div>
+      <div class="vbar"><i id="vProg"></i></div>
     </section>
     <div class="charts" id="charts"></div>
   </div>
@@ -144,6 +176,7 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--bg);c
 </dialog>
 <dialog id="dlg2"><h2>Feed check</h2><div id="diagOut" class="body" style="max-height:60vh"></div><p style="display:flex;justify-content:flex-end"><button id="closeD">Close</button></p></dialog>
 
+<script src="assets/world.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -164,8 +197,7 @@ function clocks(){
 clocks();setInterval(clocks,15000);
 
 /* ---------- Situation brief (curated, dated) ---------- */
-const BRIEF_DATE='Dec 13, 2026';
-const BRIEF=[
+let BRIEF=[
  ['hi','Ocean transit times','China to US transits averaged 44.4 days in November, the longest since Aug 2022 and 11 days slower than a year ago (Flexport). Build buffer into Asia-origin API and component lead times.'],
  ['hi','Tariffs: Section 301 proposal','USTR proposed tariffs of about 10 to 35% on 14 economies including India, China, the EU and Japan (up to 40% for China). Comments close Dec 30. Section 232 pharma tariffs still exempt generics and their ingredients. The US-China tariff truce expires in under a month.'],
  ['md','Red Sea and Suez reopening','Maersk and Hapag-Lloyd are moving Gemini Asia-Europe services back through Suez from late December to Jan 14. Bab el-Mandeb transits hit 1,380 in November, highest since 2023. Expect short-term bunching and congestion at European ports.'],
@@ -176,17 +208,27 @@ const BRIEF=[
  ['md','Sanctions and export controls','EU 22nd Russia sanctions package could be adopted Dec 14. BIS added seven Malaysia, Singapore and Thailand firms to the Entity List; the savings clause for earlier shipments ends about Dec 23.'],
  ['md','Cargo theft','Overhaul reports US cargo theft down 8% in Q3, but the share happening at truck stops tripled. Worth a reminder to carriers moving controlled substances.']
 ];
-$('briefDate').textContent='as of '+BRIEF_DATE;
+let DATES=[['2026-12-14','EU 22nd Russia sanctions package vote'],['2026-12-20','First Maersk AE3 sailing via Suez (Shanghai)'],['2026-12-23','BIS Entity List savings clause ends'],['2026-12-30','USTR Section 301 comment deadline'],['2026-12-30','EU Deforestation Regulation applies'],['2027-01-14','Maersk AE1 returns to Suez']];
+let BRIEF_DATE='2026-12-13',TODAY=[];
 const LBL={hi:'High',md:'Watch',lo:'Easing'};
-$('brief').innerHTML=BRIEF.map(([s,t,p])=>`<div class="item"><h3><span class="tag ${s}">${LBL[s]}</span>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
-
-const DATES=[['2026-12-14','EU 22nd Russia sanctions package vote'],['2026-12-20','First Maersk AE3 sailing via Suez (Shanghai)'],['2026-12-23','BIS Entity List savings clause ends'],['2026-12-30','USTR Section 301 comment deadline'],['2026-12-30','EU Deforestation Regulation applies'],['2027-01-14','Maersk AE1 returns to Suez']];
+const fmtD=d=>{const [y,m,dd]=String(d).split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+function renderBrief(){
+  $('briefDate').textContent='as of '+fmtD(BRIEF_DATE);
+  $('brief').innerHTML=BRIEF.map(([s,t,p])=>`<div class="item"><h3><span class="tag ${s}">${LBL[s]||'Watch'}</span>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
+  dates();
+}
 function dates(){
   const t=new Date();t.setHours(0,0,0,0);
-  $('dates').innerHTML=DATES.map(([d,l])=>{const [y,m,dd]=d.split('-').map(Number);const n=Math.round((new Date(y,m-1,dd)-t)/864e5);
+  $('dates').innerHTML=DATES.slice(0,6).map(([d,l])=>{const [y,m,dd]=d.split('-').map(Number);const n=Math.round((new Date(y,m-1,dd)-t)/864e5);
     return `<div class="dt${n<0?' past':''}"><b>${n<0?'Done':n===0?'Today':n+'d'}</b><span>${new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><span>${esc(l)}</span></div>`}).join('');
 }
-dates();setInterval(dates,3600e3);
+const getJ=u=>tfetch(u+'?'+Date.now()).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+async function loadBrief(){
+  try{const j=await getJ('data/brief.json');BRIEF_DATE=j.asof;BRIEF=j.standing.map(i=>[i.level,i.title,i.text]);
+    DATES=j.dates.filter(([d])=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)>=new Date(Date.now()-3*864e5)});TODAY=j.today||[];}catch(e){}
+  renderBrief();renderToday();
+}
+setInterval(dates,3600e3);
 
 /* ---------- Weather (Open-Meteo) ---------- */
 const WMO=c=>c===0?'Clear':c<=3?'Partly cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Thunderstorms';
@@ -246,64 +288,101 @@ $('editWatch').onclick=()=>{$('watchTxt').value=watch;dlg.showModal()};
 $('cancelW').onclick=()=>dlg.close();
 $('saveW').onclick=()=>{watch=$('watchTxt').value.trim()||DEF_WATCH;try{localStorage.setItem('scd.watch',watch)}catch(e){}dlg.close();fda()};
 
-/* ---------- Headlines ---------- */
-const GN=q=>'https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:2d')+'&hl=en-US&gl=US&ceid=US:en';
-const TOPICS=[
- {k:'Ports & shipping',f:[GN('port congestion OR port strike OR container shipping OR Suez Canal OR Panama Canal'),'https://gcaptain.com/feed/']},
- {k:'Pharma supply',f:[GN('drug shortage OR sterile injectable OR anesthesia drug supply OR pharmaceutical supply chain')]},
- {k:'Trade & geopolitics',f:[GN('tariffs OR sanctions OR "Section 301" OR "Strait of Hormuz" OR "Red Sea" shipping')]},
- {k:'Fuel & freight',f:[GN('diesel prices OR oil prices OR freight rates OR trucking capacity'),'https://www.freightwaves.com/news/feed']},
- {k:'Regional',f:[GN('"Lehigh Valley" OR "Port of New York and New Jersey" OR "Port of Philadelphia" OR "Port of Baltimore"')]}
-];
-const parseXml=txt=>{const x=new DOMParser().parseFromString(txt,'text/xml');const ch=x.querySelector('channel>title')?.textContent||'';
-  return [...x.querySelectorAll('item')].map(i=>({t:i.querySelector('title')?.textContent,l:i.querySelector('link')?.textContent,d:new Date(i.querySelector('pubDate')?.textContent),s:i.querySelector('source')?.textContent||ch}))};
-const ROUTES=[
- ['rss2json',async u=>{const j=await (await tfetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u))).json();if(j.status!=='ok')throw Error(j.message||'error');
-   return j.items.map(i=>({t:i.title,l:i.link,d:new Date((i.pubDate||'').replace(' ','T')+'Z'),s:j.feed?.title||''}))}],
- ['allorigins',async u=>{const r=await tfetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u));if(!r.ok)throw Error('HTTP '+r.status);return parseXml(await r.text())}],
- ['codetabs',async u=>{const r=await tfetch('https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(u));if(!r.ok)throw Error('HTTP '+r.status);return parseXml(await r.text())}]];
-const routeLog={};
-async function getFeed(url){
-  for(const [n,fn] of ROUTES){
-    try{const items=await fn(url);if(items&&items.length){routeLog[n]='ok';return items}routeLog[n]=routeLog[n]||'empty'}
-    catch(e){routeLog[n]=routeLog[n]==='ok'?'ok':(e.name==='AbortError'?'timed out':String(e.message||e).slice(0,60))}
-  }
-  return null;
+/* ---------- Rotating views ---------- */
+const VIEWS=[
+ {t:'Port and vessel traffic',src:'Live AIS ship positions from VesselFinder. Ports change every 30 seconds. Congestion wait times are not available from a free source.'},
+ {t:'Freight rates',src:''},
+ {t:'World risk map',src:''},
+ {t:"Today's brief",src:''}];
+const PORTS=[['NY / NJ',40.66,-74.08,11],['Philadelphia',39.89,-75.15,12],['Baltimore',39.25,-76.55,11],['Mumbai / Nhava Sheva',18.95,72.95,11]];
+let vi=0,pi=0,vStart=Date.now(),vHold=0;const VMS=120e3;
+function showView(i){
+  vi=i;vStart=Date.now();
+  VIEWS.forEach((v,j)=>$('v'+j).classList.toggle('on',j===i));
+  $('vTabs').innerHTML=VIEWS.map((v,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${esc(v.t)}</button>`).join('');
+  $('vTitle').textContent=VIEWS[i].t;
+  if(i===0)showPort(pi);
+  if(i===2)drawMap();
+  $('vSrc').textContent=VIEWS[i].src;$('vSub').textContent=VIEWS[i].sub||'';
 }
-const NEWS={};let cur=0,okCount=0;
-async function loadNews(){
-  okCount=0;
-  if(location.protocol!=='file:'){
-    try{const j=await (await tfetch('news.json?'+Date.now())).json();
-      if(j&&j.topics&&Date.now()-j.at<3*3600e3){
-        for(const tp of TOPICS){const l=j.topics[tp.k];if(l&&l.length){okCount++;NEWS[tp.k]=l.map(i=>({...i,d:new Date(i.d)}))}}
-        if(okCount){$('newsUp').textContent='updated '+hm(new Date(j.at))+' · '+okCount+'/'+TOPICS.length+' topics';setStat('News',hm(new Date(j.at)));renderNews();return}
-      }}catch(e){}
-  }
-  for(const tp of TOPICS){
-    const res=(await Promise.all(tp.f.map(getFeed))).filter(Boolean);
-    if(!res.length)continue;okCount++;
-    const seen=new Set();
-    NEWS[tp.k]=res.flat().map(i=>{let t=(i.t||'').trim(),s=i.s;const m=t.match(/^(.*) - ([^-]{2,60})$/);if(m&&/news\.google/.test(i.l||'')){t=m[1];s=m[2]}return{...i,t,s}})
-      .filter(i=>{const k=i.t.toLowerCase().slice(0,60);if(!i.t||seen.has(k))return false;seen.add(k);return true})
-      .sort((a,b)=>(b.d||0)-(a.d||0)).slice(0,14);
-  }
-  if(okCount){try{localStorage.setItem('scd.news',JSON.stringify({at:Date.now(),n:NEWS}))}catch(e){}}
-  else{try{const c=JSON.parse(localStorage.getItem('scd.news'));if(c){for(const k in c.n)NEWS[k]=c.n[k].map(i=>({...i,d:new Date(i.d)}));$('newsUp').textContent='feeds down, showing '+ago(c.at)}}catch(e){}}
-  if(okCount)$('newsUp').textContent='updated '+hm(new Date())+' · '+okCount+'/'+TOPICS.length+' topics';else if(!$('newsUp').textContent.startsWith('feeds down'))$('newsUp').textContent='feeds unreachable';
-  setStat('News',okCount?hm(new Date()):'offline');
-  renderNews();
+function showPort(i){
+  pi=i;const [n,la,lo,z]=PORTS[i];
+  $('pTabs').innerHTML=PORTS.map((p,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${esc(p[0])}</button>`).join('');
+  const u=`vf.html?lat=${la}&lon=${lo}&z=${z}`;if(!$('vf').src.endsWith(u))$('vf').src=u;
+  VIEWS[0].sub=n;$('vSub').textContent=n;
 }
-function renderNews(){
-  $('tabs').innerHTML=TOPICS.map((t,i)=>`<button aria-pressed="${i===cur}" data-i="${i}">${esc(t.k)}</button>`).join('');
-  const list=NEWS[TOPICS[cur].k];
-  $('news').innerHTML=list&&list.length?list.map(i=>`<div class="item"><h3><a href="${safeUrl(i.l)}" target="_blank" rel="noopener">${esc(i.t)}</a></h3><div class="meta">${esc(i.s)}${isNaN(i.d)?'':' · '+ago(i.d)}</div></div>`).join(''):'<div class="empty">No headlines yet for this topic. Feeds may be blocked on this network.</div>';
-  $('news').scrollTop=0;
+$('vTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vHold=Date.now()+5*60e3;showView(+b.dataset.i)});
+$('pTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vHold=Date.now()+5*60e3;showPort(+b.dataset.i)});
+setInterval(()=>{
+  const el=Date.now()-vStart;$('vProg').style.width=Math.min(100,el/VMS*100)+'%';
+  if(Date.now()<vHold){$('vProg').style.width='0';return}
+  if(el>=VMS){showView((vi+1)%VIEWS.length);return}
+  if(vi===0){const k=Math.floor(el/30e3)%PORTS.length;if(k!==pi)showPort(k)}
+},1000);
+
+/* Freight */
+let RATES=null,LIVE=null;
+const money=(v,d=0)=>'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const chgCls=c=>c>0.05?'up':c<-0.05?'dn':'flat';
+const chgTxt=(c,u='%')=>c>0.05?'▲ '+Math.abs(c).toFixed(u==='%'?0:2)+u:c<-0.05?'▼ '+Math.abs(c).toFixed(u==='%'?0:2)+u:'flat';
+function spark(vals){if(!vals||vals.length<2)return '';const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;
+  const pts=vals.map((v,i)=>`${(i/(vals.length-1)*300).toFixed(1)},${(52-(v-mn)/r*46).toFixed(1)}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 300 56" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--pink)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`}
+function renderFreight(){
+  const R=RATES;if(!R){$('v1').innerHTML='<div class="empty">Freight data not loaded yet.</div>';return}
+  const h=R.wci.history,last=h[h.length-1],prev=h[h.length-2],wc=prev?(last.v-prev.v)/prev.v*100:0;
+  const mx=Math.max(...R.wci.lanes.map(l=>l.v));
+  const lanes=R.wci.lanes.map(l=>`<div class="lane"><span>${esc(l.k)}</span><b>${money(l.v)}</b><span class="${chgCls(l.chg)}">${chgTxt(l.chg)}</span><div class="bar"><i style="width:${(l.v/mx*100).toFixed(0)}%"></i></div></div>`).join('');
+  const india=R.india.map(i=>`<div class="lane"><span>${esc(i.k)}<span class="est">quote</span></span><b>${money(i.v)}</b><span class="flat">${esc(fmtD(i.asof).replace(/, \d{4}$/,''))}</span></div>`).join('');
+  let dz='';const D=LIVE&&LIVE.diesel;
+  if(D&&Object.keys(D).length){dz=Object.entries(D).map(([n,rows])=>{const a=rows[rows.length-1],b=rows[rows.length-2];const c=b?a[1]-b[1]:0;
+    return `<div><h3>Diesel, ${esc(n)}</h3><div class="big">${money(a[1],3)}<small class="${chgCls(c*100)}">${c>0?'▲':c<0?'▼':''} ${Math.abs(c*100).toFixed(1)}¢ w/w</small></div>${spark(rows.map(r=>r[1]))}<div class="src">Week of ${esc(fmtD(a[0]))} · 26-week trend · EIA</div></div>`}).join('');}
+  else dz='<div><h3>Diesel</h3><div class="empty">Live EIA diesel prices not available yet. Last known: US average $5.29/gal on Dec 8 (EIA).</div></div>';
+  $('v1').innerHTML=`<div class="fr">
+    <div class="card"><h3>Container spot rates · Drewry WCI composite</h3>
+      <div class="big">${money(last.v)}<small class="${chgCls(wc)}">${chgTxt(wc)} w/w</small></div>${spark(h.map(x=>x.v))}
+      <div class="src">$ per 40ft, week of ${esc(fmtD(last.d))}. Weekly index, updated each morning by Claude.</div>
+      ${lanes}
+      <h3 style="margin-top:8px">India to US</h3>${india}<div class="src">${esc(R.india_note||'')}</div></div>
+    <div class="card" style="gap:12px">${dz}
+      ${R.air?`<div><h3>${esc(R.air.k)}</h3><div class="big">${money(R.air.v,2)}<small class="flat">${esc(R.air.unit)}</small></div><div class="src">${esc(R.air.src)}, ${esc(fmtD(R.air.asof))}</div></div>`:''}</div></div>`;
+  VIEWS[1].src='Container rates: Drewry WCI (weekly) and forwarder quotes, refreshed by Claude daily. Diesel: EIA weekly retail prices, pulled automatically.';
+  if(vi===1)$('vSrc').textContent=VIEWS[1].src;
 }
-let paused=0;
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;paused=Date.now();renderNews()});
-setInterval(()=>{if(Date.now()-paused<120e3)return;cur=(cur+1)%TOPICS.length;renderNews()},45e3);
-loadNews();setInterval(loadNews,15*60e3);
+
+/* Risk map */
+let RISKS=null;
+function drawMap(){
+  const W=window.WORLD;if(!W){$('wmap').innerHTML='';return}
+  const X=lon=>(lon+180)/360*W.w,Y=lat=>(W.top-lat)/360*W.w;
+  const items=(RISKS&&RISKS.items)||[];const gd=(LIVE&&LIVE.gdacs)||[];
+  const col={hi:'var(--red)',md:'var(--amb)',lo:'var(--em)'};
+  const x0=X(-100),x1=X(145),y0=Y(62),y1=Y(-14);
+  $('wmap').setAttribute('viewBox',`${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1-x0).toFixed(1)} ${(y1-y0).toFixed(1)}`);
+  $('wmap').innerHTML=`<path d="${W.d}" fill="#15402e" stroke="#1f5a41" stroke-width=".5"/>`+
+    gd.map(g=>`<g><circle cx="${X(g.lon).toFixed(1)}" cy="${Y(g.lat).toFixed(1)}" r="6" fill="${g.level==='Red'?'var(--red)':'#ff9f43'}" opacity=".9"/><rect x="${(X(g.lon)-3).toFixed(1)}" y="${(Y(g.lat)-3).toFixed(1)}" width="6" height="6" fill="#04140d" transform="rotate(45 ${X(g.lon).toFixed(1)} ${Y(g.lat).toFixed(1)})"/></g>`).join('')+
+    items.map((r,i)=>{const x=X(r.lon).toFixed(1),y=Y(r.lat).toFixed(1);return `<g>${r.level==='hi'?`<circle class="pulse" cx="${x}" cy="${y}" r="9" fill="${col[r.level]}"/>`:''}<circle cx="${x}" cy="${y}" r="9" fill="${col[r.level]||col.md}" stroke="#04140d" stroke-width="1.5"/><text x="${x}" y="${(+y+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#04140d">${i+1}</text></g>`}).join('');
+  $('rlist').innerHTML=items.map((r,i)=>`<div class="item"><h3><span class="num ${esc(r.level)}">${i+1}</span>${esc(r.name)}</h3><p>${esc(r.note)}</p></div>`).join('')+
+    (gd.length?`<div class="item"><h3><span class="num gd">!</span>Live disaster alerts (GDACS)</h3><p>${gd.slice(0,4).map(g=>esc(g.level+' '+g.type+': '+(g.country||g.title))).join('<br>')}</p></div>`:'');
+  VIEWS[2].src=`Hotspots and notes curated by Claude, as of ${RISKS?fmtD(RISKS.asof):'n/a'}. Orange and red diamonds are live GDACS disaster alerts${gd.length?'':' (none active right now)'}.`;
+  if(vi===2)$('vSrc').textContent=VIEWS[2].src;
+}
+
+/* Today's brief */
+function renderToday(){
+  $('v3').innerHTML=`<div class="db">${TODAY.map(i=>`<div class="item"><h3><span class="tag ${esc(i.level)}">${LBL[i.level]||'Watch'}</span>${esc(i.title)}</h3><p>${esc(i.text)}</p><small>${esc(i.src||'')}</small></div>`).join('')||'<div class="empty">No brief yet today.</div>'}</div>`;
+  VIEWS[3].src=`Events relevant to Piramal Critical Care's supply chain, written by Claude each morning. As of ${fmtD(BRIEF_DATE)}.`;
+  if(vi===3)$('vSrc').textContent=VIEWS[3].src;
+}
+
+async function loadData(){
+  try{RATES=await getJ('data/rates.json')}catch(e){}
+  try{RISKS=await getJ('data/risks.json')}catch(e){}
+  try{LIVE=await getJ('live.json')}catch(e){}
+  renderFreight();if(vi===2)drawMap();setStat('Data',hm(new Date()));
+}
+showView(0);loadBrief();loadData();
+setInterval(loadData,15*60e3);setInterval(loadBrief,30*60e3);
 
 /* ---------- TradingView widgets ---------- */
 function tv(el,name,cfg){
@@ -351,7 +430,7 @@ setInterval(()=>{const s=$('tv').src;$('tv').src='about:blank';setTimeout(()=>$(
 
 /* ---------- Slow auto-scroll for long panels (pauses on hover) ---------- */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  for(const id of ['brief','fda','nws']){
+  for(const id of ['brief','fda','nws','v3','rlist']){
     const el=$(id);let hold=60,pos=0;
     el.addEventListener('mouseenter',()=>hold=1e9);el.addEventListener('mouseleave',()=>{hold=40;pos=el.scrollTop});
     setInterval(()=>{if(hold>0){hold--;return}if(el.scrollHeight<=el.clientHeight+2)return;
@@ -364,11 +443,10 @@ const CHECKS=[
  ['Weather (Open-Meteo)','https://api.open-meteo.com/v1/forecast?latitude=40.6&longitude=-75.4&current=temperature_2m',1],
  ['Weather alerts (NWS)','https://api.weather.gov/alerts/active?point=40.6259,-75.3705',1],
  ['FDA shortages (openFDA)','https://api.fda.gov/drug/shortages.json?limit=1',1],
- ['Headlines (this site)','news.json',1],
- ['Headlines route 1 (rss2json)','https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://gcaptain.com/feed/'),1],
- ['Headlines route 2 (allorigins)','https://api.allorigins.win/raw?url='+encodeURIComponent('https://gcaptain.com/feed/'),1],
- ['Headlines route 3 (codetabs)','https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent('https://gcaptain.com/feed/'),1],
+ ['Brief and risk data (this site)','data/brief.json',1],
+ ['Diesel and disaster alerts (this site)','live.json',1],
  ['Tickers and charts (TradingView)','https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js',0],
+ ['Vessel map (VesselFinder)','https://www.vesselfinder.com/aismap.js',0],
  ['Live TV (YouTube)','https://www.youtube-nocookie.com/favicon.ico',0],
  ['Wind map (Windy)','https://embed.windy.com/favicon.ico',0]];
 $('diag').onclick=async()=>{

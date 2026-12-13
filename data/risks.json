@@ -1,0 +1,68 @@
+{
+  "asof": "2026-12-13",
+  "items": [
+    {
+      "name": "Red Sea / Bab el-Mandeb",
+      "lat": 12.6,
+      "lon": 43.3,
+      "level": "md",
+      "note": "Carriers returning; 1,380 transits in Nov, most since 2023. Security still the swing factor."
+    },
+    {
+      "name": "Suez Canal",
+      "lat": 30.6,
+      "lon": 32.3,
+      "level": "md",
+      "note": "Maersk/Hapag Gemini services back via Suez Dec 20 to Jan 14."
+    },
+    {
+      "name": "Strait of Hormuz",
+      "lat": 26.6,
+      "lon": 56.3,
+      "level": "md",
+      "note": "Iran conflict risk premium unwinding; US Congress moving to limit hostilities."
+    },
+    {
+      "name": "North Europe / UK ports",
+      "lat": 51.95,
+      "lon": 1.3,
+      "level": "md",
+      "note": "Felixstowe berthing delays ~32 hrs; London Gateway, Southampton congested."
+    },
+    {
+      "name": "North Atlantic weather",
+      "lat": 46,
+      "lon": -25,
+      "level": "md",
+      "note": "Winter storms in Biscay and North Atlantic delaying schedules."
+    },
+    {
+      "name": "China export lanes",
+      "lat": 31.2,
+      "lon": 121.5,
+      "level": "hi",
+      "note": "China to US transit 44.4 days; US-China tariff truce expires within a month."
+    },
+    {
+      "name": "India / Nhava Sheva",
+      "lat": 18.95,
+      "lon": 72.95,
+      "level": "md",
+      "note": "India named in Section 301 proposal; comments due Dec 30. Generics exempt from 232."
+    },
+    {
+      "name": "US East Coast ports",
+      "lat": 40.67,
+      "lon": -74.05,
+      "level": "md",
+      "note": "Dec imports forecast +15.5% y/y on tariff front-loading."
+    },
+    {
+      "name": "Russia / Black Sea",
+      "lat": 45,
+      "lon": 37,
+      "level": "md",
+      "note": "EU 22nd sanctions package vote Dec 14."
+    }
+  ]
+}

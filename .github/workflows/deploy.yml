@@ -23,11 +23,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch news feeds
+      - name: Fetch news and live data
         run: |
+          pip install --quiet xlrd==2.0.1
           mkdir -p _site
-          cp index.html _site/
+          cp -r index.html vf.html assets data _site/
           python scripts/fetch_news.py _site/news.json
+          python scripts/fetch_live.py _site/live.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
