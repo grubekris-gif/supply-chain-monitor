@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SC Monitor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F26F21">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.json">
 <title>Supply chain monitor</title>
 <meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, a rotating world risk map, US weather radar and a spinning 3D globe of India and China to US shipping routes, a holiday and port closure countdown, a markets snapshot of oil, diesel, rupee, dollar and Indian pharma stocks, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,7 +131,14 @@ dialog::backdrop{background:#000a}
 textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 .empty{color:var(--mute);font-size:14px;padding:6px 0}
 @media (max-width:1200px){.app{height:auto}main{grid-template-columns:1fr}.col{grid-template-rows:none!important}section{max-height:none}.c2>section{height:70vh}.c3 section:last-child{height:360px}.charts{grid-template-columns:1fr;height:auto}.charts>div{height:170px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes flash{0%,100%{box-shadow:0 0 0 3px var(--red),0 0 18px 2px rgba(255,107,127,.6)}50%{box-shadow:0 0 0 3px transparent,0 0 0 0 transparent}}
+.alert{animation:flash 1.6s ease-in-out infinite}
+.alertmsg{display:block;background:var(--red);color:#2a0008;font-weight:800;font-size:13px;border-radius:6px;padding:3px 8px;margin:0 0 6px}
+[data-stale]::after{content:attr(data-stale);margin-left:8px;background:var(--amb);color:#2b1d00;font-weight:800;font-size:12px;border-radius:99px;padding:1px 8px;font-style:normal}
+.mkts[data-stale]::after{grid-column:1/-1;justify-self:start}
+html.night body{filter:brightness(.55) saturate(.8)}
+@media (max-width:700px){header{gap:10px}h1{font-size:24px}.clocks{gap:12px}.clock b{font-size:18px}.logo{order:-1;flex-basis:100%;justify-content:flex-start}.logo img{height:40px}.mkts{grid-template-columns:repeat(2,minmax(0,1fr))}.c2>section{height:auto;min-height:75vh}.rmap svg{max-height:none}.rlist{columns:1}footer .sp{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.alert{box-shadow:0 0 0 3px var(--red)}}
 </style>
 </head>
 <body>
@@ -219,7 +234,8 @@ const safeUrl=u=>/^https?:\/\//i.test(u||'')?esc(u):'#';
 const tfetch=(u,o={},ms=12000)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
 const hm=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 const ago=d=>{const m=Math.round((Date.now()-d)/60000);return m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
-const stat={};
+const stat={},FRESH={};
+function alertOn(sec,msg){if(!sec)return;sec.classList.toggle('alert',!!msg);let b=sec.querySelector(':scope>.alertmsg');if(msg){if(!b){b=document.createElement('span');b.className='alertmsg';sec.querySelector('h2').after(b)}b.textContent=msg}else if(b)b.remove()}
 const setStat=(k,v)=>{stat[k]=v;$('status').textContent=Object.entries(stat).map(([a,b])=>a+': '+b).join(' · ')};
 
 /* ---------- Clocks ---------- */
@@ -272,6 +288,8 @@ function renderTariffs(){
     '<div class="pend">'+TAR.pending.map(p=>{const [y,m,dd]=String(p.d).split('-').map(Number);const n=Math.round((new Date(y,m-1,dd)-t)/864e5);
       return `<b>${n<0?'Past':n===0?'Today':n+'d'}<small>${esc(new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</small></b><span>${esc(p.t)}</span>`}).join('')+'</div>';
   $('tarSrc').textContent=TAR.note||'';
+  const soon=TAR.pending.filter(p=>{const [y,m,dd]=String(p.d).split('-').map(Number);const n=Math.round((new Date(y,m-1,dd)-t)/864e5);return n>=0&&n<=3});
+  alertOn($('briefWrap').closest('section'),TAR.alert?String(TAR.alert):soon.length?'Tariff deadline in '+(()=>{const [y,m,dd]=String(soon[0].d).split('-').map(Number);const n=Math.round((new Date(y,m-1,dd)-t)/864e5);return n===0?'today':n+(n===1?' day':' days')})()+': '+soon[0].t.split(':')[0]:'');
 }
 const getJ=u=>tfetch(u+'?'+Date.now()).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 async function loadBrief(){
@@ -289,7 +307,7 @@ async function weather(){
     const j=await r.json();const c=j.current,d=j.daily;
     const days=d.time.slice(1).map((t,i)=>{const [y,m,dd]=t.split('-').map(Number);return `${new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'short'})} ${Math.round(d.temperature_2m_max[i+1])}°/${Math.round(d.temperature_2m_min[i+1])}° ${WMO(d.weather_code[i+1])}`}).join('<br>');
     $('wx').innerHTML=`<b>${Math.round(c.temperature_2m)}°F</b><div>${esc(WMO(c.weather_code))}, wind ${Math.round(c.wind_speed_10m)} mph<br>${days}<br>Updated ${hm(new Date())}, next in 1 hour</div>`;
-    setStat('Weather',hm(new Date()));
+    setStat('Weather',hm(new Date()));FRESH.wx=Date.now();
   }catch(e){setStat('Weather','offline')}
 }
 weather();setInterval(weather,60*60e3);
@@ -302,7 +320,9 @@ async function nws(){
   const seen=new Set(),all=[];
   for(const [f,local] of [...(loc||[]).map(f=>[f,1]),...(reg||[]).map(f=>[f,0])]){const p=f.properties;if(seen.has(p.id))continue;seen.add(p.id);all.push({...p,local})}
   $('nws').innerHTML=all.length?all.slice(0,12).map(p=>`<div class="item"><h3><span class="tag ${/Extreme|Severe/.test(p.severity)?'hi':'md'}">${p.local?'Local':esc(p.severity)}</span>${esc(p.event)}</h3><p>${esc((p.areaDesc||'').slice(0,140))}${p.ends||p.expires?' · until '+esc(new Date(p.ends||p.expires).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})):''}</p></div>`).join(''):'<div class="empty">No active alerts for Bethlehem and no severe alerts in the region.</div>';
-  $('nwsUp').textContent='updated '+hm(new Date());
+  $('nwsUp').textContent='updated '+hm(new Date());FRESH.nws=Date.now();
+  const urgent=all.filter(p=>(p.local&&/Warning/i.test(p.event))||p.severity==='Extreme');
+  alertOn($('nws').closest('section'),urgent.length?urgent[0].event+(urgent[0].local?' for Bethlehem':''):'');
 }
 nws();setInterval(nws,10*60e3);
 
@@ -330,7 +350,8 @@ async function fda(){
     $('fda').innerHTML='<div class="empty" style="color:var(--pink);font-weight:700">Watchlist</div>'+
       hits.map(h=>h.m.length?h.m.map(x=>row(x,'Shortage','hi')).join(''):`<div class="item"><h3><span>${esc(h.t)}</span><span class="tag lo">Clear</span></h3></div>`).join('')+
       '<div class="empty" style="color:var(--pink);font-weight:700;margin-top:8px">Most recently updated</div>'+recent.map(x=>row(x,'Current','md')).join('');
-    $('fdaUp').textContent='updated '+hm(new Date());setStat('FDA',hm(new Date()));
+    $('fdaUp').textContent='updated '+hm(new Date());setStat('FDA',hm(new Date()));FRESH.fda=Date.now();
+    const fresh=hits.flatMap(h=>h.m).filter(x=>x.last>=wk);alertOn($('fda').closest('section'),fresh.length?'Watchlist shortage updated: '+fresh.map(x=>x.name).slice(0,2).join(', '):'');
   }catch(e){$('fda').innerHTML='<div class="empty">Could not reach openFDA. Will retry.</div>';$('fdaUp').textContent='offline';setStat('FDA','offline')}
 }
 fda();setInterval(fda,6*3600e3);
@@ -379,6 +400,8 @@ function renderMarkets(){
   $('mkts').innerHTML=M.map(m=>{const c=m.prev?(m.v-m.prev)/m.prev*100:0;const cls=c>0.005?'up':c<-0.005?'dn':'flat';
     const val=Number(m.v).toLocaleString('en-US',{minimumFractionDigits:m.dp,maximumFractionDigits:m.dp});
     return `<div class="mk${m.sym==='^CNXPHARMA'?' inv':''}"><span>${esc(m.k)}</span><b>${esc(m.unit)}${esc(val)}</b><small class="${cls}">${c>0?'▲':c<0?'▼':''} ${Math.abs(c).toFixed(2)}% today</small>${spark(m.spark)}</div>`}).join('');
+  const big=M.filter(m=>['BZ=F','HO=F'].includes(m.sym)&&m.prev&&Math.abs((m.v-m.prev)/m.prev)>=0.03);
+  [...$('mkts').children].forEach((el,i)=>el.classList.toggle('alert',big.includes(M[i])));
   $('mkts').title='Yahoo Finance via GitHub, refreshed every 15 minutes; quotes may be delayed. 1-month trend.';
 }
 
@@ -522,6 +545,19 @@ $('diag').onclick=async()=>{
     catch(e){el.className='tag hi';el.textContent=e.name==='AbortError'?'Timed out':cors?'Blocked or failed':'Blocked'}}));
 };
 $('closeD').onclick=()=>$('dlg2').close();
+
+/* ---------- Stale badges and night mode ---------- */
+function staleCheck(){
+  const now=Date.now(),mark=(el,ts,max)=>{if(!el)return;if(ts&&now-ts>max)el.dataset.stale='stale '+ago(ts);else delete el.dataset.stale};
+  mark($('wx').querySelector('div'),FRESH.wx||0,150*60e3);
+  mark($('nwsUp'),FRESH.nws||0,30*60e3);
+  mark($('fdaUp'),FRESH.fda||0,13*3600e3);
+  mark($('mkts'),LIVE&&LIVE.at,90*60e3);
+  if(BRIEF_DATE){const [y,m,d]=String(BRIEF_DATE).split('-').map(Number);mark($('briefDate'),new Date(y,m-1,d,7).getTime(),4*864e5)}
+  if(RISKS&&RISKS.asof){const [y,m,d]=String(RISKS.asof).split('-').map(Number);VIEWS[0].stale=now-new Date(y,m-1,d,7).getTime()>4*864e5}
+  const h=new Date().getHours();document.documentElement.classList.toggle('night',h>=19||h<6);
+}
+setTimeout(staleCheck,20e3);setInterval(staleCheck,60e3);
 
 /* ---------- Housekeeping ---------- */
 $('fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})};

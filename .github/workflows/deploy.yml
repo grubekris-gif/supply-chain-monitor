@@ -27,7 +27,7 @@ jobs:
         run: |
           pip install --quiet xlrd==2.0.1
           mkdir -p _site
-          cp -r index.html assets data _site/
+          cp -r index.html manifest.json assets data _site/
           python scripts/fetch_news.py _site/news.json
           python scripts/fetch_live.py _site/live.json
           curl -fsSL -A 'Mozilla/5.0' 'https://companieslogo.com/img/orig/PPLPHARMA.NS_BIG-6bf7b0ad.svg?t=1720244493' -o _site/assets/piramal-logo.svg && head -c 200 _site/assets/piramal-logo.svg || echo 'warn: logo download failed'
