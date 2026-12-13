@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply chain monitor</title>
-<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, a rotating world risk map and US weather radar, a holiday and port closure countdown, a markets snapshot of oil, diesel, rupee, dollar and Indian pharma stocks, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
+<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, a rotating world risk map, US weather radar and a spinning 3D globe of India and China to US shipping routes, a holiday and port closure countdown, a markets snapshot of oil, diesel, rupee, dollar and Indian pharma stocks, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -51,6 +51,9 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(
 .kpi span{font-size:13px;color:var(--mute);font-weight:600}.kpi b{font-size:clamp(22px,2vw,32px);font-weight:800;line-height:1.05}.kpi small{font-size:13px;color:var(--mute)}
 .kpi.good b{color:var(--ok)}.kpi.bad b{color:var(--red)}
 .kgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px;align-items:center}.kgrid input,.kgrid select{font:16px inherit;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px;min-width:0}
+.globe{flex:1;min-height:0;position:relative;border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2a1a10 0%,#0c0705 70%)}
+#globe{position:absolute;inset:0;width:100%;height:100%}
+.glegend{position:absolute;left:12px;bottom:10px;display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--ink);background:#0c0705cc;padding:8px 10px;border-radius:8px}.glegend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:8px;vertical-align:middle}
 .radar{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000;border-radius:8px;overflow:hidden}.radar img{max-width:100%;max-height:100%;object-fit:contain}
 .c3{grid-template-rows:minmax(0,1fr) minmax(0,.55fr) auto}
 .tvb .tabs{flex-wrap:nowrap;overflow-x:auto}.tvb .tabs button{padding:3px 9px;font-size:13px;flex:none}
@@ -160,6 +163,7 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
       <div class="tabs" id="vTabs" role="toolbar" aria-label="Views"></div>
       <div class="vbody">
         <div class="view" id="v0"><div class="rmap"><svg id="wmap" role="img" aria-label="World supply chain risk map"></svg><div class="rlist" id="rlist"></div></div></div>
+        <div class="view" id="v2"><div class="globe"><canvas id="globe" aria-label="Rotating globe with India to US and China to US shipping routes and risk hotspots" role="img"></canvas><div class="glegend"><span><i style="background:#ffb067"></i>India to US via Suez</span><span><i style="background:#7fd6ff"></i>China to US West Coast</span><span><i style="background:#c9a6ff"></i>China to US East Coast via Panama</span><span><i style="background:var(--red)"></i>Risk hotspot</span></div></div></div>
         <div class="view" id="v1"><div class="tabs sm" id="rTabs" role="toolbar" aria-label="Radar region"></div><div class="radar"><img id="radar" alt="Animated National Weather Service radar loop"></div></div>
       </div>
       <div class="src" id="vSrc"></div>
@@ -206,6 +210,7 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
 <dialog id="dlg2"><h2>Feed check</h2><div id="diagOut" class="body" style="max-height:60vh"></div><p style="display:flex;justify-content:flex-end"><button id="closeD">Close</button></p></dialog>
 
 <script src="assets/world.js"></script>
+<script src="assets/landdots.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -337,7 +342,8 @@ $('saveW').onclick=()=>{watch=$('watchTxt').value.trim()||DEF_WATCH;try{localSto
 /* ---------- Rotating views ---------- */
 const VIEWS=[
  {t:'World risk map',src:''},
- {t:'US weather radar',src:'National Weather Service radar loop, refreshed every 5 minutes.'}];
+ {t:'US weather radar',src:'National Weather Service radar loop, refreshed every 5 minutes.'},
+ {t:'Trade routes globe',src:'Typical ocean routes, not live vessel tracks. Hotspots from the risk map, refreshed each morning.'}];
 const RADAR=[['Continental US','https://radar.weather.gov/ridge/standard/CONUS-LARGE_loop.gif'],['Northeast','https://radar.weather.gov/ridge/standard/NORTHEAST_loop.gif']];
 let ri=0;
 function showRadar(i){ri=i;$('rTabs').innerHTML=RADAR.map((r,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${esc(r[0])}</button>`).join('');
@@ -353,6 +359,7 @@ function showView(i){
   $('vTitle').textContent=VIEWS[i].t;
   if(i===0)drawMap();
   if(i===1)showRadar(ri);
+  globeOn=(i===2);if(globeOn)requestAnimationFrame(globeFrame);
   $('vSrc').textContent=VIEWS[i].src;$('vSub').textContent=VIEWS[i].sub||'';
 }
 $('vTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vHold=Date.now()+5*60e3;showView(+b.dataset.i)});
@@ -375,6 +382,54 @@ function renderMarkets(){
   $('mkts').title='Yahoo Finance via GitHub, refreshed every 15 minutes; quotes may be delayed. 1-month trend.';
 }
 
+
+/* ---------- 3D globe ---------- */
+let globeOn=false,gRot=-40,gLast=0;
+const RAD=Math.PI/180,TILT=24*RAD;
+const ROUTES=[
+ {c:'#ffb067',w:[[18.95,72.95],[14,58],[12.4,45],[12.6,43.3],[20,38.4],[27.5,34],[29.9,32.55],[31.4,32.3],[34,24],[37.2,11.5],[36,-5.6],[37,-30],[40.5,-73.8]]},
+ {c:'#7fd6ff',w:[[31.2,121.8],[34,141],[46,-175],[42,-140],[33.7,-118.3]]},
+ {c:'#c9a6ff',w:[[31.2,121.8],[22,135],[12,-170],[8.8,-79.5],[9.4,-79.9],[17,-75],[25,-74],[40.5,-73.8]]}];
+const PORTS_G=[['Nhava Sheva',18.95,72.95],['Shanghai',31.2,121.8],['Los Angeles',33.7,-118.3],['New York / NJ',40.6,-74.05],['Suez',30.2,32.5],['Panama',9.1,-79.7]];
+function v3(lat,lon){const a=lat*RAD,b=lon*RAD;return [Math.cos(a)*Math.sin(b),Math.sin(a),Math.cos(a)*Math.cos(b)]}
+function slerp(p,q,t){const d=Math.acos(Math.max(-1,Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2])));if(d<1e-6)return p;const s=Math.sin(d),A=Math.sin((1-t)*d)/s,B=Math.sin(t*d)/s;return [A*p[0]+B*q[0],A*p[1]+B*q[1],A*p[2]+B*q[2]]}
+const RPTS=ROUTES.map(r=>{const pts=[];for(let i=0;i<r.w.length-1;i++){const p=v3(...r.w[i]),q=v3(...r.w[i+1]);const n=Math.max(4,Math.ceil(Math.acos(Math.max(-1,Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2])))/RAD/1.5));for(let k=0;k<n;k++)pts.push(slerp(p,q,k/n))}pts.push(v3(...r.w[r.w.length-1]));return {c:r.c,pts}});
+const DOTS=[];{const L=window.LANDDOTS||[];for(let i=0;i<L.length;i+=2)if(L[i+1]>-55)DOTS.push(v3(L[i+1],L[i]))}
+function rotp(p,rot){const cr=Math.cos(rot),sr=Math.sin(rot);let x=p[0]*cr+p[2]*sr,z=-p[0]*sr+p[2]*cr,y=p[1];const ct=Math.cos(TILT),st=Math.sin(TILT);const y2=y*ct-z*st,z2=y*st+z*ct;return [x,y2,z2]}
+function globeFrame(ts){
+  if(!globeOn)return;
+  const cv=$('globe');const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H){requestAnimationFrame(globeFrame);return}
+  const dpr=Math.min(2,window.devicePixelRatio||1);if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const dt=gLast?Math.min(100,ts-gLast):16;gLast=ts;
+  const slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gRot+=(slow?0:dt*0.006);const rot=gRot*RAD;
+  const R=Math.min(W,H)*0.44,cx=W/2,cy=H/2;
+  const P=p=>{const q=rotp(p,rot);return [cx+q[0]*R,cy-q[1]*R,q[2]]};
+  // atmosphere + ocean
+  let gr=g.createRadialGradient(cx,cy,R*0.9,cx,cy,R*1.18);gr.addColorStop(0,'rgba(242,111,33,.35)');gr.addColorStop(1,'rgba(242,111,33,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R*1.18,0,7);g.fill();
+  gr=g.createRadialGradient(cx-R*.35,cy-R*.35,R*.1,cx,cy,R);gr.addColorStop(0,'#2b2019');gr.addColorStop(1,'#120c09');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();
+  // land dots
+  for(const d of DOTS){const [x,y,z]=P(d);if(z<0)continue;g.fillStyle=`rgba(242,150,90,${(0.25+0.65*z).toFixed(2)})`;const s=0.6+1.4*z;g.fillRect(x-s/2,y-s/2,s,s)}
+  // routes
+  const off=(ts/40)%40;
+  for(const r of RPTS){const pp=r.pts.map(P);
+    for(const pass of [0,1]){g.beginPath();let on=false;for(const [x,y,z] of pp){if(z<0.02){on=false;continue}if(!on){g.moveTo(x,y);on=true}else g.lineTo(x,y)}
+      g.strokeStyle=r.c;g.lineCap='round';
+      if(pass===0){g.globalAlpha=.35;g.lineWidth=5;g.shadowColor=r.c;g.shadowBlur=14;g.setLineDash([])}else{g.globalAlpha=1;g.lineWidth=2.2;g.shadowBlur=6;g.setLineDash([10,14]);g.lineDashOffset=-off}
+      g.stroke()}
+    g.globalAlpha=1;g.shadowBlur=0;g.setLineDash([])}
+  // hotspots
+  const items=(RISKS&&RISKS.items)||[];const pulse=(ts%2000)/2000;
+  items.forEach((h,i)=>{const [x,y,z]=P(v3(h.lat,h.lon));if(z<0.05)return;const col=h.level==='hi'?'#ff6b7f':h.level==='lo'?'#2ec27e':'#ffc857';
+    g.globalAlpha=(1-pulse)*z;g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.arc(x,y,6+pulse*16,0,7);g.stroke();
+    g.globalAlpha=1;g.fillStyle=col;g.beginPath();g.arc(x,y,6,0,7);g.fill();g.fillStyle='#120c09';g.font='800 9px system-ui';g.textAlign='center';g.fillText(String(i+1),x,y+3)});
+  // ports
+  g.font='600 13px "Schibsted Grotesk",system-ui';g.textAlign='left';
+  for(const [n,la,lo] of PORTS_G){const [x,y,z]=P(v3(la,lo));if(z<0.15)continue;g.globalAlpha=Math.min(1,z*1.4);g.fillStyle='#fff';g.beginPath();g.arc(x,y,3,0,7);g.fill();g.fillStyle='#fff3ea';g.fillText(n,x+7,y-6)}
+  g.globalAlpha=1;
+  requestAnimationFrame(globeFrame);
+}
 
 /* Risk map */
 let RISKS=null;
