@@ -21,7 +21,7 @@ header{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 h1{color:var(--onbg);font-size:30px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
 h1 small{display:block;font-size:14px;font-weight:600;color:var(--onbg);opacity:.8;margin-top:4px;letter-spacing:0}
 .clocks{display:flex;gap:22px;flex-wrap:wrap}
-.logo{flex:1;display:flex;justify-content:center;align-items:center;min-width:120px}.logo img{max-height:64px;max-width:260px;object-fit:contain}
+.logo{flex:1;display:flex;justify-content:center;align-items:center;min-width:120px}.logo img{height:52px;max-width:280px;object-fit:contain;background:#fff;border-radius:10px;padding:6px 14px}
 .clock b{display:block;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
 .clock span{font-size:13px;color:var(--onbg);opacity:.8}
 .clock b{color:var(--onbg)}.clock.home b{color:#fff}
@@ -116,7 +116,7 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
 <header>
   <h1>Supply chain monitor<small>Piramal Critical Care · US</small></h1>
   <div class="wx" id="wx" title="Open-Meteo forecast for Bethlehem, PA, updated hourly"><b>--°</b><div>Bethlehem weather loading</div></div>
-  <div class="logo"><img id="logo" src="assets/piramal-logo.png" alt="Piramal" onerror="this.style.display='none'"></div>
+  <div class="logo"><img id="logo" src="assets/piramal-logo.svg" alt="Piramal" onerror="this.style.display='none'"></div>
   <div class="clocks" id="clocks"></div>
 </header>
 
