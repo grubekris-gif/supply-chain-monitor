@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#04140d;--panel:#0a2117;--line:#17382a;--ink:#e8f3ee;--mute:#8fb3a3;--em:#00a86b;--pink:#ffd6e0;--red:#ff6b7f;--amb:#ffc857;color-scheme:dark}
+:root{--bg:#F26F21;--deep:#120c09;--panel:#1d1511;--line:#3a2a21;--ink:#fff3ea;--mute:#c9b2a4;--em:#F26F21;--ok:#2ec27e;--onbg:#1a0d05;--pink:#ffd6e0;--red:#ff6b7f;--amb:#ffc857;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -18,12 +18,12 @@ button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--em);outline-offset:2px}
 .app{display:grid;grid-template-rows:auto auto 1fr auto;height:100vh;gap:10px;padding:12px 16px}
 header{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-h1{font-size:30px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
-h1 small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:4px;letter-spacing:0}
+h1{color:var(--onbg);font-size:30px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h1 small{display:block;font-size:14px;font-weight:600;color:var(--onbg);opacity:.8;margin-top:4px;letter-spacing:0}
 .clocks{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 .clock b{display:block;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
-.clock span{font-size:13px;color:var(--mute)}
-.clock.home b{color:var(--em)}
+.clock span{font-size:13px;color:var(--onbg);opacity:.8}
+.clock b{color:var(--onbg)}.clock.home b{color:#fff}
 .wx{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:10px;padding:8px 14px}
 .wx b{font-size:28px}
 .wx div{font-size:13px;color:var(--mute)}
@@ -45,15 +45,15 @@ h2 em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-
 .item h3{margin:0;font-size:15px;font-weight:700;display:flex;gap:8px;align-items:baseline}
 .item p{margin:2px 0 0;color:#cfe3da;font-size:14px}
 .tag{font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
-.hi{background:var(--red);color:#2a0008}.md{background:var(--amb);color:#2b1d00}.lo{background:var(--em);color:#00200f}
+.hi{background:var(--red);color:#2a0008}.md{background:var(--amb);color:#2b1d00}.lo{background:var(--ok);color:#00200f}
 .dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.dt{background:var(--bg);border-radius:8px;padding:8px}
+.dt{background:var(--deep);border-radius:8px;padding:8px}
 .dt b{font-size:24px;font-weight:800;color:var(--pink);display:block;line-height:1.05}
 .dt span{font-size:13px;color:var(--mute);display:block}
 .dt.past b{color:var(--mute)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .tabs button{min-height:32px;padding:4px 12px;font-size:14px}
-.tabs button[aria-pressed=true]{background:var(--em);color:#00200f;border-color:var(--em);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--em);color:#1a0d05;border-color:var(--em);font-weight:700}
 .views{position:relative}
 .vbody{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0;display:none;flex-direction:column;min-height:0;overflow:hidden}
@@ -62,7 +62,7 @@ h2 em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-
 .tabs.sm button{min-height:30px;padding:3px 10px;font-size:13px}
 .vbar{height:3px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.vbar i{display:block;height:100%;width:0;background:var(--em)}
 .fr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;height:100%;min-height:0}
-.card{background:var(--bg);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.card{background:var(--deep);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:0}
 .card h3{margin:0;font-size:15px;font-weight:700;color:var(--mute)}
 .big{font-size:40px;font-weight:800;line-height:1}.big small{font-size:16px;font-weight:600;margin-left:8px}
 .up{color:var(--red)}.dn{color:var(--em)}.flat{color:var(--mute)}
@@ -76,7 +76,7 @@ h2 em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-
 .rlist{overflow:auto;scrollbar-width:none;font-size:13px;columns:2;column-gap:18px}.rlist .item{break-inside:avoid;border-top:0}
 .rlist .item{padding:5px 0}.rlist .item h3{font-size:14px}.rlist .item p{font-size:13px}
 .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;flex:none}
-.num.hi{background:var(--red);color:#2a0008}.num.md{background:var(--amb);color:#2b1d00}.num.lo{background:var(--em);color:#00200f}.num.gd{background:#ff9f43;color:#2b1200}
+.num.hi{background:var(--red);color:#2a0008}.num.md{background:var(--amb);color:#2b1d00}.num.lo{background:var(--ok);color:#00200f}.num.gd{background:#ff9f43;color:#2b1200}
 .pulse{animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
 .db{display:grid;gap:12px}
@@ -90,11 +90,11 @@ h2 em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-
 .sum b{font-size:28px;font-weight:800;color:var(--pink);display:block;line-height:1}
 .sum span{font-size:13px;color:var(--mute)}
 iframe{border:0;width:100%;flex:1;border-radius:8px;min-height:0}
-footer{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
+footer{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--onbg);font-weight:500;flex-wrap:wrap}
 footer .sp{margin-left:auto}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:560px;width:92vw}
 dialog::backdrop{background:#000a}
-textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 .empty{color:var(--mute);font-size:14px;padding:6px 0}
 @media (max-width:1200px){.app{height:auto}main{grid-template-columns:1fr}.col{grid-template-rows:none!important}section{max-height:none}.c2>section{height:70vh}.c3 section:last-child{height:360px}.charts{grid-template-columns:1fr;height:auto}.charts>div{height:170px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -171,7 +171,7 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--bg);c
   <h2>FDA shortage watchlist</h2>
   <p class="empty">Drug names to track, separated by commas. Saved in this browser only.</p>
   <textarea id="watchTxt" aria-label="Watchlist"></textarea>
-  <p style="display:flex;gap:8px;justify-content:flex-end"><button id="cancelW">Cancel</button><button id="saveW" style="background:var(--em);color:#00200f;font-weight:700">Save</button></p>
+  <p style="display:flex;gap:8px;justify-content:flex-end"><button id="cancelW">Cancel</button><button id="saveW" style="background:var(--em);color:#1a0d05;font-weight:700">Save</button></p>
 </dialog>
 <dialog id="dlg2"><h2>Feed check</h2><div id="diagOut" class="body" style="max-height:60vh"></div><p style="display:flex;justify-content:flex-end"><button id="closeD">Close</button></p></dialog>
 
@@ -289,10 +289,10 @@ $('saveW').onclick=()=>{watch=$('watchTxt').value.trim()||DEF_WATCH;try{localSto
 
 /* ---------- Rotating views ---------- */
 const VIEWS=[
- {t:'Port and vessel traffic',src:'Live AIS ship positions from VesselFinder. Ports change every 30 seconds. Congestion wait times are not available from a free source.'},
+ {t:'Port and vessel traffic',src:'Live AIS ship positions from VesselFinder. Ports switch every minute. Congestion wait times are not available from a free source.'},
  {t:'Freight rates',src:''},
  {t:'World risk map',src:''}];
-const PORTS=[['NY / NJ',40.66,-74.08,11],['Philadelphia',39.89,-75.15,12],['Baltimore',39.25,-76.55,11],['Mumbai / Nhava Sheva',18.95,72.95,11]];
+const PORTS=[['NY / NJ',40.66,-74.08,11],['Mumbai / Nhava Sheva',18.95,72.95,11]];
 let vi=0,pi=0,vStart=Date.now(),vHold=0;const VMS=120e3;
 function showView(i){
   vi=i;vStart=Date.now();
@@ -315,7 +315,7 @@ setInterval(()=>{
   const el=Date.now()-vStart;$('vProg').style.width=Math.min(100,el/VMS*100)+'%';
   if(Date.now()<vHold){$('vProg').style.width='0';return}
   if(el>=VMS){showView((vi+1)%VIEWS.length);return}
-  if(vi===0){const k=Math.floor(el/30e3)%PORTS.length;if(k!==pi)showPort(k)}
+  if(vi===0){const k=Math.floor(el/60e3)%PORTS.length;if(k!==pi)showPort(k)}
 },1000);
 
 /* Freight */
@@ -357,9 +357,9 @@ function drawMap(){
   const col={hi:'var(--red)',md:'var(--amb)',lo:'var(--em)'};
   const x0=X(-100),x1=X(145),y0=Y(62),y1=Y(-14);
   $('wmap').setAttribute('viewBox',`${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1-x0).toFixed(1)} ${(y1-y0).toFixed(1)}`);
-  $('wmap').innerHTML=`<path d="${W.d}" fill="#15402e" stroke="#1f5a41" stroke-width=".5"/>`+
-    gd.map(g=>`<g><circle cx="${X(g.lon).toFixed(1)}" cy="${Y(g.lat).toFixed(1)}" r="6" fill="${g.level==='Red'?'var(--red)':'#ff9f43'}" opacity=".9"/><rect x="${(X(g.lon)-3).toFixed(1)}" y="${(Y(g.lat)-3).toFixed(1)}" width="6" height="6" fill="#04140d" transform="rotate(45 ${X(g.lon).toFixed(1)} ${Y(g.lat).toFixed(1)})"/></g>`).join('')+
-    items.map((r,i)=>{const x=X(r.lon).toFixed(1),y=Y(r.lat).toFixed(1);return `<g>${r.level==='hi'?`<circle class="pulse" cx="${x}" cy="${y}" r="9" fill="${col[r.level]}"/>`:''}<circle cx="${x}" cy="${y}" r="9" fill="${col[r.level]||col.md}" stroke="#04140d" stroke-width="1.5"/><text x="${x}" y="${(+y+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#04140d">${i+1}</text></g>`}).join('');
+  $('wmap').innerHTML=`<path d="${W.d}" fill="#3a2a21" stroke="#4d382c" stroke-width=".5"/>`+
+    gd.map(g=>`<g><circle cx="${X(g.lon).toFixed(1)}" cy="${Y(g.lat).toFixed(1)}" r="6" fill="${g.level==='Red'?'var(--red)':'#ff9f43'}" opacity=".9"/><rect x="${(X(g.lon)-3).toFixed(1)}" y="${(Y(g.lat)-3).toFixed(1)}" width="6" height="6" fill="#120c09" transform="rotate(45 ${X(g.lon).toFixed(1)} ${Y(g.lat).toFixed(1)})"/></g>`).join('')+
+    items.map((r,i)=>{const x=X(r.lon).toFixed(1),y=Y(r.lat).toFixed(1);return `<g>${r.level==='hi'?`<circle class="pulse" cx="${x}" cy="${y}" r="9" fill="${col[r.level]}"/>`:''}<circle cx="${x}" cy="${y}" r="9" fill="${col[r.level]||col.md}" stroke="#120c09" stroke-width="1.5"/><text x="${x}" y="${(+y+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#120c09">${i+1}</text></g>`}).join('');
   $('rlist').innerHTML=items.map((r,i)=>`<div class="item"><h3><span class="num ${esc(r.level)}">${i+1}</span>${esc(r.name)}</h3><p>${esc(r.note)}</p></div>`).join('')+
     (gd.length?`<div class="item"><h3><span class="num gd">!</span>Live disaster alerts (GDACS)</h3><p>${gd.slice(0,4).map(g=>esc(g.level+' '+g.type+': '+(g.country||g.title))).join('<br>')}</p></div>`:'');
   VIEWS[2].src=`Hotspots and notes curated by Claude, as of ${RISKS?fmtD(RISKS.asof):'n/a'}. Orange and red diamonds are live GDACS disaster alerts${gd.length?'':' (none active right now)'}.`;
