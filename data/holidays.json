@@ -1,0 +1,23 @@
+{
+  "asof": "2026-12-13",
+  "note": "Official calendars: China State Council (via Beijing gov), India (Maharashtra list), US federal. Factory windows around Chinese New Year are typical patterns, not official dates.",
+  "items": [
+    {"c": "US", "s": "2026-12-25", "n": "Christmas Day", "i": "Ports, carriers and most warehouses closed; CBP entry processing limited."},
+    {"c": "IN", "s": "2026-12-25", "n": "Christmas", "i": "National holiday; Indian customs and banks closed."},
+    {"c": "UK", "s": "2026-12-25", "e": "2026-12-28", "n": "Christmas and Boxing Day", "i": "UK ports and hauliers on reduced service through the substitute day."},
+    {"c": "US", "s": "2027-01-01", "n": "New Year's Day", "i": "Ports and carriers closed; expect a backlog the following week."},
+    {"c": "CN", "s": "2027-01-01", "e": "2027-01-03", "n": "New Year holiday", "i": "Three-day closure; no make-up workdays."},
+    {"c": "US", "s": "2027-01-18", "n": "Martin Luther King Jr. Day", "i": "Federal offices (FDA, CBP HQ) closed; ports generally operate."},
+    {"c": "CN", "s": "2027-01-22", "e": "2027-02-04", "n": "Pre-holiday factory wind-down", "i": "Typical slowdown before Spring Festival. Plan to load China cargo by mid-January."},
+    {"c": "IN", "s": "2027-01-26", "n": "Republic Day", "i": "National holiday; JNPT customs and banks closed."},
+    {"c": "CN", "s": "2027-02-05", "e": "2027-02-13", "n": "Spring Festival (Chinese New Year)", "i": "Official 9-day closure. Factories restart Feb 14 to 20; full output late Feb or early March."},
+    {"c": "US", "s": "2027-02-15", "n": "Presidents' Day", "i": "Federal offices closed; ports generally operate."},
+    {"c": "IN", "s": "2027-03-10", "n": "Ramzan-Id", "i": "Maharashtra holiday; slower clearance at Nhava Sheva."},
+    {"c": "IN", "s": "2027-03-23", "n": "Holi", "i": "Maharashtra holiday; trucking and plant staffing thin for 1 to 2 days."},
+    {"c": "IN", "s": "2027-03-26", "n": "Good Friday", "i": "Maharashtra holiday; UK also closed (Good Friday)."},
+    {"c": "CN", "s": "2027-04-03", "e": "2027-04-05", "n": "Qingming Festival", "i": "Three-day closure."},
+    {"c": "IN", "s": "2027-04-14", "n": "Ambedkar Jayanti", "i": "Public holiday in Maharashtra."},
+    {"c": "CN", "s": "2027-05-01", "e": "2027-05-05", "n": "Labor Day holiday", "i": "Five-day closure; make-up workday May 8."},
+    {"c": "US", "s": "2027-05-31", "n": "Memorial Day", "i": "Ports, carriers and warehouses closed."}
+  ]
+}
