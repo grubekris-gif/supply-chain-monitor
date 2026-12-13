@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply chain monitor</title>
-<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, a rotating world risk map and US weather radar, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
+<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, a rotating world risk map and US weather radar, a markets snapshot of oil, diesel, rupee, dollar and Indian pharma stocks, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,13 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(
 .col{display:grid;gap:12px;min-height:0}
 .c1{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 #tar{overflow:auto;flex:1;min-height:0;scrollbar-width:none}
-.c2{grid-template-rows:minmax(0,1fr)}
+.c2{grid-template-rows:minmax(0,1fr) auto}
+.mkts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.mk{background:var(--panel);border-radius:12px;padding:10px 12px 8px;display:flex;flex-direction:column;gap:2px}
+.mk span{font-size:13px;color:var(--mute);font-weight:600}.mk b{font-size:clamp(22px,1.9vw,32px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}.mk small{font-size:13px;font-weight:700}
+.spark{width:100%;height:34px;display:block;margin-top:2px}
+.up{color:var(--red)}.dn{color:var(--ok)}.flat{color:var(--mute)}
+.mk.inv .up{color:var(--ok)}.mk.inv .dn{color:var(--red)}
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .kpi{background:var(--panel);border-radius:12px;padding:10px 12px;min-height:110px;display:flex;flex-direction:column;gap:2px}
 .kpi span{font-size:13px;color:var(--mute);font-weight:600}.kpi b{font-size:clamp(22px,2vw,32px);font-weight:800;line-height:1.05}.kpi small{font-size:13px;color:var(--mute)}
@@ -76,7 +82,7 @@ h2 em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-
 .card{background:var(--deep);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:0}
 .card h3{margin:0;font-size:15px;font-weight:700;color:var(--mute)}
 .big{font-size:40px;font-weight:800;line-height:1}.big small{font-size:16px;font-weight:600;margin-left:8px}
-.up{color:var(--red)}.dn{color:var(--em)}.flat{color:var(--mute)}
+
 .spark{width:100%;height:56px;display:block}
 .lane{display:grid;grid-template-columns:minmax(0,1fr) 64px 52px;gap:8px;align-items:center;font-size:14px;padding:3px 0}
 .lane .bar{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px}.lane .bar i{display:block;height:100%;background:var(--pink);border-radius:3px}
@@ -147,6 +153,7 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
       <div class="src" id="vSrc"></div>
       <div class="vbar"><i id="vProg"></i></div>
     </section>
+    <div class="mkts" id="mkts" aria-label="Markets snapshot"></div>
   </div>
 
   <div class="col c3">
@@ -333,6 +340,18 @@ setInterval(()=>{
 },1000);
 
 let RATES=null,LIVE=null;
+function spark(vals){if(!vals||vals.length<2)return '';const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;
+  const pts=vals.map((v,i)=>`${(i/(vals.length-1)*300).toFixed(1)},${(32-(v-mn)/r*28).toFixed(1)}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 300 34" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--pink)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+function renderMarkets(){
+  const M=LIVE&&LIVE.markets;
+  if(!M||!M.length){$('mkts').innerHTML='<div class="mk"><span>Markets</span><small class="flat">Market data not available yet.</small></div>';return}
+  $('mkts').innerHTML=M.map(m=>{const c=m.prev?(m.v-m.prev)/m.prev*100:0;const cls=c>0.005?'up':c<-0.005?'dn':'flat';
+    const val=Number(m.v).toLocaleString('en-US',{minimumFractionDigits:m.dp,maximumFractionDigits:m.dp});
+    return `<div class="mk${m.sym==='^CNXPHARMA'?' inv':''}"><span>${esc(m.k)}</span><b>${esc(m.unit)}${esc(val)}</b><small class="${cls}">${c>0?'▲':c<0?'▼':''} ${Math.abs(c).toFixed(2)}% today</small>${spark(m.spark)}</div>`}).join('');
+  $('mkts').title='Yahoo Finance via GitHub, refreshed every 15 minutes; quotes may be delayed. 1-month trend.';
+}
+
 
 /* Risk map */
 let RISKS=null;
@@ -358,7 +377,7 @@ async function loadData(){
   try{TAR=await getJ('data/tariffs.json')}catch(e){}renderTariffs();
   try{RISKS=await getJ('data/risks.json')}catch(e){}
   try{LIVE=await getJ('live.json')}catch(e){}
-  if(vi===0)drawMap();setStat('Data',hm(new Date()));
+  renderMarkets();if(vi===0)drawMap();setStat('Data',hm(new Date()));
 }
 showView(0);loadBrief();loadData();
 setInterval(loadData,15*60e3);setInterval(loadBrief,30*60e3);

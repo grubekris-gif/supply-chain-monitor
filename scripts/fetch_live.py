@@ -1,5 +1,5 @@
 """Fetch live data for the dashboard into live.json: EIA weekly diesel prices and GDACS disaster alerts."""
-import io, json, sys, time, urllib.request, xml.etree.ElementTree as ET
+import io, json, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 
 UA = {"User-Agent": "Mozilla/5.0 (supply chain dashboard)"}
 
@@ -56,8 +56,36 @@ def gdacs():
     print(f"gdacs: {len(out)} orange/red events")
     return out
 
+MARKETS = [
+    ("Brent crude", "BZ=F", "$", 2),
+    ("ULSD diesel futures", "HO=F", "$", 3),
+    ("USD / INR", "INR=X", "₹", 2),
+    ("US dollar index", "DX-Y.NYB", "", 2),
+    ("Nifty Pharma", "^CNXPHARMA", "", 0),
+]
+
+def markets():
+    out = []
+    for name, sym, unit, dp in MARKETS:
+        try:
+            url = "https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(sym) + "?range=1mo&interval=1d"
+            j = json.loads(get(url))
+            r = j["chart"]["result"][0]
+            meta = r["meta"]
+            closes = [c for c in r["indicators"]["quote"][0]["close"] if c is not None]
+            price = meta.get("regularMarketPrice") or closes[-1]
+            prev = meta.get("chartPreviousClose") if len(closes) < 2 else closes[-2]
+            if closes and abs(closes[-1] - price) / price > 1e-6:
+                prev = closes[-1]
+            out.append({"k": name, "sym": sym, "unit": unit, "dp": dp, "v": price, "prev": prev,
+                        "spark": closes[-22:], "t": meta.get("regularMarketTime")})
+            print(f"market {sym}: {price}")
+        except Exception as e:
+            print(f"warn: market {sym}: {e}")
+    return out
+
 if __name__ == "__main__":
     path = sys.argv[1] if len(sys.argv) > 1 else "live.json"
-    data = {"at": int(time.time() * 1000), "diesel": diesel(), "gdacs": gdacs()}
+    data = {"at": int(time.time() * 1000), "diesel": diesel(), "gdacs": gdacs(), "markets": markets()}
     json.dump(data, open(path, "w"))
     print("wrote", path)
