@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply chain monitor</title>
-<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, rotating views of live port vessel traffic, freight rates, a world risk map and a daily brief, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
+<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, rotating views of live port vessel traffic, freight rates and a world risk map, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -131,7 +131,6 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--bg);c
         <div class="view" id="v0"><div class="tabs sm" id="pTabs" role="toolbar" aria-label="Ports"></div><iframe id="vf" title="Live vessel positions" loading="lazy"></iframe></div>
         <div class="view" id="v1"></div>
         <div class="view" id="v2"><div class="rmap"><svg id="wmap" role="img" aria-label="World supply chain risk map"></svg><div class="rlist" id="rlist"></div></div></div>
-        <div class="view" id="v3"></div>
       </div>
       <div class="src" id="vSrc"></div>
       <div class="vbar"><i id="vProg"></i></div>
@@ -292,8 +291,7 @@ $('saveW').onclick=()=>{watch=$('watchTxt').value.trim()||DEF_WATCH;try{localSto
 const VIEWS=[
  {t:'Port and vessel traffic',src:'Live AIS ship positions from VesselFinder. Ports change every 30 seconds. Congestion wait times are not available from a free source.'},
  {t:'Freight rates',src:''},
- {t:'World risk map',src:''},
- {t:"Today's brief",src:''}];
+ {t:'World risk map',src:''}];
 const PORTS=[['NY / NJ',40.66,-74.08,11],['Philadelphia',39.89,-75.15,12],['Baltimore',39.25,-76.55,11],['Mumbai / Nhava Sheva',18.95,72.95,11]];
 let vi=0,pi=0,vStart=Date.now(),vHold=0;const VMS=120e3;
 function showView(i){
@@ -368,12 +366,7 @@ function drawMap(){
   if(vi===2)$('vSrc').textContent=VIEWS[2].src;
 }
 
-/* Today's brief */
-function renderToday(){
-  $('v3').innerHTML=`<div class="db">${TODAY.map(i=>`<div class="item"><h3><span class="tag ${esc(i.level)}">${LBL[i.level]||'Watch'}</span>${esc(i.title)}</h3><p>${esc(i.text)}</p><small>${esc(i.src||'')}</small></div>`).join('')||'<div class="empty">No brief yet today.</div>'}</div>`;
-  VIEWS[3].src=`Events relevant to Piramal Critical Care's supply chain, written by Claude each morning. As of ${fmtD(BRIEF_DATE)}.`;
-  if(vi===3)$('vSrc').textContent=VIEWS[3].src;
-}
+function renderToday(){}
 
 async function loadData(){
   try{RATES=await getJ('data/rates.json')}catch(e){}
@@ -430,7 +423,7 @@ setInterval(()=>{const s=$('tv').src;$('tv').src='about:blank';setTimeout(()=>$(
 
 /* ---------- Slow auto-scroll for long panels (pauses on hover) ---------- */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  for(const id of ['brief','fda','nws','v3','rlist']){
+  for(const id of ['brief','fda','nws','rlist']){
     const el=$(id);let hold=60,pos=0;
     el.addEventListener('mouseenter',()=>hold=1e9);el.addEventListener('mouseleave',()=>{hold=40;pos=el.scrollTop});
     setInterval(()=>{if(hold>0){hold--;return}if(el.scrollHeight<=el.clientHeight+2)return;
