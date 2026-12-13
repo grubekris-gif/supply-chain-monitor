@@ -31,8 +31,9 @@ h1 small{display:block;font-size:14px;font-weight:600;color:var(--onbg);opacity:
 .tape{min-height:46px;background:var(--panel);border-radius:10px;overflow:hidden}
 main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1.05fr);gap:12px;min-height:0}
 .col{display:grid;gap:12px;min-height:0}
-.c1{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
-#tar{overflow:auto;flex:1;min-height:0;scrollbar-width:none}
+.c1{grid-template-rows:minmax(0,1fr)}
+#briefWrap{scrollbar-width:none}
+.subh{margin:14px 0 4px;padding-top:10px;border-top:2px solid var(--em);font-size:16px;font-weight:800;display:flex;gap:8px;align-items:baseline}.subh em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-left:auto}
 .c2{grid-template-rows:minmax(0,1fr) auto}
 .mkts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .mk{background:var(--panel);border-radius:12px;padding:10px 12px 8px;display:flex;flex-direction:column;gap:2px}
@@ -131,14 +132,15 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
 <main>
   <div class="col c1">
     <section>
-      <h2>Situation brief <em id="briefDate"></em></h2>
-      <div class="body" id="brief"></div>
+      <h2>Situation brief and tariff alerts <em id="briefDate"></em></h2>
+      <div class="body" id="briefWrap">
+        <h3 class="subh" style="margin-top:0;padding-top:0;border:0">US tariff alerts: India and China pharma <em id="tarAsof"></em></h3>
+        <div id="tar"></div>
+        <div class="src" id="tarSrc"></div>
+        <h3 class="subh">Supply chain issues</h3>
+        <div id="brief"></div>
+      </div>
       <div class="src">Researched by Claude from published reports. Refreshed every weekday morning at 6:52 AM ET.</div>
-    </section>
-    <section>
-      <h2>Tariffs: India and China pharma <em id="tarAsof"></em></h2>
-      <div id="tar"></div>
-      <div class="src" id="tarSrc"></div>
     </section>
   </div>
 
@@ -416,7 +418,7 @@ setInterval(()=>{const s=$('tv').src;$('tv').src='about:blank';setTimeout(()=>$(
 
 /* ---------- Slow auto-scroll for long panels (pauses on hover) ---------- */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  for(const id of ['brief','fda','nws','rlist','tar']){
+  for(const id of ['briefWrap','fda','nws','rlist']){
     const el=$(id);let hold=60,pos=0;
     el.addEventListener('mouseenter',()=>hold=1e9);el.addEventListener('mouseleave',()=>{hold=40;pos=el.scrollTop});
     setInterval(()=>{if(hold>0){hold--;return}if(el.scrollHeight<=el.clientHeight+2)return;
