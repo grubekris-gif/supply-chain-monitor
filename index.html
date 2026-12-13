@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply chain monitor</title>
-<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, a rotating world risk map and US weather radar, a row of editable KPI tiles, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
+<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, a rotating world risk map and US weather radar, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(
 .col{display:grid;gap:12px;min-height:0}
 .c1{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 #tar{overflow:auto;flex:1;min-height:0;scrollbar-width:none}
-.c2{grid-template-rows:minmax(0,1fr) auto}
+.c2{grid-template-rows:minmax(0,1fr)}
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .kpi{background:var(--panel);border-radius:12px;padding:10px 12px;min-height:110px;display:flex;flex-direction:column;gap:2px}
 .kpi span{font-size:13px;color:var(--mute);font-weight:600}.kpi b{font-size:clamp(22px,2vw,32px);font-weight:800;line-height:1.05}.kpi small{font-size:13px;color:var(--mute)}
@@ -147,7 +147,6 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
       <div class="src" id="vSrc"></div>
       <div class="vbar"><i id="vProg"></i></div>
     </section>
-    <div class="kpis" id="kpis" title="Click to edit. Saved on this computer only."></div>
   </div>
 
   <div class="col c3">
@@ -185,9 +184,6 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
   <textarea id="watchTxt" aria-label="Watchlist"></textarea>
   <p style="display:flex;gap:8px;justify-content:flex-end"><button id="cancelW">Cancel</button><button id="saveW" style="background:var(--em);color:#1a0d05;font-weight:700">Save</button></p>
 </dialog>
-<dialog id="dlgK"><h2>Edit KPI tiles</h2><p class="empty">Saved in this browser only, never uploaded. Leave a name blank to hide a tile. Status colors the number.</p>
-<div class="kgrid" id="kForm"></div>
-<p style="display:flex;gap:8px;justify-content:flex-end"><button id="kCancel">Cancel</button><button id="kSave" style="background:var(--em);color:#1a0d05;font-weight:700">Save</button></p></dialog>
 <dialog id="dlg2"><h2>Feed check</h2><div id="diagOut" class="body" style="max-height:60vh"></div><p style="display:flex;justify-content:flex-end"><button id="closeD">Close</button></p></dialog>
 
 <script src="assets/world.js"></script>
@@ -408,20 +404,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       pos+=0.5;el.scrollTop=pos;if(el.scrollTop+el.clientHeight>=el.scrollHeight-1){hold=80;setTimeout(()=>{pos=0;el.scrollTop=0;hold=60},4000)}},50);
   }
 }
-
-/* ---------- KPI tiles (stored only in this browser) ---------- */
-const KDEF=[['OTIF',''],['Days of supply',''],['Open POs',''],['Backorders',''],['Inbound containers',''],['Inventory value','']].map(([l,v])=>({l,v,n:'',s:''}));
-let KPI;try{KPI=JSON.parse(localStorage.getItem('scd.kpi'))||KDEF}catch(e){KPI=KDEF}
-function renderKpi(){
-  const t=KPI.filter(k=>k.l);
-  $('kpis').style.gridTemplateColumns=`repeat(${Math.max(1,t.length)},minmax(0,1fr))`;
-  $('kpis').innerHTML=t.map(k=>`<div class="kpi ${esc(k.s)}"><span>${esc(k.l)}</span><b>${esc(k.v||'–')}</b><small>${esc(k.n||(k.v?'':'Click to enter'))}</small></div>`).join('');
-}
-function kForm(){$('kForm').innerHTML='<b>Name</b><b>Value</b><b>Note / target</b><b>Status</b>'+KPI.map((k,i)=>`<input id="kl${i}" value="${esc(k.l)}" aria-label="Name ${i+1}"><input id="kv${i}" value="${esc(k.v)}" aria-label="Value ${i+1}"><input id="kn${i}" value="${esc(k.n)}" aria-label="Note ${i+1}"><select id="ks${i}" aria-label="Status ${i+1}">${[['','Neutral'],['good','On target'],['bad','Off target']].map(([v,l])=>`<option value="${v}"${k.s===v?' selected':''}>${l}</option>`).join('')}</select>`).join('')}
-$('kpis').onclick=()=>{kForm();$('dlgK').showModal()};
-$('kCancel').onclick=()=>$('dlgK').close();
-$('kSave').onclick=()=>{KPI=KPI.map((k,i)=>({l:$('kl'+i).value.trim(),v:$('kv'+i).value.trim(),n:$('kn'+i).value.trim(),s:$('ks'+i).value}));try{localStorage.setItem('scd.kpi',JSON.stringify(KPI))}catch(e){}$('dlgK').close();renderKpi()};
-renderKpi();
 
 /* ---------- Feed check ---------- */
 const CHECKS=[
