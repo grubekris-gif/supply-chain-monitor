@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply chain monitor</title>
-<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, rotating views of live port vessel traffic, freight rates and a world risk map, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
+<meta name="claude:search" content="An always-on office wall dashboard for a pharmaceutical supply chain team. It shows live commodity and currency tickers, a rotating world risk map and US weather radar, an FDA drug shortage watchlist, weather alerts, a live wind map, world clocks (Eastern, Central, India, UK, China) live TV news streams, and a dated situation brief with countdowns to key deadlines. Dark, full-screen layout made for a TV or monitor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,8 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(
 .col{display:grid;gap:12px;min-height:0}
 .c1{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 #tar{overflow:auto;flex:1;min-height:0;scrollbar-width:none}
-.c2{grid-template-rows:minmax(0,1fr) 190px}
+.c2{grid-template-rows:minmax(0,1fr)}
+.radar{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000;border-radius:8px;overflow:hidden}.radar img{max-width:100%;max-height:100%;object-fit:contain}
 .c3{grid-template-rows:minmax(0,1fr) minmax(0,.55fr) auto}
 .tvb .tabs{flex-wrap:nowrap;overflow-x:auto}.tvb .tabs button{padding:3px 9px;font-size:13px;flex:none}
 .tvf{aspect-ratio:16/9;display:flex}.tvf iframe{height:100%}
@@ -77,7 +78,7 @@ h2 em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-
 .lane b{text-align:right}.lane span:last-child{text-align:right}
 .est{font-size:12px;font-weight:700;background:var(--amb);color:#2b1d00;border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:middle}
 .rmap{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;height:100%;min-height:0}
-.rmap svg{width:100%;height:auto;max-height:44vh;display:block}
+.rmap svg{width:100%;height:auto;max-height:52vh;display:block}
 .rlist{overflow:auto;scrollbar-width:none;font-size:13px;columns:2;column-gap:18px}.rlist .item{break-inside:avoid;border-top:0}
 .rlist .item{padding:5px 0}.rlist .item h3{font-size:14px}.rlist .item p{font-size:13px}
 .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:800;flex:none}
@@ -135,14 +136,12 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
       <h2><span id="vTitle">Loading</span> <em id="vSub"></em></h2>
       <div class="tabs" id="vTabs" role="toolbar" aria-label="Views"></div>
       <div class="vbody">
-        <div class="view" id="v0"><div class="tabs sm" id="pTabs" role="toolbar" aria-label="Ports"></div><iframe id="vf" title="Live vessel positions"></iframe><div class="src">Map blank? <a id="vfLink" href="https://www.vesselfinder.com" target="_blank" rel="noopener" style="text-decoration:underline">Open this port on VesselFinder</a>.</div></div>
-        <div class="view" id="v1"></div>
-        <div class="view" id="v2"><div class="rmap"><svg id="wmap" role="img" aria-label="World supply chain risk map"></svg><div class="rlist" id="rlist"></div></div></div>
+        <div class="view" id="v0"><div class="rmap"><svg id="wmap" role="img" aria-label="World supply chain risk map"></svg><div class="rlist" id="rlist"></div></div></div>
+        <div class="view" id="v1"><div class="tabs sm" id="rTabs" role="toolbar" aria-label="Radar region"></div><div class="radar"><img id="radar" alt="Animated National Weather Service radar loop"></div></div>
       </div>
       <div class="src" id="vSrc"></div>
       <div class="vbar"><i id="vProg"></i></div>
     </section>
-    <div class="charts" id="charts"></div>
   </div>
 
   <div class="col c3">
@@ -302,65 +301,33 @@ $('saveW').onclick=()=>{watch=$('watchTxt').value.trim()||DEF_WATCH;try{localSto
 
 /* ---------- Rotating views ---------- */
 const VIEWS=[
- {t:'Port and vessel traffic',src:'Live AIS ship positions from VesselFinder. Shows Newark, Elizabeth and Bayonne terminals. Congestion wait times are not available from a free source.'},
- {t:'Freight rates',src:''},
- {t:'World risk map',src:''}];
-const PORTS=[['Port of NY and NJ',40.66,-74.08,11]];
+ {t:'World risk map',src:''},
+ {t:'US weather radar',src:'National Weather Service radar loop, refreshed every 5 minutes.'}];
+const RADAR=[['Continental US','https://radar.weather.gov/ridge/standard/CONUS-LARGE_loop.gif'],['Northeast','https://radar.weather.gov/ridge/standard/NORTHEAST_loop.gif']];
+let ri=0;
+function showRadar(i){ri=i;$('rTabs').innerHTML=RADAR.map((r,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${esc(r[0])}</button>`).join('');
+  const im=$('radar');im.onerror=()=>{if(i===0&&!im.dataset.fb){im.dataset.fb=1;im.src='https://radar.weather.gov/ridge/standard/CONUS_loop.gif?'+Date.now()}else{im.replaceWith(Object.assign(document.createElement('div'),{className:'empty',id:'radar',textContent:'Radar could not load. It may be blocked on this network.'}))}};
+  im.src=RADAR[i][1]+'?'+Math.floor(Date.now()/300e3);VIEWS[1].sub=RADAR[i][0];$('vSub').textContent=vi===1?RADAR[i][0]:$('vSub').textContent;}
+$('rTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vHold=Date.now()+5*60e3;showRadar(+b.dataset.i)});
+setInterval(()=>{if(vi===1)showRadar(ri)},300e3);
 let vi=0,pi=0,vStart=Date.now(),vHold=0;const VMS=120e3;
 function showView(i){
   vi=i;vStart=Date.now();
   VIEWS.forEach((v,j)=>$('v'+j).classList.toggle('on',j===i));
   $('vTabs').innerHTML=VIEWS.map((v,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${esc(v.t)}</button>`).join('');
   $('vTitle').textContent=VIEWS[i].t;
-  if(i===0)showPort(pi);
-  if(i===2)drawMap();
+  if(i===0)drawMap();
+  if(i===1)showRadar(ri);
   $('vSrc').textContent=VIEWS[i].src;$('vSub').textContent=VIEWS[i].sub||'';
 }
-function showPort(i){
-  pi=i;const [n,la,lo,z]=PORTS[i];
-  $('pTabs').style.display=PORTS.length>1?'':'none';$('pTabs').innerHTML=PORTS.map((p,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${esc(p[0])}</button>`).join('');
-  const u=`https://www.vesselfinder.com/aismap?zoom=${z}&lat=${la}&lon=${lo}&width=100%25&height=${Math.max(300,$('vf').clientHeight||480)}&names=true&clicktoact=false&store_pos=false`;if($('vf').dataset.p!==String(i)){$('vf').dataset.p=i;$('vf').src=u}
-  $('vfLink').href=`https://www.vesselfinder.com/?p=${la},${lo},${z}`;
-  VIEWS[0].sub=n;$('vSub').textContent=n;
-}
 $('vTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vHold=Date.now()+5*60e3;showView(+b.dataset.i)});
-$('pTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vHold=Date.now()+5*60e3;showPort(+b.dataset.i)});
 setInterval(()=>{
   const el=Date.now()-vStart;$('vProg').style.width=Math.min(100,el/VMS*100)+'%';
   if(Date.now()<vHold){$('vProg').style.width='0';return}
   if(el>=VMS){showView((vi+1)%VIEWS.length);return}
-  if(vi===0){const k=Math.floor(el/60e3)%PORTS.length;if(k!==pi)showPort(k)}
 },1000);
 
-/* Freight */
 let RATES=null,LIVE=null;
-const money=(v,d=0)=>'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const chgCls=c=>c>0.05?'up':c<-0.05?'dn':'flat';
-const chgTxt=(c,u='%')=>c>0.05?'▲ '+Math.abs(c).toFixed(u==='%'?0:2)+u:c<-0.05?'▼ '+Math.abs(c).toFixed(u==='%'?0:2)+u:'flat';
-function spark(vals){if(!vals||vals.length<2)return '';const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;
-  const pts=vals.map((v,i)=>`${(i/(vals.length-1)*300).toFixed(1)},${(52-(v-mn)/r*46).toFixed(1)}`).join(' ');
-  return `<svg class="spark" viewBox="0 0 300 56" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--pink)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`}
-function renderFreight(){
-  const R=RATES;if(!R){$('v1').innerHTML='<div class="empty">Freight data not loaded yet.</div>';return}
-  const h=R.wci.history,last=h[h.length-1],prev=h[h.length-2],wc=prev?(last.v-prev.v)/prev.v*100:0;
-  const mx=Math.max(...R.wci.lanes.map(l=>l.v));
-  const lanes=R.wci.lanes.map(l=>`<div class="lane"><span>${esc(l.k)}</span><b>${money(l.v)}</b><span class="${chgCls(l.chg)}">${chgTxt(l.chg)}</span><div class="bar"><i style="width:${(l.v/mx*100).toFixed(0)}%"></i></div></div>`).join('');
-  const india=R.india.map(i=>`<div class="lane"><span>${esc(i.k)}<span class="est">quote</span></span><b>${money(i.v)}</b><span class="flat">${esc(fmtD(i.asof).replace(/, \d{4}$/,''))}</span></div>`).join('');
-  let dz='';const D=LIVE&&LIVE.diesel;
-  if(D&&Object.keys(D).length){dz=Object.entries(D).map(([n,rows])=>{const a=rows[rows.length-1],b=rows[rows.length-2];const c=b?a[1]-b[1]:0;
-    return `<div><h3>Diesel, ${esc(n)}</h3><div class="big">${money(a[1],3)}<small class="${chgCls(c*100)}">${c>0?'▲':c<0?'▼':''} ${Math.abs(c*100).toFixed(1)}¢ w/w</small></div>${spark(rows.map(r=>r[1]))}<div class="src">Week of ${esc(fmtD(a[0]))} · 26-week trend · EIA</div></div>`}).join('');}
-  else dz='<div><h3>Diesel</h3><div class="empty">Live EIA diesel prices not available yet. Last known: US average $5.29/gal on Dec 8 (EIA).</div></div>';
-  $('v1').innerHTML=`<div class="fr">
-    <div class="card"><h3>Container spot rates · Drewry WCI composite</h3>
-      <div class="big">${money(last.v)}<small class="${chgCls(wc)}">${chgTxt(wc)} w/w</small></div>${spark(h.map(x=>x.v))}
-      <div class="src">$ per 40ft, week of ${esc(fmtD(last.d))}. Weekly index, updated each morning by Claude.</div>
-      ${lanes}
-      <h3 style="margin-top:8px">India to US</h3>${india}<div class="src">${esc(R.india_note||'')}</div></div>
-    <div class="card" style="gap:12px">${dz}
-      ${R.air?`<div><h3>${esc(R.air.k)}</h3><div class="big">${money(R.air.v,2)}<small class="flat">${esc(R.air.unit)}</small></div><div class="src">${esc(R.air.src)}, ${esc(fmtD(R.air.asof))}</div></div>`:''}</div></div>`;
-  VIEWS[1].src='Container rates: Drewry WCI (weekly) and forwarder quotes, refreshed by Claude daily. Diesel: EIA weekly retail prices, pulled automatically.';
-  if(vi===1)$('vSrc').textContent=VIEWS[1].src;
-}
 
 /* Risk map */
 let RISKS=null;
@@ -376,18 +343,17 @@ function drawMap(){
     items.map((r,i)=>{const x=X(r.lon).toFixed(1),y=Y(r.lat).toFixed(1);return `<g>${r.level==='hi'?`<circle class="pulse" cx="${x}" cy="${y}" r="9" fill="${col[r.level]}"/>`:''}<circle cx="${x}" cy="${y}" r="9" fill="${col[r.level]||col.md}" stroke="#120c09" stroke-width="1.5"/><text x="${x}" y="${(+y+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#120c09">${i+1}</text></g>`}).join('');
   $('rlist').innerHTML=items.map((r,i)=>`<div class="item"><h3><span class="num ${esc(r.level)}">${i+1}</span>${esc(r.name)}</h3><p>${esc(r.note)}</p></div>`).join('')+
     (gd.length?`<div class="item"><h3><span class="num gd">!</span>Live disaster alerts (GDACS)</h3><p>${gd.slice(0,4).map(g=>esc(g.level+' '+g.type+': '+(g.country||g.title))).join('<br>')}</p></div>`:'');
-  VIEWS[2].src=`Hotspots and notes curated by Claude, as of ${RISKS?fmtD(RISKS.asof):'n/a'}. Orange and red diamonds are live GDACS disaster alerts${gd.length?'':' (none active right now)'}.`;
-  if(vi===2)$('vSrc').textContent=VIEWS[2].src;
+  VIEWS[0].src=`Hotspots and notes curated by Claude, as of ${RISKS?fmtD(RISKS.asof):'n/a'}. Orange and red diamonds are live GDACS disaster alerts${gd.length?'':' (none active right now)'}.`;
+  if(vi===0)$('vSrc').textContent=VIEWS[0].src;
 }
 
 function renderToday(){}
 
 async function loadData(){
   try{TAR=await getJ('data/tariffs.json')}catch(e){}renderTariffs();
-  try{RATES=await getJ('data/rates.json')}catch(e){}
   try{RISKS=await getJ('data/risks.json')}catch(e){}
   try{LIVE=await getJ('live.json')}catch(e){}
-  renderFreight();if(vi===2)drawMap();setStat('Data',hm(new Date()));
+  if(vi===0)drawMap();setStat('Data',hm(new Date()));
 }
 showView(0);loadBrief();loadData();
 setInterval(loadData,15*60e3);setInterval(loadBrief,30*60e3);
@@ -404,18 +370,6 @@ tv($('tape'),'ticker-tape',{symbols:[
   {proName:'FX:EURUSD',title:'EUR/USD'},{proName:'FX:GBPUSD',title:'GBP/USD'},{proName:'FX_IDC:USDCNY',title:'USD/CNY'},
   {proName:'TVC:DXY',title:'US dollar index'},{proName:'TVC:US10Y',title:'US 10Y yield'},{proName:'FOREXCOM:SPXUSD',title:'S&P 500'}],
   showSymbolLogo:false,isTransparent:true,displayMode:'adaptive',colorTheme:'dark',locale:'en'});
-/* Piramal Pharma block: NSE + BSE quotes */
-{
-  const d=document.createElement('div');d.className='ppl';$('charts').appendChild(d);
-  d.innerHTML='<h2>Piramal Pharma <em>INR, delayed</em></h2><div class="q" id="qN"></div><div class="q" id="qB"></div><div class="src" id="pplSrc">NSE: PPLPHARMA · BSE: 543635</div>';
-  tv($('qN'),'single-quote',{symbol:'NSE:PPLPHARMA',width:'100%',isTransparent:true,colorTheme:'dark',locale:'en'});
-  tv($('qB'),'single-quote',{symbol:'BSE:PPLPHARMA',width:'100%',isTransparent:true,colorTheme:'dark',locale:'en'});
-  setTimeout(()=>{if(!d.querySelector('iframe'))$('pplSrc').innerHTML='Quotes blocked on this network. Open on <a style="text-decoration:underline" href="https://www.nseindia.com/get-quotes/equity?symbol=PPLPHARMA" target="_blank" rel="noopener">NSE</a> or <a style="text-decoration:underline" href="https://www.bseindia.com/stock-share-price/piramal-pharma-ltd/pplpharma/543635/" target="_blank" rel="noopener">BSE</a>.'},12000);
-}
-for(const [sym] of [['TVC:UKOIL'],['FX_IDC:USDINR'],['TVC:DXY']]){
-  const d=document.createElement('div');$('charts').appendChild(d);
-  tv(d,'mini-symbol-overview',{symbol:sym,width:'100%',height:'100%',locale:'en',dateRange:'1M',colorTheme:'dark',isTransparent:true,autosize:true,chartOnly:false});
-}
 
 /* ---------- Live TV ---------- */
 const YT=id=>'https://www.youtube-nocookie.com/embed/live_stream?channel='+id+'&autoplay=1&mute=1&playsinline=1';
@@ -454,7 +408,7 @@ const CHECKS=[
  ['Brief and risk data (this site)','data/brief.json',1],
  ['Diesel and disaster alerts (this site)','live.json',1],
  ['Tickers and charts (TradingView)','https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js',0],
- ['Vessel map (VesselFinder)','https://www.vesselfinder.com/favicon.ico',0],
+ ['US radar (NWS)','https://radar.weather.gov/ridge/standard/NORTHEAST_loop.gif',0],
  ['Live TV (YouTube)','https://www.youtube-nocookie.com/favicon.ico',0],
  ['Wind map (Windy)','https://embed.windy.com/favicon.ico',0]];
 $('diag').onclick=async()=>{
