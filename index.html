@@ -31,7 +31,8 @@ h1 small{display:block;font-size:14px;font-weight:600;color:var(--onbg);opacity:
 .tape{min-height:46px;background:var(--panel);border-radius:10px;overflow:hidden}
 main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1.05fr);gap:12px;min-height:0}
 .col{display:grid;gap:12px;min-height:0}
-.c1{grid-template-rows:minmax(0,1fr) auto}
+.c1{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+#tar{overflow:auto;flex:1;min-height:0;scrollbar-width:none}
 .c2{grid-template-rows:minmax(0,1fr) 190px}
 .c3{grid-template-rows:minmax(0,1fr) minmax(0,.55fr) auto}
 .tvb .tabs{flex-wrap:nowrap;overflow-x:auto}.tvb .tabs button{padding:3px 9px;font-size:13px;flex:none}
@@ -47,7 +48,10 @@ h2 em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);margin-
 .item p{margin:2px 0 0;color:#cfe3da;font-size:14px}
 .tag{font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
 .hi{background:var(--red);color:#2a0008}.md{background:var(--amb);color:#2b1d00}.lo{background:var(--ok);color:#00200f}
-.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line)}.trow:first-child{border-top:0}
+.trow .c{font-size:13px;font-weight:700;color:var(--mute)}.trow .k{font-weight:700;font-size:14px}.trow .why{grid-column:2/-1;font-size:13px;color:var(--mute);line-height:1.3}
+.pend{display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:8px}
+.pend b{font-size:20px;font-weight:800;color:var(--pink);line-height:1}.pend b small{display:block;font-size:12px;font-weight:600;color:var(--mute)}.pend span{font-size:13px;line-height:1.3}
 .dt{background:var(--deep);border-radius:8px;padding:8px}
 .dt b{font-size:24px;font-weight:800;color:var(--pink);display:block;line-height:1.05}
 .dt span{font-size:13px;color:var(--mute);display:block}
@@ -117,11 +121,12 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
     <section>
       <h2>Situation brief <em id="briefDate"></em></h2>
       <div class="body" id="brief"></div>
-      <div class="src">Researched by Claude from Drewry, Xeneta, Flexport, Maersk, EIA, Mansfield, USTR and NRF reports. Not live; refresh on request.</div>
+      <div class="src">Researched by Claude from published reports. Refreshed every weekday morning at 6:52 AM ET.</div>
     </section>
     <section>
-      <h2>Key dates <em>days to go</em></h2>
-      <div class="dates" id="dates"></div>
+      <h2>Tariffs: India and China pharma <em id="tarAsof"></em></h2>
+      <div id="tar"></div>
+      <div class="src" id="tarSrc"></div>
     </section>
   </div>
 
@@ -218,10 +223,16 @@ function renderBrief(){
   $('brief').innerHTML=BRIEF.map(([s,t,p])=>`<div class="item"><h3><span class="tag ${s}">${LBL[s]||'Watch'}</span>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
   dates();
 }
-function dates(){
+function dates(){}
+let TAR=null;
+function renderTariffs(){
+  if(!TAR){$('tar').innerHTML='<div class="empty">Tariff data not loaded.</div>';return}
   const t=new Date();t.setHours(0,0,0,0);
-  $('dates').innerHTML=DATES.slice(0,6).map(([d,l])=>{const [y,m,dd]=d.split('-').map(Number);const n=Math.round((new Date(y,m-1,dd)-t)/864e5);
-    return `<div class="dt${n<0?' past':''}"><b>${n<0?'Done':n===0?'Today':n+'d'}</b><span>${new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><span>${esc(l)}</span></div>`}).join('');
+  $('tarAsof').textContent='as of '+fmtD(TAR.asof).replace(/, \d{4}$/,'');
+  $('tar').innerHTML=TAR.rows.map(r=>`<div class="trow"><span class="c">${esc(r.c)}</span><span class="k">${esc(r.k)}</span><span class="tag ${esc(r.level)}">${esc(r.v)}</span><span class="why">${esc(r.why)}</span></div>`).join('')+
+    '<div class="pend">'+TAR.pending.map(p=>{const [y,m,dd]=String(p.d).split('-').map(Number);const n=Math.round((new Date(y,m-1,dd)-t)/864e5);
+      return `<b>${n<0?'Past':n===0?'Today':n+'d'}<small>${esc(new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</small></b><span>${esc(p.t)}</span>`}).join('')+'</div>';
+  $('tarSrc').textContent=TAR.note||'';
 }
 const getJ=u=>tfetch(u+'?'+Date.now()).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 async function loadBrief(){
@@ -229,7 +240,7 @@ async function loadBrief(){
     DATES=j.dates.filter(([d])=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)>=new Date(Date.now()-3*864e5)});TODAY=j.today||[];}catch(e){}
   renderBrief();renderToday();
 }
-setInterval(dates,3600e3);
+setInterval(()=>TAR&&renderTariffs(),3600e3);
 
 /* ---------- Weather (Open-Meteo) ---------- */
 const WMO=c=>c===0?'Clear':c<=3?'Partly cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Thunderstorms';
@@ -291,10 +302,10 @@ $('saveW').onclick=()=>{watch=$('watchTxt').value.trim()||DEF_WATCH;try{localSto
 
 /* ---------- Rotating views ---------- */
 const VIEWS=[
- {t:'Port and vessel traffic',src:'Live AIS ship positions from VesselFinder. Ports switch every minute. Congestion wait times are not available from a free source.'},
+ {t:'Port and vessel traffic',src:'Live AIS ship positions from VesselFinder. Shows Newark, Elizabeth and Bayonne terminals. Congestion wait times are not available from a free source.'},
  {t:'Freight rates',src:''},
  {t:'World risk map',src:''}];
-const PORTS=[['NY / NJ',40.66,-74.08,11],['Mumbai / Nhava Sheva',18.95,72.95,11]];
+const PORTS=[['Port of NY and NJ',40.66,-74.08,11]];
 let vi=0,pi=0,vStart=Date.now(),vHold=0;const VMS=120e3;
 function showView(i){
   vi=i;vStart=Date.now();
@@ -307,7 +318,7 @@ function showView(i){
 }
 function showPort(i){
   pi=i;const [n,la,lo,z]=PORTS[i];
-  $('pTabs').innerHTML=PORTS.map((p,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${esc(p[0])}</button>`).join('');
+  $('pTabs').style.display=PORTS.length>1?'':'none';$('pTabs').innerHTML=PORTS.map((p,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${esc(p[0])}</button>`).join('');
   const u=`https://www.vesselfinder.com/aismap?zoom=${z}&lat=${la}&lon=${lo}&width=100%25&height=${Math.max(300,$('vf').clientHeight||480)}&names=true&clicktoact=false&store_pos=false`;if($('vf').dataset.p!==String(i)){$('vf').dataset.p=i;$('vf').src=u}
   $('vfLink').href=`https://www.vesselfinder.com/?p=${la},${lo},${z}`;
   VIEWS[0].sub=n;$('vSub').textContent=n;
@@ -372,6 +383,7 @@ function drawMap(){
 function renderToday(){}
 
 async function loadData(){
+  try{TAR=await getJ('data/tariffs.json')}catch(e){}renderTariffs();
   try{RATES=await getJ('data/rates.json')}catch(e){}
   try{RISKS=await getJ('data/risks.json')}catch(e){}
   try{LIVE=await getJ('live.json')}catch(e){}
@@ -426,7 +438,7 @@ setInterval(()=>{const s=$('tv').src;$('tv').src='about:blank';setTimeout(()=>$(
 
 /* ---------- Slow auto-scroll for long panels (pauses on hover) ---------- */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  for(const id of ['brief','fda','nws','rlist']){
+  for(const id of ['brief','fda','nws','rlist','tar']){
     const el=$(id);let hold=60,pos=0;
     el.addEventListener('mouseenter',()=>hold=1e9);el.addEventListener('mouseleave',()=>{hold=40;pos=el.scrollTop});
     setInterval(()=>{if(hold>0){hold--;return}if(el.scrollHeight<=el.clientHeight+2)return;

@@ -1,0 +1,16 @@
+{
+  "asof": "2026-12-13",
+  "rows": [
+    {"c": "India", "k": "Generic finished drugs", "v": "0% added", "level": "lo", "why": "Exempt from Section 301 forced-labor 10% and Section 232 pharma tariff"},
+    {"c": "India", "k": "APIs and other inputs", "v": "0 to 10%", "level": "md", "why": "10% Section 301 forced-labor duty unless the HTS line is exempt; check by line"},
+    {"c": "India", "k": "Patented / branded drugs", "v": "100%", "level": "md", "why": "Section 232; listed specialty categories from India get 0%"},
+    {"c": "China", "k": "Pharma-use articles (listed HTS)", "v": "Exempt", "level": "md", "why": "Exempt from 12.5% forced-labor duty for enumerated subheadings only"},
+    {"c": "China", "k": "Other inputs and packaging", "v": "12.5% + 7.5 to 25%", "level": "hi", "why": "Forced-labor duty plus legacy Section 301 lists"}
+  ],
+  "pending": [
+    {"d": "2027-01-05", "t": "Comments due: Section 301 excess-capacity tariffs. Proposed India 25% (17% with a trade deal), China 20% (10% for Annex A). Annex A carries pharma scope limits."},
+    {"d": "2027-01-09", "t": "178 China Section 301 exclusions expire unless extended."},
+    {"d": "2027-01-25", "t": "USTR public hearings on the excess-capacity tariffs begin; final action expected early 2027."}
+  ],
+  "note": "Summary from law-firm and government notices (Covington, Baker Donelson, PIB India). Confirm HTS-level treatment with your customs broker."
+}
