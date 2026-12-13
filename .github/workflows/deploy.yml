@@ -27,7 +27,7 @@ jobs:
         run: |
           pip install --quiet xlrd==2.0.1
           mkdir -p _site
-          cp -r index.html vf.html assets data _site/
+          cp -r index.html assets data _site/
           python scripts/fetch_news.py _site/news.json
           python scripts/fetch_live.py _site/live.json
       - uses: actions/configure-pages@v5

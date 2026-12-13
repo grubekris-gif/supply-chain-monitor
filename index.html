@@ -20,7 +20,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 header{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 h1{color:var(--onbg);font-size:30px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
 h1 small{display:block;font-size:14px;font-weight:600;color:var(--onbg);opacity:.8;margin-top:4px;letter-spacing:0}
-.clocks{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.clocks{display:flex;gap:22px;flex-wrap:wrap}
+.logo{flex:1;display:flex;justify-content:center;align-items:center;min-width:120px}.logo img{max-height:64px;max-width:260px;object-fit:contain}
 .clock b{display:block;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
 .clock span{font-size:13px;color:var(--onbg);opacity:.8}
 .clock b{color:var(--onbg)}.clock.home b{color:#fff}
@@ -105,6 +106,7 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
 <header>
   <h1>Supply chain monitor<small>Piramal Critical Care · US</small></h1>
   <div class="wx" id="wx" title="Open-Meteo forecast for Bethlehem, PA, updated hourly"><b>--°</b><div>Bethlehem weather loading</div></div>
+  <div class="logo"><img id="logo" src="assets/piramal-logo.png" alt="Piramal" onerror="this.style.display='none'"></div>
   <div class="clocks" id="clocks"></div>
 </header>
 
@@ -128,7 +130,7 @@ textarea{width:100%;min-height:90px;font:16px/1.4 inherit;background:var(--deep)
       <h2><span id="vTitle">Loading</span> <em id="vSub"></em></h2>
       <div class="tabs" id="vTabs" role="toolbar" aria-label="Views"></div>
       <div class="vbody">
-        <div class="view" id="v0"><div class="tabs sm" id="pTabs" role="toolbar" aria-label="Ports"></div><iframe id="vf" title="Live vessel positions" loading="lazy"></iframe></div>
+        <div class="view" id="v0"><div class="tabs sm" id="pTabs" role="toolbar" aria-label="Ports"></div><iframe id="vf" title="Live vessel positions"></iframe><div class="src">Map blank? <a id="vfLink" href="https://www.vesselfinder.com" target="_blank" rel="noopener" style="text-decoration:underline">Open this port on VesselFinder</a>.</div></div>
         <div class="view" id="v1"></div>
         <div class="view" id="v2"><div class="rmap"><svg id="wmap" role="img" aria-label="World supply chain risk map"></svg><div class="rlist" id="rlist"></div></div></div>
       </div>
@@ -306,7 +308,8 @@ function showView(i){
 function showPort(i){
   pi=i;const [n,la,lo,z]=PORTS[i];
   $('pTabs').innerHTML=PORTS.map((p,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${esc(p[0])}</button>`).join('');
-  const u=`vf.html?lat=${la}&lon=${lo}&z=${z}`;if(!$('vf').src.endsWith(u))$('vf').src=u;
+  const u=`https://www.vesselfinder.com/aismap?zoom=${z}&lat=${la}&lon=${lo}&width=100%25&height=${Math.max(300,$('vf').clientHeight||480)}&names=true&clicktoact=false&store_pos=false`;if($('vf').dataset.p!==String(i)){$('vf').dataset.p=i;$('vf').src=u}
+  $('vfLink').href=`https://www.vesselfinder.com/?p=${la},${lo},${z}`;
   VIEWS[0].sub=n;$('vSub').textContent=n;
 }
 $('vTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vHold=Date.now()+5*60e3;showView(+b.dataset.i)});
@@ -439,7 +442,7 @@ const CHECKS=[
  ['Brief and risk data (this site)','data/brief.json',1],
  ['Diesel and disaster alerts (this site)','live.json',1],
  ['Tickers and charts (TradingView)','https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js',0],
- ['Vessel map (VesselFinder)','https://www.vesselfinder.com/aismap.js',0],
+ ['Vessel map (VesselFinder)','https://www.vesselfinder.com/favicon.ico',0],
  ['Live TV (YouTube)','https://www.youtube-nocookie.com/favicon.ico',0],
  ['Wind map (Windy)','https://embed.windy.com/favicon.ico',0]];
 $('diag').onclick=async()=>{
