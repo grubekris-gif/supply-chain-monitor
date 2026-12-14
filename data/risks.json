@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-13",
+  "asof": "2026-12-14",
   "items": [
     {
       "name": "Red Sea / Bab el-Mandeb",
@@ -13,14 +13,14 @@
       "lat": 30.6,
       "lon": 32.3,
       "level": "md",
-      "note": "Maersk/Hapag Gemini services back via Suez Dec 20 to Jan 14."
+      "note": "Gemini back via Suez Dec 20 to Jan 14; DHL sees 6 to 12 month transition."
     },
     {
-      "name": "Strait of Hormuz",
+      "name": "Strait of Hormuz / Gulf of Oman",
       "lat": 26.6,
       "lon": 56.3,
-      "level": "md",
-      "note": "Iran conflict risk premium unwinding; US Congress moving to limit hostilities."
+      "level": "hi",
+      "note": "Iranian strikes on tankers; JMIC: Hormuz severe, Gulf of Oman substantial."
     },
     {
       "name": "North Europe / UK ports",
@@ -41,14 +41,14 @@
       "lat": 31.2,
       "lon": 121.5,
       "level": "hi",
-      "note": "China to US transit 44.4 days; US-China tariff truce expires within a month."
+      "note": "Transit 44.4 days; China exclusions expire Jan 9, truce Jan 10."
     },
     {
       "name": "India / Nhava Sheva",
       "lat": 18.95,
       "lon": 72.95,
       "level": "md",
-      "note": "Proposed Section 301 tariff 25% (17% with deal); comments due Jan 5. Generics exempt today."
+      "note": "Proposed 301 tariff 25% (17% with deal); no deal yet. Comments due Jan 5."
     },
     {
       "name": "US East Coast ports",
@@ -62,7 +62,7 @@
       "lat": 45,
       "lon": 37,
       "level": "md",
-      "note": "EU 22nd sanctions package vote Dec 14."
+      "note": "EU 22nd sanctions package agreed Dec 11; ministers meet Dec 14."
     }
   ]
 }

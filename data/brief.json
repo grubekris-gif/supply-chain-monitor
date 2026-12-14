@@ -1,52 +1,57 @@
 {
-  "asof": "2026-12-13",
+  "asof": "2026-12-14",
   "today": [
     {
       "level": "hi",
-      "title": "Section 301 excess-capacity tariffs: comments due Jan 5",
-      "text": "USTR proposed new tariffs on 14 economies: India 25% (17% with a trade deal), China 20%. Annex A carries scope limits for pharma-use articles, and generics remain exempt from the Section 232 pharma tariff. Worth confirming with trade counsel whether any India-origin items fall in scope; hearings start Jan 25.",
-      "src": "Covington, Dec 2026; Baker Donelson"
+      "title": "Gulf of Oman and Hormuz attacks escalating",
+      "text": "Iran attacked six vessels in the Gulf of Oman in two weeks, including the Indian-flagged tanker Desh Viraat off Fujairah. JMIC raised the Gulf of Oman threat to substantial and still rates Hormuz severe. Watch war-risk surcharges and routing on India west coast sailings.",
+      "src": "gCaptain, Dec 7; Insurance Journal, Dec 9"
     },
     {
       "level": "hi",
-      "title": "Asia to US ocean transits at a 3-year high",
-      "text": "China to US averaged 44.4 days in November, 11 days slower than a year ago. Keep safety stock on Asia-origin APIs and components until this eases.",
-      "src": "Flexport Ocean Timeliness Indicator"
+      "title": "Section 301 comments due Jan 5, no India deal yet",
+      "text": "India and the US closed their first-phase trade talks Dec 2 without announcing a deal. The proposed India rate is 25%, capped at 17% only with a deal, so the deal outcome now drives exposure on non-exempt inputs.",
+      "src": "Deccan Herald, Dec 2; Covington"
+    },
+    {
+      "level": "hi",
+      "title": "US-China truce and exclusions expire Jan 9 to 10",
+      "text": "178 China Section 301 exclusions lapse Jan 9 unless extended, and the US-China interim trade truce expires Jan 10. Confirm which China-origin inputs or packaging rely on exclusions and plan for higher landed cost if either lapses.",
+      "src": "FreightWaves; Covington"
     },
     {
       "level": "md",
-      "title": "EU votes on 22nd Russia sanctions package Dec 14",
-      "text": "If adopted, foreign ministers sign off Monday. Check for any Russia-linked suppliers, carriers or transit routes.",
-      "src": "Globalior, Dec 11"
+      "title": "EU ministers take up 22nd Russia sanctions package today",
+      "text": "EU ambassadors agreed the package Dec 11; foreign ministers are expected to welcome it today ahead of formal adoption. It lists more shadow fleet vessels and third-country entities tied to Russia's military supply chains. Screen suppliers and carriers against the new lists once published.",
+      "src": "Eunews, Dec 11"
     },
     {
       "level": "md",
-      "title": "Suez return starts Dec 20",
-      "text": "Maersk's first AE3 sailing via Suez leaves Shanghai Dec 20, with AE1 following Jan 14. Asia to Europe lead times should shorten, but expect bunching at North European ports in early January.",
-      "src": "Maersk market update, Dec 9"
-    },
-    {
-      "level": "lo",
-      "title": "Fuel costs falling",
-      "text": "Brent dropped about 7.5% last week to roughly $84 as Iran conflict risk eased, and US diesel fell for a sixth straight week. Expect carrier fuel surcharges to ease into January.",
-      "src": "Mansfield Energy, EIA"
+      "title": "Suez return will not clear congestion quickly",
+      "text": "DHL says more than 10% of the global container fleet (about 3.6M TEU) is tied up in port congestion and the shift back to Suez could take 6 to 12 months, keeping pressure into 2027.",
+      "src": "gCaptain / DHL"
     }
   ],
   "standing": [
+    {
+      "level": "hi",
+      "title": "Tariffs: Section 301 proposals",
+      "text": "USTR proposed excess-capacity tariffs on 14 economies including India (25%, or 17% with a trade deal) and China (20%). Comments close Jan 5, hearings Jan 25. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action; generic drugs from India are exempt. 178 China exclusions expire Jan 9 and the US-China truce on Jan 10."
+    },
+    {
+      "level": "hi",
+      "title": "Gulf of Oman and Hormuz shipping attacks",
+      "text": "Near-daily Iranian strikes on vessels; six attacked in the Gulf of Oman in two weeks, including Indian-flagged Desh Viraat. JMIC: Gulf of Oman substantial, Hormuz severe. US blockade of Iran-linked shipping continues. Risk to fuel prices and India west coast routings."
+    },
     {
       "level": "hi",
       "title": "Ocean transit times",
       "text": "China to US transits averaged 44.4 days in November, the longest since Aug 2022 and 11 days slower than a year ago (Flexport). Build buffer into Asia-origin API and component lead times."
     },
     {
-      "level": "hi",
-      "title": "Tariffs: Section 301 proposals",
-      "text": "USTR proposed excess-capacity tariffs on 14 economies including India (25%, or 17% with a trade deal) and China (20%). Comments close Jan 5, hearings Jan 25. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action; generic drugs from India are exempt. The US-China tariff truce expires in under a month."
-    },
-    {
       "level": "md",
       "title": "Red Sea and Suez reopening",
-      "text": "Maersk and Hapag-Lloyd are moving Gemini Asia-Europe services back through Suez from late December to Jan 14. Bab el-Mandeb transits hit 1,380 in November, highest since 2023. Expect short-term bunching and congestion at European ports."
+      "text": "Maersk and Hapag-Lloyd are moving Gemini Asia-Europe services back through Suez from Dec 20 to Jan 14. Bab el-Mandeb transits hit 1,380 in November, highest since 2023. DHL warns the transition could take 6 to 12 months with over 10% of the fleet tied up in congestion."
     },
     {
       "level": "md",
@@ -66,18 +71,13 @@
     {
       "level": "md",
       "title": "Sanctions and export controls",
-      "text": "EU 22nd Russia sanctions package could be adopted Dec 14. BIS added seven Malaysia, Singapore and Thailand firms to the Entity List; the savings clause for earlier shipments ends about Dec 23."
-    },
-    {
-      "level": "md",
-      "title": "Cargo theft",
-      "text": "Overhaul reports US cargo theft down 8% in Q3, but the share happening at truck stops tripled. Worth a reminder to carriers moving controlled substances."
+      "text": "EU 22nd Russia sanctions package agreed by ambassadors Dec 11 (more shadow fleet vessels, third-country entities); formal adoption follows ministers' review. BIS added seven Malaysia, Singapore and Thailand firms to the Entity List; the savings clause ends about Dec 23."
     }
   ],
   "dates": [
     [
       "2026-12-14",
-      "EU 22nd Russia sanctions package vote"
+      "EU foreign ministers review 22nd Russia sanctions package"
     ],
     [
       "2026-12-20",
@@ -92,12 +92,20 @@
       "EU Deforestation Regulation applies"
     ],
     [
-      "2027-01-14",
-      "Maersk AE1 returns to Suez"
-    ],
-    [
       "2027-01-05",
       "Section 301 excess-capacity comment deadline"
+    ],
+    [
+      "2027-01-09",
+      "178 China Section 301 exclusions expire"
+    ],
+    [
+      "2027-01-10",
+      "US-China trade truce expires"
+    ],
+    [
+      "2027-01-14",
+      "Maersk AE1 returns to Suez"
     ],
     [
       "2027-01-25",
