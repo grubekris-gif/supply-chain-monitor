@@ -1,47 +1,53 @@
 {
-  "asof": "2026-12-14",
+  "asof": "2026-12-15",
   "today": [
     {
       "level": "hi",
-      "title": "Gulf of Oman and Hormuz attacks escalating",
-      "text": "Iran attacked six vessels in the Gulf of Oman in two weeks, including the Indian-flagged tanker Desh Viraat off Fujairah. JMIC raised the Gulf of Oman threat to substantial and still rates Hormuz severe. Watch war-risk surcharges and routing on India west coast sailings.",
-      "src": "gCaptain, Dec 7; Insurance Journal, Dec 9"
+      "title": "India-US interim trade deal concluded at G20",
+      "text": "Goyal and Greer signed a joint statement Dec 14 in Doral, Florida confirming substantial conclusion of an interim deal. Eligible Indian goods get 17% instead of the proposed 25%, and Indian generic medicines and pharmaceutical ingredients keep duty-free US access. It still needs formal signing and implementation, so no effective date yet.",
+      "src": "Business Standard, Dec 15; Gulf News, Dec 15"
     },
     {
       "level": "hi",
-      "title": "Section 301 comments due Jan 5, no India deal yet",
-      "text": "India and the US closed their first-phase trade talks Dec 2 without announcing a deal. The proposed India rate is 25%, capped at 17% only with a deal, so the deal outcome now drives exposure on non-exempt inputs.",
-      "src": "Deccan Herald, Dec 2; Covington"
-    },
-    {
-      "level": "hi",
-      "title": "US-China truce and exclusions expire Jan 9 to 10",
-      "text": "178 China Section 301 exclusions lapse Jan 9 unless extended, and the US-China interim trade truce expires Jan 10. Confirm which China-origin inputs or packaging rely on exclusions and plan for higher landed cost if either lapses.",
-      "src": "FreightWaves; Covington"
+      "title": "Mine and projectile strikes in Hormuz this weekend",
+      "text": "UKMTO reported tankers hit by projectiles near Khasab on Dec 12 and Dec 14, and a UAE-flagged livestock carrier was set on fire near Khasab Dec 13 with Indian crew injured and missing. Iran claims several tankers hit mines; CENTCOM calls that false. Expect war-risk surcharges on India west coast sailings to stay high.",
+      "src": "UKMTO via warhistory.org; The National, Dec 14"
     },
     {
       "level": "md",
-      "title": "EU ministers take up 22nd Russia sanctions package today",
-      "text": "EU ambassadors agreed the package Dec 11; foreign ministers are expected to welcome it today ahead of formal adoption. It lists more shadow fleet vessels and third-country entities tied to Russia's military supply chains. Screen suppliers and carriers against the new lists once published.",
-      "src": "Eunews, Dec 11"
+      "title": "Oil rebounds slightly off four-month low",
+      "text": "Brent rose 1.2% to $85.88 and WTI to $78.01 early Dec 14 after falling about 6% Friday. CBA sees possible Brent rebound to $100 to $115 before easing once a deal is reached. Fuel surcharges remain volatile.",
+      "src": "The National, Dec 14"
     },
     {
       "level": "md",
-      "title": "Suez return will not clear congestion quickly",
-      "text": "DHL says more than 10% of the global container fleet (about 3.6M TEU) is tied up in port congestion and the shift back to Suez could take 6 to 12 months, keeping pressure into 2027.",
-      "src": "gCaptain / DHL"
+      "title": "North Europe congestion worsening",
+      "text": "Felixstowe arrival delays averaged 5.6 days and London Gateway about 4 days as of Dec 11. Rotterdam barge and feeder links run 24 to 72 hours late after a Dec 6 pipeline fire; Antwerp and Hamburg yards full. Allow extra time on UK-origin inputs.",
+      "src": "Flexport, Dec 14"
+    },
+    {
+      "level": "md",
+      "title": "US-China truce extension promised, not yet published",
+      "text": "Trump said Dec 10 the US will extend the truce due to expire Jan 10, but no length or new date has been published. The 178 China Section 301 exclusions still lapse Jan 9 unless extended.",
+      "src": "Al Jazeera, Dec 10"
+    },
+    {
+      "level": "lo",
+      "title": "Asia to US spot rates flat",
+      "text": "Xeneta: Far East to US East Coast $9,525/FEU on Dec 10, down 0.5% on the week; West Coast $6,995 (-0.6%). Reliability expected to stay poor well into 2027.",
+      "src": "Xeneta via AJOT, Dec 11"
     }
   ],
   "standing": [
     {
       "level": "hi",
-      "title": "Tariffs: Section 301 proposals",
-      "text": "USTR proposed excess-capacity tariffs on 14 economies including India (25%, or 17% with a trade deal) and China (20%). Comments close Jan 5, hearings Jan 25. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action; generic drugs from India are exempt. 178 China exclusions expire Jan 9 and the US-China truce on Jan 10."
+      "title": "Tariffs: India deal and Section 301",
+      "text": "India-US interim deal (Dec 14) sets 17% for eligible Indian goods instead of the proposed 25% and keeps Indian generics and pharma ingredients duty-free; not yet in force. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action. Section 301 comments close Jan 5, hearings Jan 25. 178 China exclusions expire Jan 9; Trump says the Jan 10 China truce will be extended."
     },
     {
       "level": "hi",
       "title": "Gulf of Oman and Hormuz shipping attacks",
-      "text": "Near-daily Iranian strikes on vessels; six attacked in the Gulf of Oman in two weeks, including Indian-flagged Desh Viraat. JMIC: Gulf of Oman substantial, Hormuz severe. US blockade of Iran-linked shipping continues. Risk to fuel prices and India west coast routings."
+      "text": "Near-daily strikes: projectile hits on tankers near Khasab Dec 12 and 14, livestock carrier set ablaze Dec 13, Iranian mine claims disputed by CENTCOM. JMIC: Gulf of Oman substantial, Hormuz severe. US blockade continues. Risk to fuel prices and India west coast routings."
     },
     {
       "level": "hi",
@@ -56,7 +62,7 @@
     {
       "level": "md",
       "title": "North Europe and UK port congestion",
-      "text": "Felixstowe berthing delays averaged 32 hours (rated congested); London Gateway and Southampton also hit, with winter weather in Biscay and the North Atlantic adding delays. Relevant for UK-origin shipments."
+      "text": "Felixstowe arrival delays 5.6 days, London Gateway about 4 days (Dec 11). Rotterdam feeders 24 to 72 hours late; Antwerp and Hamburg yards full. Relevant for UK-origin shipments."
     },
     {
       "level": "md",
@@ -65,19 +71,19 @@
     },
     {
       "level": "lo",
-      "title": "Fuel easing",
-      "text": "Brent fell to about $84 and WTI to about $77 on Dec 11, down roughly 7.5% on the week as Iran conflict risk eased. US diesel averaged $5.29/gal on Dec 8 (EIA), down 19 cents and the sixth straight weekly drop."
+      "title": "Fuel easing, still volatile",
+      "text": "Brent fell about 6% Dec 11 to a four-month low, then rose to $85.88 early Dec 14 on Hormuz mine claims. US diesel averaged $5.29/gal on Dec 8 (EIA), the sixth straight weekly drop."
     },
     {
       "level": "md",
       "title": "Sanctions and export controls",
-      "text": "EU 22nd Russia sanctions package agreed by ambassadors Dec 11 (more shadow fleet vessels, third-country entities); formal adoption follows ministers' review. BIS added seven Malaysia, Singapore and Thailand firms to the Entity List; the savings clause ends about Dec 23."
+      "text": "EU 22nd Russia sanctions package agreed by ambassadors Dec 11 (more shadow fleet vessels, third-country entities); formal adoption pending. BIS added seven Malaysia, Singapore and Thailand firms to the Entity List; the savings clause ends about Dec 23."
     }
   ],
   "dates": [
     [
-      "2026-12-14",
-      "EU foreign ministers review 22nd Russia sanctions package"
+      "2026-12-15",
+      "G20 Miami summit closes; India deal moves to formal signing"
     ],
     [
       "2026-12-20",

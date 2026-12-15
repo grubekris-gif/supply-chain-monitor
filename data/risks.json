@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-14",
+  "asof": "2026-12-15",
   "items": [
     {
       "name": "Red Sea / Bab el-Mandeb",
@@ -20,14 +20,14 @@
       "lat": 26.6,
       "lon": 56.3,
       "level": "hi",
-      "note": "Iranian strikes on tankers; JMIC: Hormuz severe, Gulf of Oman substantial."
+      "note": "Projectile hits near Khasab Dec 12 and 14; mine claims disputed. Hormuz severe."
     },
     {
       "name": "North Europe / UK ports",
       "lat": 51.95,
       "lon": 1.3,
       "level": "md",
-      "note": "Felixstowe berthing delays ~32 hrs; London Gateway, Southampton congested."
+      "note": "Felixstowe delays 5.6 days, London Gateway ~4; Antwerp, Hamburg yards full."
     },
     {
       "name": "North Atlantic weather",
@@ -41,14 +41,14 @@
       "lat": 31.2,
       "lon": 121.5,
       "level": "hi",
-      "note": "Transit 44.4 days; China exclusions expire Jan 9, truce Jan 10."
+      "note": "Transit 44.4 days; exclusions expire Jan 9; truce extension promised, no date."
     },
     {
       "name": "India / Nhava Sheva",
       "lat": 18.95,
       "lon": 72.95,
       "level": "md",
-      "note": "Proposed 301 tariff 25% (17% with deal); no deal yet. Comments due Jan 5."
+      "note": "Interim US deal Dec 14: 17% on eligible goods; generics, APIs duty-free."
     },
     {
       "name": "US East Coast ports",
@@ -62,7 +62,7 @@
       "lat": 45,
       "lon": 37,
       "level": "md",
-      "note": "EU 22nd sanctions package agreed Dec 11; ministers meet Dec 14."
+      "note": "EU 22nd sanctions package agreed Dec 11; formal adoption pending."
     }
   ]
 }

@@ -1,19 +1,19 @@
 {
-  "asof": "2026-12-14",
+  "asof": "2026-12-15",
   "rows": [
     {
       "c": "India",
       "k": "Generic finished drugs",
       "v": "0% added",
       "level": "lo",
-      "why": "Exempt from Section 301 forced-labor 10% and Section 232 pharma tariff"
+      "why": "Exempt from 301 forced-labor and 232 pharma; Dec 14 interim deal keeps generics duty-free"
     },
     {
       "c": "India",
       "k": "APIs and other inputs",
       "v": "0 to 10%",
       "level": "md",
-      "why": "10% Section 301 forced-labor duty unless the HTS line is exempt; check by line"
+      "why": "Pharma ingredients stay duty-free under Dec 14 deal; other lines 10% now, 17% under deal once in force"
     },
     {
       "c": "India",
@@ -40,7 +40,7 @@
   "pending": [
     {
       "d": "2027-01-05",
-      "t": "Comments due: Section 301 excess-capacity tariffs. Proposed India 25% (17% with a trade deal), China 20% (10% for Annex A). Annex A carries pharma scope limits."
+      "t": "Comments due: Section 301 excess-capacity tariffs. India now set for 17% under the Dec 14 interim deal (vs 25% proposed); China proposed 20% (10% for Annex A)."
     },
     {
       "d": "2027-01-09",
@@ -48,8 +48,8 @@
     },
     {
       "d": "2027-01-10",
-      "t": "US-China interim trade truce expires unless extended again; Section 301 hearings on excess capacity follow Jan 25."
+      "t": "US-China truce expiry. Trump said Dec 10 it will be extended; no new date published yet. Section 301 hearings follow Jan 25."
     }
   ],
-  "note": "Summary from law-firm, government and trade-press notices (Covington, Baker Donelson, PIB India, FreightWaves). Confirm HTS-level treatment with your customs broker."
+  "note": "Summary from law-firm, government and trade-press notices (Covington, Baker Donelson, Business Standard, Gulf News, Al Jazeera, FreightWaves). India deal awaits formal signing. Confirm HTS-level treatment with your customs broker."
 }
