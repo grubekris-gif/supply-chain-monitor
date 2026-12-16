@@ -1,53 +1,53 @@
 {
-  "asof": "2026-12-15",
+  "asof": "2026-12-16",
   "today": [
     {
       "level": "hi",
-      "title": "India-US interim trade deal concluded at G20",
-      "text": "Goyal and Greer signed a joint statement Dec 14 in Doral, Florida confirming substantial conclusion of an interim deal. Eligible Indian goods get 17% instead of the proposed 25%, and Indian generic medicines and pharmaceutical ingredients keep duty-free US access. It still needs formal signing and implementation, so no effective date yet.",
-      "src": "Business Standard, Dec 15; Gulf News, Dec 15"
+      "title": "India-US joint statement signed; deal 2 to 3 months from force",
+      "text": "Goyal and Greer signed the joint statement Monday at the Miami G20 with Modi and Trump present. Indian goods face a proposed 17% Section 301 rate (vs 25% proposed); Indian generics keep 0% added duty. No effective date: legal text and domestic procedures still needed, which officials estimate at two to three months. Final pharma treatment still depends on Section 232.",
+      "src": "Kashmir Observer, Dec 15; Insights on India, Dec 16"
     },
     {
       "level": "hi",
-      "title": "Mine and projectile strikes in Hormuz this weekend",
-      "text": "UKMTO reported tankers hit by projectiles near Khasab on Dec 12 and Dec 14, and a UAE-flagged livestock carrier was set on fire near Khasab Dec 13 with Indian crew injured and missing. Iran claims several tankers hit mines; CENTCOM calls that false. Expect war-risk surcharges on India west coast sailings to stay high.",
-      "src": "UKMTO via warhistory.org; The National, Dec 14"
+      "title": "Another tanker set on fire leaving Hormuz",
+      "text": "UKMTO advisory 241-26: a tanker was hit on its starboard side by an unknown projectile 11 nm northeast of Limah, Oman, early Dec 14 and caught fire; no casualties reported. India's MEA says two of 11 Indian crew on the UAE-flagged vessel hit Dec 13 are missing. Hormuz traffic about 80% below pre-conflict levels (161 transits in the week to Dec 11).",
+      "src": "Gulf News, Dec 14; Eurasia Review, Dec 15"
     },
     {
       "level": "md",
-      "title": "Oil rebounds slightly off four-month low",
-      "text": "Brent rose 1.2% to $85.88 and WTI to $78.01 early Dec 14 after falling about 6% Friday. CBA sees possible Brent rebound to $100 to $115 before easing once a deal is reached. Fuel surcharges remain volatile.",
-      "src": "The National, Dec 14"
+      "title": "Trump-Xi dinner: no truce decision yet",
+      "text": "Trump and Xi met for about 2.5 hours at Doral on Dec 15. The truce extension was discussed but nothing was announced. Greer says he is confident of an extension but prefers shorter ones. Truce expires Jan 10; 178 China Section 301 exclusions lapse Jan 9 unless extended.",
+      "src": "TLDR Daily News, Dec 16; JKN, Dec 16"
     },
     {
       "level": "md",
-      "title": "North Europe congestion worsening",
-      "text": "Felixstowe arrival delays averaged 5.6 days and London Gateway about 4 days as of Dec 11. Rotterdam barge and feeder links run 24 to 72 hours late after a Dec 6 pipeline fire; Antwerp and Hamburg yards full. Allow extra time on UK-origin inputs.",
-      "src": "Flexport, Dec 14"
-    },
-    {
-      "level": "md",
-      "title": "US-China truce extension promised, not yet published",
-      "text": "Trump said Dec 10 the US will extend the truce due to expire Jan 10, but no length or new date has been published. The 178 China Section 301 exclusions still lapse Jan 9 unless extended.",
-      "src": "Al Jazeera, Dec 10"
+      "title": "Oil near four-month low, slight rebound",
+      "text": "Brent fell nearly 2% Tuesday to a four-month low, then rose 0.9% to $83.9 early Wednesday (WTI $76.6) after a surprise 1.43M bbl US crude draw. Gulf producers cut official selling prices; loadings resumed at Fujairah and Sohar.",
+      "src": "HDFC Sky, Dec 16; Tradingpedia, Dec 16"
     },
     {
       "level": "lo",
-      "title": "Asia to US spot rates flat",
-      "text": "Xeneta: Far East to US East Coast $9,525/FEU on Dec 10, down 0.5% on the week; West Coast $6,995 (-0.6%). Reliability expected to stay poor well into 2027.",
-      "src": "Xeneta via AJOT, Dec 11"
+      "title": "Diesel heading toward $5",
+      "text": "AAA national diesel average $5.24/gal on Dec 14, down 22 cents in a week and 79 cents in a month (year ago $3.65). GasBuddy says diesel could dip below $5 around Christmas. Watch for lower fuel surcharges in January invoices.",
+      "src": "AAA via Yahoo Finance, Dec 14"
+    },
+    {
+      "level": "md",
+      "title": "Red Sea return gathering pace",
+      "text": "Suez container transits at a three-year high; Linerlytica expects fewer than 110 ships still routing via the Cape by year-end (from over 350). Full Red Sea return expected by end of Q1 2027. Expect schedule disruption as networks reshuffle.",
+      "src": "Seatrade Maritime, Dec 15"
     }
   ],
   "standing": [
     {
       "level": "hi",
       "title": "Tariffs: India deal and Section 301",
-      "text": "India-US interim deal (Dec 14) sets 17% for eligible Indian goods instead of the proposed 25% and keeps Indian generics and pharma ingredients duty-free; not yet in force. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action. Section 301 comments close Jan 5, hearings Jan 25. 178 China exclusions expire Jan 9; Trump says the Jan 10 China truce will be extended."
+      "text": "India-US joint statement signed Dec 14: proposed 17% Section 301 rate for Indian goods (vs 25%), Indian generics and pharma ingredients stay duty-free; not in force, officials estimate 2 to 3 months. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action. Section 301 comments close Jan 5, hearings Jan 25. 178 China exclusions expire Jan 9; Jan 10 truce extension expected but not yet announced after the Dec 15 Trump-Xi dinner."
     },
     {
       "level": "hi",
       "title": "Gulf of Oman and Hormuz shipping attacks",
-      "text": "Near-daily strikes: projectile hits on tankers near Khasab Dec 12 and 14, livestock carrier set ablaze Dec 13, Iranian mine claims disputed by CENTCOM. JMIC: Gulf of Oman substantial, Hormuz severe. US blockade continues. Risk to fuel prices and India west coast routings."
+      "text": "Near-daily strikes: tankers hit near Khasab Dec 12 and near Limah Dec 14 (fire), UAE-flagged vessel attacked Dec 13 with two Indian crew missing. Iranian mine claims disputed by CENTCOM. Hormuz traffic about 80% below pre-war. JMIC: Gulf of Oman substantial, Hormuz severe. US blockade continues."
     },
     {
       "level": "hi",
@@ -57,7 +57,7 @@
     {
       "level": "md",
       "title": "Red Sea and Suez reopening",
-      "text": "Maersk and Hapag-Lloyd are moving Gemini Asia-Europe services back through Suez from Dec 20 to Jan 14. Bab el-Mandeb transits hit 1,380 in November, highest since 2023. DHL warns the transition could take 6 to 12 months with over 10% of the fleet tied up in congestion."
+      "text": "Suez container transits at a three-year high; Cape diversions expected below 110 ships by year-end from 350+. Gemini AE3 returns via Suez Dec 20, AE1 Jan 14; full return expected by end of Q1 2027. DHL warns of a 6 to 12 month transition with congestion."
     },
     {
       "level": "md",
@@ -72,7 +72,7 @@
     {
       "level": "lo",
       "title": "Fuel easing, still volatile",
-      "text": "Brent fell about 6% Dec 11 to a four-month low, then rose to $85.88 early Dec 14 on Hormuz mine claims. US diesel averaged $5.29/gal on Dec 8 (EIA), the sixth straight weekly drop."
+      "text": "Brent at a four-month low Dec 15, $83.9 early Dec 16. AAA diesel $5.24/gal Dec 14, down 79 cents in a month; could fall below $5 by Christmas. Hormuz attacks keep a risk premium in play."
     },
     {
       "level": "md",
@@ -81,10 +81,6 @@
     }
   ],
   "dates": [
-    [
-      "2026-12-15",
-      "G20 Miami summit closes; India deal moves to formal signing"
-    ],
     [
       "2026-12-20",
       "First Maersk AE3 sailing via Suez (Shanghai)"
@@ -112,6 +108,10 @@
     [
       "2027-01-14",
       "Maersk AE1 returns to Suez"
+    ],
+    [
+      "2027-01-15",
+      "CBP import disclosure (ANPRM) comments due"
     ],
     [
       "2027-01-25",

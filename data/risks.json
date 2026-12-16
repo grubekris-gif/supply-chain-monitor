@@ -1,12 +1,12 @@
 {
-  "asof": "2026-12-15",
+  "asof": "2026-12-16",
   "items": [
     {
       "name": "Red Sea / Bab el-Mandeb",
       "lat": 12.6,
       "lon": 43.3,
       "level": "md",
-      "note": "Carriers returning; 1,380 transits in Nov, most since 2023. Security still the swing factor."
+      "note": "Suez transits at 3-year high; full Red Sea return expected by end Q1 2027."
     },
     {
       "name": "Suez Canal",
@@ -20,7 +20,7 @@
       "lat": 26.6,
       "lon": 56.3,
       "level": "hi",
-      "note": "Projectile hits near Khasab Dec 12 and 14; mine claims disputed. Hormuz severe."
+      "note": "Tanker set afire near Limah Dec 14; traffic ~80% below pre-war. Hormuz severe."
     },
     {
       "name": "North Europe / UK ports",
@@ -41,14 +41,14 @@
       "lat": 31.2,
       "lon": 121.5,
       "level": "hi",
-      "note": "Transit 44.4 days; exclusions expire Jan 9; truce extension promised, no date."
+      "note": "Transit 44.4 days; exclusions expire Jan 9; truce extension discussed Dec 15, not announced."
     },
     {
       "name": "India / Nhava Sheva",
       "lat": 18.95,
       "lon": 72.95,
       "level": "md",
-      "note": "Interim US deal Dec 14: 17% on eligible goods; generics, APIs duty-free."
+      "note": "Joint statement Dec 14: 17% on eligible goods, generics 0%; in force in ~2 to 3 months."
     },
     {
       "name": "US East Coast ports",

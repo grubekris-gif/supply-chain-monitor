@@ -1,19 +1,19 @@
 {
-  "asof": "2026-12-15",
+  "asof": "2026-12-16",
   "rows": [
     {
       "c": "India",
       "k": "Generic finished drugs",
       "v": "0% added",
       "level": "lo",
-      "why": "Exempt from 301 forced-labor and 232 pharma; Dec 14 interim deal keeps generics duty-free"
+      "why": "Exempt from 301 forced-labor and 232 pharma; Dec 14 India-US statement keeps generics at 0% added"
     },
     {
       "c": "India",
       "k": "APIs and other inputs",
       "v": "0 to 10%",
       "level": "md",
-      "why": "Pharma ingredients stay duty-free under Dec 14 deal; other lines 10% now, 17% under deal once in force"
+      "why": "Pharma ingredients stay duty-free under the deal; other lines 10% now, 17% once deal takes effect (est. 2 to 3 months)"
     },
     {
       "c": "India",
@@ -40,7 +40,7 @@
   "pending": [
     {
       "d": "2027-01-05",
-      "t": "Comments due: Section 301 excess-capacity tariffs. India now set for 17% under the Dec 14 interim deal (vs 25% proposed); China proposed 20% (10% for Annex A)."
+      "t": "Comments due: Section 301 excess-capacity tariffs. India set for 17% under the Dec 14 joint statement (vs 25% proposed); China proposed 20% (10% for Annex A)."
     },
     {
       "d": "2027-01-09",
@@ -48,8 +48,8 @@
     },
     {
       "d": "2027-01-10",
-      "t": "US-China truce expiry. Trump said Dec 10 it will be extended; no new date published yet. Section 301 hearings follow Jan 25."
+      "t": "US-China truce expiry. Discussed at Dec 15 Trump-Xi dinner, no decision announced; Greer expects a short extension. Section 301 hearings follow Jan 25."
     }
   ],
-  "note": "Summary from law-firm, government and trade-press notices (Covington, Baker Donelson, Business Standard, Gulf News, Al Jazeera, FreightWaves). India deal awaits formal signing. Confirm HTS-level treatment with your customs broker."
+  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Business Standard, Kashmir Observer, Bloomberg via TLDR Daily News). India deal signed as a joint statement; legal text pending. Confirm HTS-level treatment with your customs broker."
 }
