@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-16",
+  "asof": "2026-12-17",
   "items": [
     {
       "name": "Red Sea / Bab el-Mandeb",
@@ -16,11 +16,11 @@
       "note": "Gemini back via Suez Dec 20 to Jan 14; DHL sees 6 to 12 month transition."
     },
     {
-      "name": "Strait of Hormuz / Gulf of Oman",
+      "name": "Persian Gulf / Hormuz",
       "lat": 26.6,
       "lon": 56.3,
       "level": "hi",
-      "note": "Tanker set afire near Limah Dec 14; traffic ~80% below pre-war. Hormuz severe."
+      "note": "Dec 16 tanker fire off Saudi coast, drone hits near Basra; Hormuz severe, traffic ~80% down."
     },
     {
       "name": "North Europe / UK ports",
@@ -41,7 +41,7 @@
       "lat": 31.2,
       "lon": 121.5,
       "level": "hi",
-      "note": "Transit 44.4 days; exclusions expire Jan 9; truce extension discussed Dec 15, not announced."
+      "note": "Transit 44.4 days; exclusions expire Jan 9; Beijing confirms truce extension push Dec 17."
     },
     {
       "name": "India / Nhava Sheva",

@@ -1,53 +1,47 @@
 {
-  "asof": "2026-12-16",
+  "asof": "2026-12-17",
   "today": [
     {
       "level": "hi",
-      "title": "India-US joint statement signed; deal 2 to 3 months from force",
-      "text": "Goyal and Greer signed the joint statement Monday at the Miami G20 with Modi and Trump present. Indian goods face a proposed 17% Section 301 rate (vs 25% proposed); Indian generics keep 0% added duty. No effective date: legal text and domestic procedures still needed, which officials estimate at two to three months. Final pharma treatment still depends on Section 232.",
-      "src": "Kashmir Observer, Dec 15; Insights on India, Dec 16"
-    },
-    {
-      "level": "hi",
-      "title": "Another tanker set on fire leaving Hormuz",
-      "text": "UKMTO advisory 241-26: a tanker was hit on its starboard side by an unknown projectile 11 nm northeast of Limah, Oman, early Dec 14 and caught fire; no casualties reported. India's MEA says two of 11 Indian crew on the UAE-flagged vessel hit Dec 13 are missing. Hormuz traffic about 80% below pre-conflict levels (161 transits in the week to Dec 11).",
-      "src": "Gulf News, Dec 14; Eurasia Review, Dec 15"
+      "title": "Tanker attacks spread across the Gulf",
+      "text": "Dec 16: a tanker was hit 96 nm east of Ras Al Khafji, Saudi Arabia, with an engine-room fire (UKMTO 248-26); drones hit two tankers loading near Basra, one caught fire; Iran's IRGC claimed four tankers on fire in Hormuz (not verified). Qatari LNG carrier Al Kharsaah was damaged near Khasab Dec 14, the second Nakilat ship hit in a week.",
+      "src": "UKMTO, Dec 16; Reuters via Korea Times, Dec 17; gCaptain, Dec 15"
     },
     {
       "level": "md",
-      "title": "Trump-Xi dinner: no truce decision yet",
-      "text": "Trump and Xi met for about 2.5 hours at Doral on Dec 15. The truce extension was discussed but nothing was announced. Greer says he is confident of an extension but prefers shorter ones. Truce expires Jan 10; 178 China Section 301 exclusions lapse Jan 9 unless extended.",
-      "src": "TLDR Daily News, Dec 16; JKN, Dec 16"
+      "title": "Oil jumps about 3% on attacks",
+      "text": "Brent settled near $86.2 and WTI near $78.3 on Dec 16, up about 3%, after the Gulf attacks and a surprise 2.1M bbl US crude draw to 422.5M bbl. Gains capped by the IEA's forecast of a 2.5M bpd surplus next year. Reverses this week's slide to a four-month low.",
+      "src": "Reuters via Korea Times, Dec 17; The Circuitry, Dec 16"
     },
     {
       "level": "md",
-      "title": "Oil near four-month low, slight rebound",
-      "text": "Brent fell nearly 2% Tuesday to a four-month low, then rose 0.9% to $83.9 early Wednesday (WTI $76.6) after a surprise 1.43M bbl US crude draw. Gulf producers cut official selling prices; loadings resumed at Fujairah and Sohar.",
-      "src": "HDFC Sky, Dec 16; Tradingpedia, Dec 16"
+      "title": "China confirms push to extend truce",
+      "text": "China's commerce ministry said Dec 17 that Beijing and Washington will push ahead with a further truce extension under the Kuala Lumpur framework, after the Trump-Xi meeting. No length announced. Truce expires Jan 10; 178 China Section 301 exclusions lapse Jan 9 unless extended.",
+      "src": "SCMP, Dec 17; Reuters via KELO, Dec 17"
     },
     {
       "level": "lo",
-      "title": "Diesel heading toward $5",
-      "text": "AAA national diesel average $5.24/gal on Dec 14, down 22 cents in a week and 79 cents in a month (year ago $3.65). GasBuddy says diesel could dip below $5 around Christmas. Watch for lower fuel surcharges in January invoices.",
-      "src": "AAA via Yahoo Finance, Dec 14"
+      "title": "Diesel near $5",
+      "text": "EIA national diesel average $5.015/gal on Dec 15, down 27 cents in a week; AAA $5.217. EIA projects lower oil costs in 2027. Expect lower fuel surcharges on January invoices, but this week's oil bounce may slow the decline.",
+      "src": "FleetOwner (EIA, AAA), Dec 16"
     },
     {
-      "level": "md",
-      "title": "Red Sea return gathering pace",
-      "text": "Suez container transits at a three-year high; Linerlytica expects fewer than 110 ships still routing via the Cape by year-end (from over 350). Full Red Sea return expected by end of Q1 2027. Expect schedule disruption as networks reshuffle.",
-      "src": "Seatrade Maritime, Dec 15"
+      "level": "lo",
+      "title": "Transpacific spot rates flat",
+      "text": "Xeneta spot averages Dec 10: Far East to US East Coast $9,525/FEU (down 0.5% in a week), US West Coast $6,995 (down 0.6%), North Europe $4,043 (up 3.5%). Drewry's weekly index is due today.",
+      "src": "Xeneta via AJOT, Dec 11"
     }
   ],
   "standing": [
     {
       "level": "hi",
       "title": "Tariffs: India deal and Section 301",
-      "text": "India-US joint statement signed Dec 14: proposed 17% Section 301 rate for Indian goods (vs 25%), Indian generics and pharma ingredients stay duty-free; not in force, officials estimate 2 to 3 months. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action. Section 301 comments close Jan 5, hearings Jan 25. 178 China exclusions expire Jan 9; Jan 10 truce extension expected but not yet announced after the Dec 15 Trump-Xi dinner."
+      "text": "India-US joint statement signed Dec 14: proposed 17% Section 301 rate for Indian goods (vs 25%), Indian generics and pharma ingredients stay duty-free; not in force, officials estimate 2 to 3 months. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action. Section 301 comments close Jan 5, hearings Jan 25. 178 China exclusions expire Jan 9; China said Dec 17 both sides will push a further truce extension past Jan 10, length not yet announced."
     },
     {
       "level": "hi",
-      "title": "Gulf of Oman and Hormuz shipping attacks",
-      "text": "Near-daily strikes: tankers hit near Khasab Dec 12 and near Limah Dec 14 (fire), UAE-flagged vessel attacked Dec 13 with two Indian crew missing. Iranian mine claims disputed by CENTCOM. Hormuz traffic about 80% below pre-war. JMIC: Gulf of Oman substantial, Hormuz severe. US blockade continues."
+      "title": "Persian Gulf, Hormuz and Gulf of Oman attacks",
+      "text": "Attacks now reach beyond Hormuz: tanker fire off Saudi Arabia and drone strikes near Basra Dec 16; LNG carrier Al Kharsaah hit near Khasab Dec 14; tankers hit near Limah Dec 14 and Khasab Dec 12. Hormuz traffic about 80% below pre-war. JMIC: Gulf of Oman substantial, Hormuz severe. US blockade continues."
     },
     {
       "level": "hi",
@@ -70,9 +64,9 @@
       "text": "NRF forecasts December US imports of 2.32M TEU, up 15.5% year on year, as retailers front-load ahead of possible tariffs. Watch East Coast drayage and warehouse capacity."
     },
     {
-      "level": "lo",
-      "title": "Fuel easing, still volatile",
-      "text": "Brent at a four-month low Dec 15, $83.9 early Dec 16. AAA diesel $5.24/gal Dec 14, down 79 cents in a month; could fall below $5 by Christmas. Hormuz attacks keep a risk premium in play."
+      "level": "md",
+      "title": "Fuel: diesel near $5, oil bouncing",
+      "text": "EIA diesel $5.015/gal Dec 15, down 27 cents in a week. Brent rebounded about 3% to near $86 on Dec 16 after Gulf tanker attacks, from a four-month low earlier in the week. Hormuz keeps a risk premium in play."
     },
     {
       "level": "md",
