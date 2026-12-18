@@ -1,47 +1,53 @@
 {
-  "asof": "2026-12-17",
+  "asof": "2026-12-18",
   "today": [
     {
       "level": "hi",
-      "title": "Tanker attacks spread across the Gulf",
-      "text": "Dec 16: a tanker was hit 96 nm east of Ras Al Khafji, Saudi Arabia, with an engine-room fire (UKMTO 248-26); drones hit two tankers loading near Basra, one caught fire; Iran's IRGC claimed four tankers on fire in Hormuz (not verified). Qatari LNG carrier Al Kharsaah was damaged near Khasab Dec 14, the second Nakilat ship hit in a week.",
-      "src": "UKMTO, Dec 16; Reuters via Korea Times, Dec 17; gCaptain, Dec 15"
+      "title": "Record day of tanker attacks",
+      "text": "At least eight tankers were hit across the Gulf, Hormuz and Gulf of Oman on Dec 16, six carrying crude, the most in one day since the war began. The VLCC Mulberry was hit off Saudi Arabia with three crew missing; Ocean Loyalty was hit off Fujairah. On Dec 17 the Diamond Shine was struck in Hormuz with an accommodation fire. IMO now counts 169 incidents and 27 seafarer deaths.",
+      "src": "Seatrade Maritime, Dec 17; Al Jazeera (Reuters), Dec 17"
     },
     {
       "level": "md",
-      "title": "Oil jumps about 3% on attacks",
-      "text": "Brent settled near $86.2 and WTI near $78.3 on Dec 16, up about 3%, after the Gulf attacks and a surprise 2.1M bbl US crude draw to 422.5M bbl. Gains capped by the IEA's forecast of a 2.5M bpd surplus next year. Reverses this week's slide to a four-month low.",
-      "src": "Reuters via Korea Times, Dec 17; The Circuitry, Dec 16"
+      "title": "Tanker sunk off Djibouti",
+      "text": "The Saudi-operated tanker Lilac sank after an attack 33 nm northeast of Djibouti on Dec 16, in a likely Houthi strike tied to their campaign against Saudi ports (Jeddah hit Dec 15). Houthis are targeting Saudi-linked ships rather than all traffic, but watch carrier Suez plans; Gemini AE3 is due back via Suez Dec 20.",
+      "src": "Seatrade Maritime, Dec 17; Al Jazeera, Dec 16; Modern Diplomacy, Dec 15"
     },
     {
       "level": "md",
-      "title": "China confirms push to extend truce",
-      "text": "China's commerce ministry said Dec 17 that Beijing and Washington will push ahead with a further truce extension under the Kuala Lumpur framework, after the Trump-Xi meeting. No length announced. Truce expires Jan 10; 178 China Section 301 exclusions lapse Jan 9 unless extended.",
-      "src": "SCMP, Dec 17; Reuters via KELO, Dec 17"
+      "title": "Oil up another 4%",
+      "text": "Brent settled at $89.66 and WTI at $81.51 on Dec 17, both up about 4% on the day, after rising about 3% on Dec 16. Two-day gain about 7% on the Gulf attacks and a US crude draw. Expect the diesel price slide to stall.",
+      "src": "BigGo Finance, Dec 17"
+    },
+    {
+      "level": "md",
+      "title": "Ocean schedules at their worst since 2022",
+      "text": "Xeneta: global on-time arrivals fell to 22% in November, the lowest since June 2022, with an average delay of 6.4 days; Far East to North America about 20% so far in December. Drewry counts 48 blank sailings out of 737 voyages from Dec 14 to Jan 17 (7%).",
+      "src": "Green Worldwide (Xeneta, Drewry), Dec 16"
     },
     {
       "level": "lo",
-      "title": "Diesel near $5",
-      "text": "EIA national diesel average $5.015/gal on Dec 15, down 27 cents in a week; AAA $5.217. EIA projects lower oil costs in 2027. Expect lower fuel surcharges on January invoices, but this week's oil bounce may slow the decline.",
-      "src": "FleetOwner (EIA, AAA), Dec 16"
+      "title": "Freight rates and US trucking",
+      "text": "Drewry's World Container Index rose 6% this week (Dec 17); lane figures not yet seen. Freightos Dec 15: Asia to North Europe up 9%, Asia to US East Coast down 2%. US truckload tender rejections hit 14.18% Dec 15, above the past three holiday peaks, so expect tighter drayage and spot trucking.",
+      "src": "Shipping Telegraph, Dec 17; Green Worldwide (Freightos, FreightWaves SONAR), Dec 16"
     },
     {
       "level": "lo",
-      "title": "Transpacific spot rates flat",
-      "text": "Xeneta spot averages Dec 10: Far East to US East Coast $9,525/FEU (down 0.5% in a week), US West Coast $6,995 (down 0.6%), North Europe $4,043 (up 3.5%). Drewry's weekly index is due today.",
-      "src": "Xeneta via AJOT, Dec 11"
+      "title": "India deal: claims vs text",
+      "text": "Trump said India would levy no tariffs on US goods and buy $600B; the Dec 14 joint statement says India cuts or removes tariffs on US industrial goods and intends $500B of purchases over five years. The deal is not yet signed. Commerce Minister Goyal said Dec 18 India's interests are fully protected.",
+      "src": "The Week, Dec 18; Business Standard, Dec 18"
     }
   ],
   "standing": [
     {
       "level": "hi",
       "title": "Tariffs: India deal and Section 301",
-      "text": "India-US joint statement signed Dec 14: proposed 17% Section 301 rate for Indian goods (vs 25%), Indian generics and pharma ingredients stay duty-free; not in force, officials estimate 2 to 3 months. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action. Section 301 comments close Jan 5, hearings Jan 25. 178 China exclusions expire Jan 9; China said Dec 17 both sides will push a further truce extension past Jan 10, length not yet announced."
+      "text": "India-US joint statement Dec 14: proposed 17% Section 301 rate for Indian goods (vs 25%), Indian generics and pharma ingredients stay duty-free; not yet signed or in force, officials estimate 2 to 3 months. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action. Section 301 comments close Jan 5, hearings Jan 25. 178 China exclusions expire Jan 9; China says both sides will extend the truce before Jan 10, length not announced."
     },
     {
       "level": "hi",
       "title": "Persian Gulf, Hormuz and Gulf of Oman attacks",
-      "text": "Attacks now reach beyond Hormuz: tanker fire off Saudi Arabia and drone strikes near Basra Dec 16; LNG carrier Al Kharsaah hit near Khasab Dec 14; tankers hit near Limah Dec 14 and Khasab Dec 12. Hormuz traffic about 80% below pre-war. JMIC: Gulf of Oman substantial, Hormuz severe. US blockade continues."
+      "text": "Record day Dec 16: at least eight tankers hit off Fujairah, Basra, Saudi Arabia and in Hormuz; another (Diamond Shine) hit in Hormuz Dec 17. Earlier: LNG carrier Al Kharsaah near Khasab Dec 14, tankers near Limah and Khasab. Hormuz traffic about 80% below pre-war; JMIC rates Hormuz severe, Gulf of Oman substantial. US blockade continues and Iran threatens US enforcement ships."
     },
     {
       "level": "hi",
@@ -51,7 +57,7 @@
     {
       "level": "md",
       "title": "Red Sea and Suez reopening",
-      "text": "Suez container transits at a three-year high; Cape diversions expected below 110 ships by year-end from 350+. Gemini AE3 returns via Suez Dec 20, AE1 Jan 14; full return expected by end of Q1 2027. DHL warns of a 6 to 12 month transition with congestion."
+      "text": "Suez container transits at a three-year high; Gemini AE3 returns via Suez Dec 20, AE1 Jan 14, full return expected by end of Q1 2027. New risk: Saudi-operated tanker Lilac sunk off Djibouti Dec 16 in a likely Houthi attack aimed at Saudi shipping. DHL warns of a 6 to 12 month transition with congestion."
     },
     {
       "level": "md",
@@ -60,18 +66,18 @@
     },
     {
       "level": "md",
-      "title": "US import surge",
-      "text": "NRF forecasts December US imports of 2.32M TEU, up 15.5% year on year, as retailers front-load ahead of possible tariffs. Watch East Coast drayage and warehouse capacity."
+      "title": "US import surge and tight trucking",
+      "text": "NRF forecasts December US imports of 2.32M TEU, up 15.5% year on year, on tariff front-loading. Truckload tender rejections 14.18% Dec 15, above the last three holiday peaks. Watch East Coast drayage and warehouse capacity."
     },
     {
       "level": "md",
-      "title": "Fuel: diesel near $5, oil bouncing",
-      "text": "EIA diesel $5.015/gal Dec 15, down 27 cents in a week. Brent rebounded about 3% to near $86 on Dec 16 after Gulf tanker attacks, from a four-month low earlier in the week. Hormuz keeps a risk premium in play."
+      "title": "Fuel: oil rebounding, diesel near $5",
+      "text": "Brent $89.66 and WTI $81.51 on Dec 17, up about 7% in two days on Gulf tanker attacks. EIA diesel $5.015/gal Dec 15, down 27 cents in a week, but the oil bounce will likely stall further declines."
     },
     {
       "level": "md",
       "title": "Sanctions and export controls",
-      "text": "EU 22nd Russia sanctions package agreed by ambassadors Dec 11 (more shadow fleet vessels, third-country entities); formal adoption pending. BIS added seven Malaysia, Singapore and Thailand firms to the Entity List; the savings clause ends about Dec 23."
+      "text": "EU 22nd Russia sanctions package politically agreed Dec 14 (more shadow fleet vessels, third-country entities); formal regulations expected this week. BIS added seven Malaysia, Singapore and Thailand firms to the Entity List; the savings clause ends about Dec 23."
     }
   ],
   "dates": [

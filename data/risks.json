@@ -1,12 +1,12 @@
 {
-  "asof": "2026-12-17",
+  "asof": "2026-12-18",
   "items": [
     {
       "name": "Red Sea / Bab el-Mandeb",
       "lat": 12.6,
       "lon": 43.3,
       "level": "md",
-      "note": "Suez transits at 3-year high; full Red Sea return expected by end Q1 2027."
+      "note": "Tanker Lilac sunk off Djibouti Dec 16 (likely Houthi, Saudi-linked); Suez transits still at 3-year high."
     },
     {
       "name": "Suez Canal",
@@ -20,7 +20,7 @@
       "lat": 26.6,
       "lon": 56.3,
       "level": "hi",
-      "note": "Dec 16 tanker fire off Saudi coast, drone hits near Basra; Hormuz severe, traffic ~80% down."
+      "note": "Record 8 tankers hit Dec 16; Diamond Shine hit in Hormuz Dec 17; traffic ~80% down."
     },
     {
       "name": "North Europe / UK ports",
@@ -41,28 +41,28 @@
       "lat": 31.2,
       "lon": 121.5,
       "level": "hi",
-      "note": "Transit 44.4 days; exclusions expire Jan 9; Beijing confirms truce extension push Dec 17."
+      "note": "Transit 44.4 days; exclusions expire Jan 9; Beijing says truce extension coming before Jan 10."
     },
     {
       "name": "India / Nhava Sheva",
       "lat": 18.95,
       "lon": 72.95,
       "level": "md",
-      "note": "Joint statement Dec 14: 17% on eligible goods, generics 0%; in force in ~2 to 3 months."
+      "note": "Dec 14 statement: 17% on eligible goods, generics 0%; not yet signed, ~2 to 3 months."
     },
     {
       "name": "US East Coast ports",
       "lat": 40.67,
       "lon": -74.05,
       "level": "md",
-      "note": "Dec imports forecast +15.5% y/y on tariff front-loading."
+      "note": "Dec imports forecast +15.5% y/y; truck tender rejections 14.18%, above holiday peaks."
     },
     {
       "name": "Russia / Black Sea",
       "lat": 45,
       "lon": 37,
       "level": "md",
-      "note": "EU 22nd sanctions package agreed Dec 11; formal adoption pending."
+      "note": "EU 22nd sanctions package agreed Dec 14; formal adoption expected this week."
     }
   ]
 }

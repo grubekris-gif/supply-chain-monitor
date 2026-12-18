@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-17",
+  "asof": "2026-12-18",
   "rows": [
     {
       "c": "India",
@@ -13,7 +13,7 @@
       "k": "APIs and other inputs",
       "v": "0 to 10%",
       "level": "md",
-      "why": "Pharma ingredients stay duty-free under the deal; other lines 10% now, 17% once deal takes effect (est. 2 to 3 months)"
+      "why": "Pharma ingredients stay duty-free under the deal; other lines 10% now, 17% once deal is signed and in force (est. 2 to 3 months)"
     },
     {
       "c": "India",
@@ -48,8 +48,8 @@
     },
     {
       "d": "2027-01-10",
-      "t": "US-China truce expiry. China's commerce ministry said Dec 17 both sides will push a further extension; length not announced. Section 301 hearings follow Jan 25."
+      "t": "US-China truce expiry. China's commerce ministry says both sides will extend it before Jan 10; length not announced. Section 301 hearings follow Jan 25."
     }
   ],
-  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Business Standard, Kashmir Observer, Reuters, SCMP). India deal signed as a joint statement; legal text pending. Confirm HTS-level treatment with your customs broker."
+  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Business Standard, The Week, Reuters, SCMP). India deal is a joint statement, not yet signed; legal text pending. Confirm HTS-level treatment with your customs broker."
 }
