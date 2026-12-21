@@ -1,23 +1,69 @@
 {
-  "asof": "2026-12-10",
+  "asof": "2026-12-17",
   "wci": {
     "source": "Drewry World Container Index, $ per 40ft, weekly (Thursdays)",
     "history": [
-      {"d": "2026-11-26", "v": 4026, "est": true},
-      {"d": "2026-12-03", "v": 4308},
-      {"d": "2026-12-10", "v": 4358}
+      {
+        "d": "2026-11-26",
+        "v": 4026,
+        "est": true
+      },
+      {
+        "d": "2026-12-03",
+        "v": 4308
+      },
+      {
+        "d": "2026-12-10",
+        "v": 4358
+      },
+      {
+        "d": "2026-12-17",
+        "v": 4609
+      }
     ],
     "lanes": [
-      {"k": "Shanghai to New York", "v": 7386, "chg": 0},
-      {"k": "Shanghai to Los Angeles", "v": 6523, "chg": -3},
-      {"k": "Shanghai to Genoa", "v": 5793, "chg": 4},
-      {"k": "Shanghai to Rotterdam", "v": 4244, "chg": 6}
+      {
+        "k": "Shanghai to New York",
+        "v": 7660,
+        "chg": 4
+      },
+      {
+        "k": "Shanghai to Los Angeles",
+        "v": 6316,
+        "chg": -3
+      },
+      {
+        "k": "Shanghai to Genoa",
+        "v": 6670,
+        "chg": 15
+      },
+      {
+        "k": "Shanghai to Rotterdam",
+        "v": 4869,
+        "chg": 15
+      }
     ]
   },
   "india": [
-    {"k": "Nhava Sheva to New York, 40ft HC, ocean only", "v": 5544, "asof": "2026-12-01", "src": "Warp forwarder quote"},
-    {"k": "Nhava Sheva to New York, 40ft HC, all-in to NJ", "v": 6573, "asof": "2026-12-01", "src": "Warp forwarder quote"}
+    {
+      "k": "Nhava Sheva to New York, 40ft HC, ocean only",
+      "v": 5544,
+      "asof": "2026-12-01",
+      "src": "Warp forwarder quote"
+    },
+    {
+      "k": "Nhava Sheva to New York, 40ft HC, all-in to NJ",
+      "v": 6573,
+      "asof": "2026-12-01",
+      "src": "Warp forwarder quote"
+    }
   ],
   "india_note": "No free public index covers India to US. These are one forwarder's quotes, updated by Claude when new figures are published.",
-  "air": {"k": "Far East to North America air freight", "v": 10.33, "unit": "$/kg", "asof": "2026-12-07", "src": "Globalior briefing"}
+  "air": {
+    "k": "Far East to North America air freight",
+    "v": 10.33,
+    "unit": "$/kg",
+    "asof": "2026-12-07",
+    "src": "Globalior briefing"
+  }
 }

@@ -1,33 +1,33 @@
 {
-  "asof": "2026-12-18",
+  "asof": "2026-12-21",
   "items": [
     {
       "name": "Red Sea / Bab el-Mandeb",
       "lat": 12.6,
       "lon": 43.3,
       "level": "md",
-      "note": "Tanker Lilac sunk off Djibouti Dec 16 (likely Houthi, Saudi-linked); Suez transits still at 3-year high."
+      "note": "Transits ~24/day vs 61 in 2023; threat substantial after Lilac sinking Dec 16."
     },
     {
       "name": "Suez Canal",
       "lat": 30.6,
       "lon": 32.3,
       "level": "md",
-      "note": "Gemini back via Suez Dec 20 to Jan 14; DHL sees 6 to 12 month transition."
+      "note": "Gemini AE3 loads Shanghai Dec 20 for Suez, AE1 Jan 14; JMIC expects normal canal ops."
     },
     {
       "name": "Persian Gulf / Hormuz",
       "lat": 26.6,
       "lon": 56.3,
       "level": "hi",
-      "note": "Record 8 tankers hit Dec 16; Diamond Shine hit in Hormuz Dec 17; traffic ~80% down."
+      "note": "Bulk carrier hit and on fire Dec 20; attacks spread to Oman and Fujairah STS zones."
     },
     {
       "name": "North Europe / UK ports",
       "lat": 51.95,
       "lon": 1.3,
       "level": "md",
-      "note": "Felixstowe delays 5.6 days, London Gateway ~4; Antwerp, Hamburg yards full."
+      "note": "Rotterdam waits ~1.7 days, feeders 48 to 72h late; Felixstowe delays 5.6 days."
     },
     {
       "name": "North Atlantic weather",
@@ -41,28 +41,28 @@
       "lat": 31.2,
       "lon": 121.5,
       "level": "hi",
-      "note": "Transit 44.4 days; exclusions expire Jan 9; Beijing says truce extension coming before Jan 10."
+      "note": "Transit 44.4 days; exclusions expire Jan 9; truce extension promised before Jan 10."
     },
     {
       "name": "India / Nhava Sheva",
       "lat": 18.95,
       "lon": 72.95,
       "level": "md",
-      "note": "Dec 14 statement: 17% on eligible goods, generics 0%; not yet signed, ~2 to 3 months."
+      "note": "Interim US deal signed Dec 14, generics 0%; EU-India FTA signed Dec 16."
     },
     {
       "name": "US East Coast ports",
       "lat": 40.67,
       "lon": -74.05,
-      "level": "md",
-      "note": "Dec imports forecast +15.5% y/y; truck tender rejections 14.18%, above holiday peaks."
+      "level": "hi",
+      "note": "Heavy rain, 50+ mph coastal gusts, tidal flooding Dec 23 to 24; trucking tight."
     },
     {
       "name": "Russia / Black Sea",
       "lat": 45,
       "lon": 37,
       "level": "md",
-      "note": "EU 22nd sanctions package agreed Dec 14; formal adoption expected this week."
+      "note": "EU 22nd sanctions package adopted Dec 17; sanctions extended to 2029."
     }
   ]
 }

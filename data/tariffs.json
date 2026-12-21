@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-18",
+  "asof": "2026-12-21",
   "rows": [
     {
       "c": "India",
@@ -13,7 +13,7 @@
       "k": "APIs and other inputs",
       "v": "0 to 10%",
       "level": "md",
-      "why": "Pharma ingredients stay duty-free under the deal; other lines 10% now, 17% once deal is signed and in force (est. 2 to 3 months)"
+      "why": "Pharma ingredients stay duty-free under the deal; other lines 10% now, capped at 17% once the deal's final text is in force (early 2027)"
     },
     {
       "c": "India",
@@ -40,7 +40,7 @@
   "pending": [
     {
       "d": "2027-01-05",
-      "t": "Comments due: Section 301 excess-capacity tariffs. India set for 17% under the Dec 14 joint statement (vs 25% proposed); China proposed 20% (10% for Annex A)."
+      "t": "Section 301 excess-capacity comments due (India 17% with the deal vs 25% proposed; China 20%, 10% for Annex A). Same day CBP's importer of record rule takes effect."
     },
     {
       "d": "2027-01-09",
@@ -51,5 +51,5 @@
       "t": "US-China truce expiry. China's commerce ministry says both sides will extend it before Jan 10; length not announced. Section 301 hearings follow Jan 25."
     }
   ],
-  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Business Standard, The Week, Reuters, SCMP). India deal is a joint statement, not yet signed; legal text pending. Confirm HTS-level treatment with your customs broker."
+  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Sandler Travis, Reuters via Khaleej Times, Fortune, SCMP). India interim deal signed Dec 14; final text and rates pending. Confirm HTS-level treatment with your customs broker."
 }
