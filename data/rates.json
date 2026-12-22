@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-17",
+  "asof": "2026-12-22",
   "wci": {
     "source": "Drewry World Container Index, $ per 40ft, weekly (Thursdays)",
     "history": [
@@ -47,14 +47,14 @@
   "india": [
     {
       "k": "Nhava Sheva to New York, 40ft HC, ocean only",
-      "v": 5544,
-      "asof": "2026-12-01",
+      "v": 5294,
+      "asof": "2026-12-16",
       "src": "Warp forwarder quote"
     },
     {
       "k": "Nhava Sheva to New York, 40ft HC, all-in to NJ",
-      "v": 6573,
-      "asof": "2026-12-01",
+      "v": 6268,
+      "asof": "2026-12-16",
       "src": "Warp forwarder quote"
     }
   ],

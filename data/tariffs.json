@@ -1,19 +1,19 @@
 {
-  "asof": "2026-12-21",
+  "asof": "2026-12-22",
   "rows": [
     {
       "c": "India",
       "k": "Generic finished drugs",
       "v": "0% added",
       "level": "lo",
-      "why": "Exempt from 301 forced-labor and 232 pharma; Dec 14 India-US statement keeps generics at 0% added"
+      "why": "Exempt from 301 forced-labor and 232 pharma; India deal keeps 0%. Trump's July plan for 100% from Aug 2028 is not formalized"
     },
     {
       "c": "India",
       "k": "APIs and other inputs",
       "v": "0 to 10%",
       "level": "md",
-      "why": "Pharma ingredients stay duty-free under the deal; other lines 10% now, capped at 17% once the deal's final text is in force (early 2027)"
+      "why": "Pharma ingredients stay duty-free under the deal; other lines 10% now, 17% proposed under the deal (25% without it)"
     },
     {
       "c": "India",
@@ -48,8 +48,8 @@
     },
     {
       "d": "2027-01-10",
-      "t": "US-China truce expiry. China's commerce ministry says both sides will extend it before Jan 10; length not announced. Section 301 hearings follow Jan 25."
+      "t": "US-China truce expiry. Both sides say it will be extended; no terms published as of Dec 22. Section 301 hearings follow Jan 25."
     }
   ],
-  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Sandler Travis, Reuters via Khaleej Times, Fortune, SCMP). India interim deal signed Dec 14; final text and rates pending. Confirm HTS-level treatment with your customs broker."
+  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Sandler Travis, Thompson Hine, American Action Forum, GTRI via Business Standard, Supply Chain Dive). India interim deal announced Dec 14; final text and rates pending. Confirm HTS-level treatment with your customs broker."
 }

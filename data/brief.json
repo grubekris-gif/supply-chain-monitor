@@ -1,44 +1,49 @@
 {
-  "asof": "2026-12-21",
+  "asof": "2026-12-22",
   "today": [
     {
       "level": "hi",
-      "title": "Hormuz attacks keep coming",
-      "text": "UKMTO says a bulk carrier was hit by a projectile in the Strait of Hormuz on the night of Dec 20, starting a fire. Iran's IRGC Navy claimed two tankers hit mines in Hormuz on Dec 19 (not independently confirmed), and attacks widened to ship-to-ship transfer zones off Oman and Fujairah Dec 18 to 19. JMIC counted 14 incidents Dec 13 to 17, eight in Hormuz. US-Iran talks are stalled.",
-      "src": "ABC News (UKMTO), Dec 20; Energy News Beat, Dec 19; Shipping and Freight Resource (JMIC), Dec 21"
+      "title": "Christmas Eve storm: 2 to 3 inches of rain",
+      "text": "NWS Mount Holly expects widespread 2 to 3 inches, locally over 4, from late Wednesday Dec 23, heaviest Wednesday night into Thursday morning. Gusts of 30 to 40 mph, 40 to 50 mph possible near the coast, with stream, urban and coastal flooding possible. A Flood Watch starts Wednesday evening in the Lehigh Valley. Move Dec 23 to 24 deliveries to today where possible.",
+      "src": "NWS Mount Holly briefing, Dec 21; WFMZ, Dec 22"
+    },
+    {
+      "level": "hi",
+      "title": "More ships hit near Hormuz",
+      "text": "A tanker and a bulk carrier were hit and caught fire in Hormuz on Dec 20, and another tanker was hit 8 nm north of Sohar, Oman on Dec 21; no casualties reported. A drone also hit a tanker in Iraqi waters Dec 20. Windward counted only 12 crossings in 24 hours. The IMO has confirmed 175 incidents since the war began.",
+      "src": "Engine, Dec 22; Arab News (AFP), Dec 21; Spokesman-Review (Bloomberg), Dec 21"
     },
     {
       "level": "md",
-      "title": "Big storm Dec 23 to 24 for PA, NJ and NY",
-      "text": "NWS Mount Holly expects a strong storm Wednesday into Christmas Eve: over 90% chance of 1 inch or more of rain and 40 to 80% chance of 2 inches, possible flooding, coastal gusts of 50+ mph (40 to 60% chance), gales offshore and tidal flooding with the Dec 23 full moon. Expect disruption to port drayage, trucking and holiday deliveries, worst on Dec 24. Clearing Christmas Day.",
-      "src": "NWS Mount Holly forecast discussion, Dec 20"
+      "title": "Port Elizabeth gates closed Dec 24 to 27",
+      "text": "APM Terminals Port Elizabeth is closed Christmas Eve and Christmas Day; gate and rail reopen Monday Dec 28. It closes again Dec 31 and Jan 1, with gates reopening Monday Jan 4. Check other NY/NJ terminals and container free time with your forwarder.",
+      "src": "APM Terminals Port Elizabeth hours"
     },
     {
       "level": "md",
-      "title": "Container rates up again",
-      "text": "Drewry's World Container Index rose 6% to $4,609 per 40ft on Dec 17, the third straight weekly rise and highest since July. Shanghai to New York up 4% to $7,660; Shanghai to Los Angeles down 3% to $6,316; Shanghai to Rotterdam and Genoa both up 15%. Carriers have announced higher January FAK rates and peak season surcharges.",
-      "src": "Shipping and Freight Resource (Drewry), Dec 21"
+      "title": "Holiday cargo theft warning",
+      "text": "Overhaul warns of higher US cargo theft risk Dec 23 to Jan 3, with two long weekends back to back. CargoNet says stolen-freight incidents over the 2025 holidays hit a five-year high of 55. Confirm receiver hours before dispatch and verify any delivery address change by calling a number already on file.",
+      "src": "The Loadstar, Dec 21; Verisk CargoNet, Dec 21"
     },
     {
       "level": "md",
-      "title": "Importer of record rule starts Jan 5",
-      "text": "CBP's new rule requires a declared US importer-of-record status on entries from Jan 5; foreign IORs must be CTPAT-validated or use a CTPAT-validated broker. ACE will issue warnings, not rejections, until May 5. Customs brokers (NCBFAA) sued at the Court of International Trade on Dec 11; a status report is due Dec 22. Worth checking with your broker.",
-      "src": "Sandler Travis, Dec 14; Shipping and Freight Resource, Dec 21"
+      "title": "IEEPA tariff refunds widened",
+      "text": "The Court of International Trade on Dec 18 ordered CBP to open refunds to importers that did not sue, including entries liquidated more than 80 days ago. CBP is due to be ready for claims by about March 18, 2027. The government may appeal. Worth listing affected entries with your broker now.",
+      "src": "Liang + Mooney; Globalior, Dec 22"
     },
     {
       "level": "md",
-      "title": "Oil holds near $90, diesel still falling",
-      "text": "Brent settled at $90.02 and WTI at $81.25 on Dec 18; Brent gained 6.2% on the week, its biggest in two months. AAA diesel was $5.0785 on Dec 19, down 22.4 cents in a week. Houthis claimed strikes on Saudi power and gas sites Dec 18 to 19; Saudi Arabia confirmed only one hit in Jazan.",
-      "src": "Energy News Beat, Dec 19"
-    },
-    {
-      "level": "lo",
-      "title": "EU sanctions adopted; EU-India FTA signed",
-      "text": "The EU formally adopted its 22nd Russia sanctions package Dec 17, with new tanker restrictions, and extended its Russia sanctions to December 2029. The EU-India FTA was signed Dec 16 but is not yet applied; India would remove duties on 93% of EU imports by value, phased over 3 to 7 years.",
-      "src": "Interfax, Dec 17; Greek City Times, Dec 18; Shipping and Freight Resource, Dec 21"
+      "title": "Houthis hit Saudi port of Jazan",
+      "text": "A Dec 20 strike on a pier at Jazan port killed one worker and injured two; Saudi media say port operations were not affected. The Houthis also claimed strikes on Jeddah, and the Saudi-led coalition vowed a response. Neutral container shipping through the Red Sea has not been affected so far.",
+      "src": "Spokesman-Review (Bloomberg), Dec 21; Maritime Executive, Dec 21"
     }
   ],
   "standing": [
+    {
+      "level": "hi",
+      "title": "Storm, holiday closures and tight trucking",
+      "text": "2 to 3 inches of rain and strong winds for PA and NJ late Dec 23 through Dec 24. Port Elizabeth gates closed Dec 24 to 27 and Dec 31 to Jan 3. Truckload tender rejections 14.18% on Dec 15, above the last three holiday peaks. Cargo theft risk is higher Dec 23 to Jan 3."
+    },
     {
       "level": "hi",
       "title": "Tariffs: India deal and Section 301",
@@ -47,7 +52,7 @@
     {
       "level": "hi",
       "title": "Persian Gulf, Hormuz and Gulf of Oman attacks",
-      "text": "Record eight tankers hit Dec 16, then attacks spread to ship-to-ship zones off Oman and Fujairah Dec 18 to 19; a bulk carrier was hit and set on fire in Hormuz Dec 20. JMIC: 14 incidents Dec 13 to 17. Hormuz traffic about 80% below pre-war; US blockade of Iranian ports continues and talks are stalled."
+      "text": "Four more vessels hit Dec 20 to 21 in Hormuz, off Oman and off Iraq. Only 12 ships crossed Hormuz in a recent 24 hours (Windward). The US blockade of Iranian ports continues, with 174 vessels redirected, and talks are at a standstill."
     },
     {
       "level": "hi",
@@ -57,27 +62,22 @@
     {
       "level": "md",
       "title": "Red Sea and Suez reopening",
-      "text": "Gemini AE3 starts loading in Shanghai Dec 20 for Suez, AE1 Jan 14; full return expected by end of Q1 2027. Bab el-Mandeb transits about 24 a day vs 61 in 2023; JMIC rates the threat substantial after the tanker Lilac was sunk off Djibouti Dec 16. DHL warns of a 6 to 12 month transition with congestion."
-    },
-    {
-      "level": "md",
-      "title": "US storm, import surge and tight trucking",
-      "text": "Heavy rain, coastal winds and tidal flooding forecast for PA, NJ and NY Dec 23 to 24. NRF forecasts December imports of 2.32M TEU, up 15.5% year on year. Truckload tender rejections 14.18% Dec 15, above the last three holiday peaks. Watch East Coast drayage and warehouse capacity."
+      "text": "Suez carried half of east-west container traffic from Nov 22 to Dec 6, up from 29% in September (Windward). Maersk and Hapag-Lloyd are moving three more services back in December and January. Risk: Houthi strikes on Saudi ports Jazan and Jeddah; JMIC threat level stays substantial."
     },
     {
       "level": "md",
       "title": "Customs: importer of record rule Jan 5",
-      "text": "New CBP rule: declared IOR status on every entry from Jan 5; foreign IORs need CTPAT validation or a CTPAT-validated broker. Warnings only until May 5. Brokers are suing to block it."
+      "text": "Entries must declare US or foreign importer status from Jan 5, with warnings only until May 5. CBP plans to delay the CTPAT-validated broker requirement for foreign importers to July 27, 2028, but brokers without validation must apply for CTPAT by Jan 31. The brokers' lawsuit continues."
     },
     {
       "level": "md",
-      "title": "Fuel: oil near $90, diesel about $5",
-      "text": "Brent $90.02 and WTI $81.25 on Dec 18, Brent up 6.2% on the week on Gulf tanker attacks. Diesel still easing: AAA $5.0785 Dec 19, EIA $5.015 Dec 15. Expect the diesel decline to slow."
+      "title": "Fuel: oil above $90, diesel about $5",
+      "text": "Brent settled at $90.61 on Dec 21, its fourth straight gain; February WTI $81.67. Diesel is still easing: AAA $5.02 on Dec 21, down 22 cents in a week but well above $3.60 a year ago. EIA $5.015 on Dec 14."
     },
     {
       "level": "md",
-      "title": "Europe ports and sanctions",
-      "text": "Rotterdam waits about 1.7 days with feeders 48 to 72 hours late after a Dec 6 fire; Felixstowe delays 5.6 days (Dec 11). EU 22nd Russia sanctions package adopted Dec 17, sanctions extended to 2029. BIS Entity List savings clause for seven Southeast Asian firms ends about Dec 23."
+      "title": "Europe ports and export controls",
+      "text": "Rotterdam feeders and barges run 48 to 72 hours late after a pipeline fire; Antwerp PSA Q913 yard is 95% full. The US added 47 entities in 12 countries to the Entity List on Dec 18, including firms in China, Singapore, Taiwan and the UAE. Rescreen suppliers and forwarders."
     }
   ],
   "dates": [
@@ -87,11 +87,15 @@
     ],
     [
       "2026-12-22",
-      "Court status report in importer of record lawsuit"
+      "Joint status report in importer of record lawsuit"
     ],
     [
       "2026-12-23",
-      "Storm hits PA, NJ, NY (through Dec 24); BIS savings clause ends"
+      "Storm hits PA, NJ, NY late (through Dec 24); BIS savings clause ends"
+    ],
+    [
+      "2026-12-24",
+      "Port Elizabeth (APM) gates closed, reopen Dec 28"
     ],
     [
       "2026-12-27",
@@ -128,6 +132,10 @@
     [
       "2027-01-25",
       "Section 301 hearings begin"
+    ],
+    [
+      "2027-01-31",
+      "Broker CTPAT application deadline (planned CBP rule)"
     ]
   ]
 }

@@ -1,33 +1,33 @@
 {
-  "asof": "2026-12-21",
+  "asof": "2026-12-22",
   "items": [
     {
       "name": "Red Sea / Bab el-Mandeb",
       "lat": 12.6,
       "lon": 43.3,
       "level": "md",
-      "note": "Transits ~24/day vs 61 in 2023; threat substantial after Lilac sinking Dec 16."
+      "note": "Houthi strike hit Jazan port pier Dec 20; neutral container ships unaffected so far."
     },
     {
       "name": "Suez Canal",
       "lat": 30.6,
       "lon": 32.3,
       "level": "md",
-      "note": "Gemini AE3 loads Shanghai Dec 20 for Suez, AE1 Jan 14; JMIC expects normal canal ops."
+      "note": "Carried half of east-west box traffic Nov 22 to Dec 6; more Gemini services returning."
     },
     {
       "name": "Persian Gulf / Hormuz",
       "lat": 26.6,
       "lon": 56.3,
       "level": "hi",
-      "note": "Bulk carrier hit and on fire Dec 20; attacks spread to Oman and Fujairah STS zones."
+      "note": "Four vessels hit Dec 20 to 21; only 12 Hormuz crossings in 24 hours."
     },
     {
       "name": "North Europe / UK ports",
       "lat": 51.95,
       "lon": 1.3,
       "level": "md",
-      "note": "Rotterdam waits ~1.7 days, feeders 48 to 72h late; Felixstowe delays 5.6 days."
+      "note": "Rotterdam feeders and barges 48 to 72h late; Antwerp Q913 yard 95% full."
     },
     {
       "name": "North Atlantic weather",
@@ -41,21 +41,21 @@
       "lat": 31.2,
       "lon": 121.5,
       "level": "hi",
-      "note": "Transit 44.4 days; exclusions expire Jan 9; truce extension promised before Jan 10."
+      "note": "Shanghai berth waits up to 5 days; exclusions expire Jan 9, truce Jan 10."
     },
     {
       "name": "India / Nhava Sheva",
       "lat": 18.95,
       "lon": 72.95,
       "level": "md",
-      "note": "Interim US deal signed Dec 14, generics 0%; EU-India FTA signed Dec 16."
+      "note": "Generics stay duty-free under Dec 14 deal; 17% rate for other goods still a proposal."
     },
     {
       "name": "US East Coast ports",
       "lat": 40.67,
       "lon": -74.05,
       "level": "hi",
-      "note": "Heavy rain, 50+ mph coastal gusts, tidal flooding Dec 23 to 24; trucking tight."
+      "note": "2 to 3 in. rain and strong wind Dec 23 to 24; Port Elizabeth gates closed Dec 24 to 27."
     },
     {
       "name": "Russia / Black Sea",
