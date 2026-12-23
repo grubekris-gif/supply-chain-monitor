@@ -1,12 +1,12 @@
 {
-  "asof": "2026-12-22",
+  "asof": "2026-12-23",
   "items": [
     {
       "name": "Red Sea / Bab el-Mandeb",
       "lat": 12.6,
       "lon": 43.3,
       "level": "md",
-      "note": "Houthi strike hit Jazan port pier Dec 20; neutral container ships unaffected so far."
+      "note": "Houthis name all Saudi Red Sea ports as targets; no major line has suspended Jeddah."
     },
     {
       "name": "Suez Canal",
@@ -20,14 +20,14 @@
       "lat": 26.6,
       "lon": 56.3,
       "level": "hi",
-      "note": "Four vessels hit Dec 20 to 21; only 12 Hormuz crossings in 24 hours."
+      "note": "Ships hit off UAE and at Basra this week; Hormuz transits about 80% below pre-war."
     },
     {
       "name": "North Europe / UK ports",
       "lat": 51.95,
       "lon": 1.3,
       "level": "md",
-      "note": "Rotterdam feeders and barges 48 to 72h late; Antwerp Q913 yard 95% full."
+      "note": "Rotterdam feeders 48 to 72h late; Antwerp 95% full; some services skip Southampton."
     },
     {
       "name": "North Atlantic weather",
@@ -41,7 +41,7 @@
       "lat": 31.2,
       "lon": 121.5,
       "level": "hi",
-      "note": "Shanghai berth waits up to 5 days; exclusions expire Jan 9, truce Jan 10."
+      "note": "Shanghai berth waits 2 to 5 days; exclusions expire Jan 9, truce Jan 10."
     },
     {
       "name": "India / Nhava Sheva",
@@ -55,7 +55,7 @@
       "lat": 40.67,
       "lon": -74.05,
       "level": "hi",
-      "note": "2 to 3 in. rain and strong wind Dec 23 to 24; Port Elizabeth gates closed Dec 24 to 27."
+      "note": "2 to 4 in. rain tonight through Dec 24; Port Elizabeth gates closed Dec 24 to 27."
     },
     {
       "name": "Russia / Black Sea",
