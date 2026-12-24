@@ -1,58 +1,58 @@
 {
-  "asof": "2026-12-23",
+  "asof": "2026-12-24",
   "today": [
     {
       "level": "hi",
-      "title": "Storm arrives tonight: Flood Watch 7 PM",
-      "text": "NWS Mount Holly now expects widespread 2 to 4 inches of rain, locally more. The Flood Watch runs 7 PM tonight to 7 AM Friday across eastern PA and most of NJ. The heaviest rain is late tonight into Thursday morning, with more rounds Thursday afternoon. Gusts of 30 to 40 mph, up to 50 near the coast. Finish local pickups and deliveries this afternoon.",
-      "src": "NWS Mount Holly briefing, Dec 22; WFMZ, Dec 22"
+      "title": "US and China extend truce to July 10",
+      "text": "Treasury and USTR announced a six-month extension on Dec 23, and China's commerce ministry confirmed it. Neither side listed which measures carry over. The 178 Section 301 exclusions still end Jan 9 until USTR publishes a new notice, and the 12.5% forced-labor duty stays in place.",
+      "src": "Business Upturn, B2BNN and Edge Consultancy, Dec 23 to 24"
     },
     {
       "level": "hi",
-      "title": "Truckload market at record rates",
-      "text": "Tender rejections rose to 16.47% heading into Christmas week, from 14.18% on Dec 15 and 10.45% a year ago. The seven-day national truckload spot average hit a record $3.81 per mile including fuel. Expect missed tenders and premium quotes into early January, so confirm carriers in writing.",
-      "src": "FreightWaves, Dec 22"
+      "title": "Storm peaks today: flooding and 50 mph gusts",
+      "text": "Flood Watch runs to 7 AM Friday, with 2 to 4 inches forecast. A wind advisory runs to noon, and moderate to major tidal flooding is possible on the Delaware River near the 1 PM high tide. New Jersey is under a state of emergency with no travel ban. Another coastal storm is possible Monday, when Port Elizabeth reopens.",
+      "src": "CBS Philadelphia, Dec 24; FOX 29, Dec 23"
     },
     {
       "level": "hi",
-      "title": "Oil jumps 3.6% as Gulf attacks spread",
-      "text": "Brent settled at $93.90 on Dec 22, up $3.29, and WTI at $84.34, the highest closes in nearly three weeks. Brent eased to about $91.40 early today after Trump said he has no immediate plans for new military action against Iran.",
-      "src": "The Nation Thailand, Dec 22; Edge Consultancy (CNBC), Dec 23"
-    },
-    {
-      "level": "hi",
-      "title": "LNG tanker and cargo ship hit off UAE",
-      "text": "An LNG tanker and a cargo ship were hit off Khor Fakkan, outside the Strait of Hormuz, and a tanker was struck at Basra port on Dec 22. Crews were reported safe. Iran also says four tankers had fires or explosions around the strait, two after hitting mines; that is not independently confirmed.",
-      "src": "Global Oil Shock (Reuters, UKMTO), Dec 22"
+      "title": "Casualties in tanker strike off Oman",
+      "text": "UKMTO reported multiple casualties after a projectile hit a tanker anchored 22 nautical miles north of Sohar this morning. A separate strike near Shinas hit a tug, with its crew safe. Drones also hit three tankers off Basra on Dec 23.",
+      "src": "Gulf News and Asharq Al-Awsat, Dec 24; Global Oil Shock, Dec 23"
     },
     {
       "level": "md",
-      "title": "Diesel falls to $4.79",
-      "text": "The EIA national average was $4.786 on Dec 21, down 22.9 cents in a week but still $1.24 above a year ago. The Central Atlantic region is higher at $5.469. Check that carrier fuel surcharges are stepping down; the latest oil jump could slow further declines.",
-      "src": "EIA via The Company Chronicle, Dec 22; IndexBox"
+      "title": "Oil gives back its gains",
+      "text": "Brent settled at $90.65 on Dec 23, down $3.25 (3.5%), and WTI at $81.29, after Trump played down an immediate strike on Iran. Brent was near $89.86 early today. That eases the pressure on diesel, but the new tanker attacks could reverse it.",
+      "src": "Global Oil Shock, Dec 23; Eastern Herald, Dec 24"
     },
     {
       "level": "md",
-      "title": "Opioid and rocuronium injections still short",
-      "text": "FDA shortage data updated Dec 15 to 18 shows some presentations of fentanyl, hydromorphone, morphine and rocuronium injection unavailable, with others in stock. One morphine listing shows next release in February 2027. Sevoflurane, isoflurane, desflurane, baclofen and ketamine are not listed.",
-      "src": "FDA shortage data via PharmaRanks, Dec 22"
+      "title": "Asian congestion ties up ships",
+      "text": "About 1.5 million TEU of capacity is stuck in North Asia, a third of global congestion. Carriers are quoting $6,500 to $7,000 per 40ft from Shanghai to North Europe for January, against a $4,859 spot rate. Book pre-Lunar New Year cargo early; the holiday is Feb 6.",
+      "src": "The Loadstar, Dec 23"
+    },
+    {
+      "level": "md",
+      "title": "Cargo theft window: Dec 26 to 30",
+      "text": "Those five days account for 52% of reported holiday thefts from 2021 to 2025. Thieves send look-alike emails that change the delivery address. Confirm any change by calling a phone number already on file, and know where loaded trailers are parked.",
+      "src": "Verisk CargoNet, Dec 21"
     }
   ],
   "standing": [
     {
       "level": "hi",
       "title": "Storm, holiday closures and tight trucking",
-      "text": "2 to 4 inches of rain and strong winds for PA and NJ tonight through Thursday night; Flood Watch 7 PM Dec 23 to 7 AM Dec 25. Port Elizabeth gates closed Dec 24 to 27 and Dec 31 to Jan 3. Truckload rejections 16.47% and spot rates at a record $3.81 per mile. Cargo theft risk is higher through Jan 3."
+      "text": "Heavy rain and gusts to 50 mph in PA and NJ today; Flood Watch to 7 AM Dec 25. Another coastal storm is possible Dec 28. Port Elizabeth gates closed Dec 24 to 27 and Dec 31 to Jan 3. Truckload rejections were 16.47% and spot rates a record $3.81 per mile as of Dec 22. Cargo theft risk is highest Dec 26 to 30."
     },
     {
       "level": "hi",
-      "title": "Tariffs: India deal and Section 301",
-      "text": "India-US interim deal signed Dec 14: India's Section 301 rate capped at 17% (vs 25% without a deal), Indian generics stay duty-free; final text and legal steps still pending, rates not final until early 2027. Today India pays 10% on non-exempt goods and China 12.5% under the forced-labor action. Section 301 comments close Jan 5, hearings Jan 25. 178 China exclusions expire Jan 9; Beijing says the truce will be extended before Jan 10, length not announced. Greer says he prefers short extensions."
+      "title": "Tariffs: China truce, India deal, Section 301",
+      "text": "The US-China truce now runs to July 10, but the 178 China exclusions still expire Jan 9 unless USTR publishes an extension. China pays 12.5% under the forced-labor action and India 10% on non-exempt goods. The India interim deal (Dec 14) caps its proposed Section 301 rate at 17% and keeps generics duty-free; final text pending. Excess-capacity comments close Jan 5, hearings Jan 25."
     },
     {
       "level": "hi",
       "title": "Persian Gulf, Hormuz and Gulf of Oman attacks",
-      "text": "Ships were hit off Khor Fakkan (UAE) and at Basra (Iraq) this week, on top of four hit Dec 20 to 21. UKMTO counted at least 174 Hormuz transits Dec 10 to 16, about 80% below pre-war levels. The US blockade of Iranian ports continues and Iran vows to break it."
+      "text": "A tanker strike off Sohar, Oman caused multiple casualties on Dec 24. Ships were also hit off Shinas, Fujairah and Basra this week. Hormuz crossings fell to 126 last week, down 41% from the week before (Kpler). The US blockade of Iranian ports continues."
     },
     {
       "level": "hi",
@@ -62,7 +62,7 @@
     {
       "level": "md",
       "title": "Red Sea and Suez reopening",
-      "text": "Suez carried half of east-west container traffic from Nov 22 to Dec 6, up from 29% in September (Windward). Maersk and Hapag-Lloyd are moving three more services back in December and January, and no major line has suspended Jeddah calls. Risk: the Houthis have named all Saudi Red Sea ports as targets; JMIC threat level stays substantial."
+      "text": "Suez carried half of east-west container traffic from Nov 22 to Dec 6, up from 29% in September (Windward). Maersk and Hapag-Lloyd are moving more services back, with AE1 due Jan 14. Risk: the Houthis claim strikes on Jeddah and Jazan ports, which the Saudi coalition has not confirmed. No major line had suspended Jeddah calls as of Dec 23."
     },
     {
       "level": "md",
@@ -71,8 +71,8 @@
     },
     {
       "level": "md",
-      "title": "Fuel: oil near $94, diesel $4.79",
-      "text": "Brent settled at $93.90 on Dec 22, its fifth straight gain, then eased to about $91.40 early Dec 23. EIA diesel was $4.786 on Dec 21, down 22.9 cents in a week but $1.24 above a year ago; Central Atlantic $5.469."
+      "title": "Fuel: oil near $90, diesel $4.79",
+      "text": "Brent settled at $90.65 on Dec 23, down 3.5%, ending a five-day rise. EIA diesel was $4.786 on Dec 21, down 22.9 cents in a week but $1.24 above a year ago; Central Atlantic $5.469. Next EIA update is due next week."
     },
     {
       "level": "md",
@@ -82,20 +82,16 @@
   ],
   "dates": [
     [
-      "2026-12-20",
-      "First Maersk AE3 sailing via Suez (Shanghai)"
-    ],
-    [
       "2026-12-22",
       "Joint status report in importer of record lawsuit"
     ],
     [
       "2026-12-23",
-      "Flood Watch from 7 PM, PA and NJ (to 7 AM Dec 25); BIS savings clause ends"
+      "BIS savings clause ends"
     ],
     [
       "2026-12-24",
-      "Port Elizabeth (APM) gates closed, reopen Dec 28"
+      "Flood Watch to 7 AM Dec 25; Port Elizabeth (APM) gates closed, reopen Dec 28"
     ],
     [
       "2026-12-27",
@@ -115,11 +111,7 @@
     ],
     [
       "2027-01-09",
-      "178 China Section 301 exclusions expire"
-    ],
-    [
-      "2027-01-10",
-      "US-China trade truce expires"
+      "178 China Section 301 exclusions expire unless extended"
     ],
     [
       "2027-01-14",
@@ -136,6 +128,10 @@
     [
       "2027-01-31",
       "Broker CTPAT application deadline (planned CBP rule)"
+    ],
+    [
+      "2027-07-10",
+      "US-China trade truce expires (extended Dec 23)"
     ]
   ]
 }

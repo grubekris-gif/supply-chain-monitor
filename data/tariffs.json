@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-23",
+  "asof": "2026-12-24",
   "rows": [
     {
       "c": "India",
@@ -44,12 +44,12 @@
     },
     {
       "d": "2027-01-09",
-      "t": "178 China Section 301 exclusions expire unless extended."
+      "t": "178 China Section 301 exclusions expire unless USTR publishes an extension. The Dec 23 truce extension to July 10 did not mention them."
     },
     {
-      "d": "2027-01-10",
-      "t": "US-China truce expiry. Both sides say it will be extended; no terms published as of Dec 23. Section 301 hearings follow Jan 25."
+      "d": "2027-01-25",
+      "t": "Section 301 excess-capacity hearings begin. China could face up to 20% on most goods, net of the 12.5% forced-labor duty; India 17% with its trade deal."
     }
   ],
-  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Sandler Travis, Thompson Hine, American Action Forum, GTRI via Business Standard, Supply Chain Dive). India interim deal announced Dec 14; final text and rates pending. Confirm HTS-level treatment with your customs broker."
+  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Sandler Travis, Thompson Hine, American Action Forum, GTRI via Business Standard, Supply Chain Dive; truce extension from Business Upturn, B2BNN and Edge Consultancy, Dec 23 to 24). India interim deal announced Dec 14; final text and rates pending. Confirm HTS-level treatment with your customs broker."
 }

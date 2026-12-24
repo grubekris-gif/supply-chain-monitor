@@ -1,12 +1,12 @@
 {
-  "asof": "2026-12-23",
+  "asof": "2026-12-24",
   "items": [
     {
       "name": "Red Sea / Bab el-Mandeb",
       "lat": 12.6,
       "lon": 43.3,
       "level": "md",
-      "note": "Houthis name all Saudi Red Sea ports as targets; no major line has suspended Jeddah."
+      "note": "Houthis claim hits on Jeddah and Jazan ports, unconfirmed; no major line has left Jeddah."
     },
     {
       "name": "Suez Canal",
@@ -20,7 +20,7 @@
       "lat": 26.6,
       "lon": 56.3,
       "level": "hi",
-      "note": "Ships hit off UAE and at Basra this week; Hormuz transits about 80% below pre-war."
+      "note": "Casualties in Dec 24 tanker strike off Oman; Hormuz crossings down 41% last week."
     },
     {
       "name": "North Europe / UK ports",
@@ -41,21 +41,21 @@
       "lat": 31.2,
       "lon": 121.5,
       "level": "hi",
-      "note": "Shanghai berth waits 2 to 5 days; exclusions expire Jan 9, truce Jan 10."
+      "note": "1.5M TEU stuck in North Asia; truce now to July 10, but exclusions still end Jan 9."
     },
     {
       "name": "India / Nhava Sheva",
       "lat": 18.95,
       "lon": 72.95,
       "level": "md",
-      "note": "Generics stay duty-free under Dec 14 deal; 17% rate for other goods still a proposal."
+      "note": "Yard 82% full, delays up to 6 hours; generics stay duty-free under Dec 14 deal."
     },
     {
       "name": "US East Coast ports",
       "lat": 40.67,
       "lon": -74.05,
       "level": "hi",
-      "note": "2 to 4 in. rain tonight through Dec 24; Port Elizabeth gates closed Dec 24 to 27."
+      "note": "Heavy rain, 50 mph gusts today; Port Elizabeth gates closed to Dec 27."
     },
     {
       "name": "Russia / Black Sea",
