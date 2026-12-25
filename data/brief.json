@@ -1,109 +1,109 @@
 {
-  "asof": "2026-12-24",
+  "asof": "2026-12-25",
   "today": [
     {
       "level": "hi",
-      "title": "US and China extend truce to July 10",
-      "text": "Treasury and USTR announced a six-month extension on Dec 23, and China's commerce ministry confirmed it. Neither side listed which measures carry over. The 178 Section 301 exclusions still end Jan 9 until USTR publishes a new notice, and the 12.5% forced-labor duty stays in place.",
-      "src": "Business Upturn, B2BNN and Edge Consultancy, Dec 23 to 24"
+      "title": "Nor'easter due Sunday night into Tuesday",
+      "text": "AccuWeather expects a few inches of rain and 40 to 60 mph gusts, peaking Monday, with 3 to 6 inches of snow in the higher elevations of northeast Pennsylvania. The ground is already saturated, so flooding and outages are more likely. It lands as Port Elizabeth reopens Monday. Saturday and Sunday are dry, so move urgent loads then.",
+      "src": "AccuWeather, Dec 24; APM Terminals"
+    },
+    {
+      "level": "md",
+      "title": "Christmas Eve storm clears, cleanup today",
+      "text": "More than 166,000 customers lost power across the Northeast. Trenton had 2.78 inches of rain. Parts of Routes 1, 17 and 22 in New Jersey flooded on Thursday, and one southbound Garden State Parkway lane was closed for emergency bridge repairs. Some river flood warnings run into Saturday, so check routes before dispatch.",
+      "src": "FOX Weather, ABC7 and CBS New York, Dec 24"
     },
     {
       "level": "hi",
-      "title": "Storm peaks today: flooding and 50 mph gusts",
-      "text": "Flood Watch runs to 7 AM Friday, with 2 to 4 inches forecast. A wind advisory runs to noon, and moderate to major tidal flooding is possible on the Delaware River near the 1 PM high tide. New Jersey is under a state of emergency with no travel ban. Another coastal storm is possible Monday, when Port Elizabeth reopens.",
-      "src": "CBS Philadelphia, Dec 24; FOX 29, Dec 23"
+      "title": "Two missing after tanker strike off Oman",
+      "text": "The tanker Al Tarf was hit at anchor off Oman on Thursday, leaving two Indian seafarers missing and three injured. Another tanker reported an attack off Khasab while leaving Hormuz, with its crew safe. Iran claims 14 vessels have hit mines in two days; the US rejects that and it is not independently verified.",
+      "src": "Gulf News, Dec 25"
     },
     {
       "level": "hi",
-      "title": "Casualties in tanker strike off Oman",
-      "text": "UKMTO reported multiple casualties after a projectile hit a tanker anchored 22 nautical miles north of Sohar this morning. A separate strike near Shinas hit a tug, with its crew safe. Drones also hit three tankers off Basra on Dec 23.",
-      "src": "Gulf News and Asharq Al-Awsat, Dec 24; Global Oil Shock, Dec 23"
+      "title": "Truce extended, but waivers still lapse",
+      "text": "The July 10 truce date has not yet moved the measures under it. China's tariff waivers for some US goods end Dec 31, the 178 US exclusions Jan 9, and the pause on China's rare earth controls Jan 10. Last time, the US exclusion extension was published a day after the old end date.",
+      "src": "Tech Times, Dec 25"
     },
     {
       "level": "md",
-      "title": "Oil gives back its gains",
-      "text": "Brent settled at $90.65 on Dec 23, down $3.25 (3.5%), and WTI at $81.29, after Trump played down an immediate strike on Iran. Brent was near $89.86 early today. That eases the pressure on diesel, but the new tanker attacks could reverse it.",
-      "src": "Global Oil Shock, Dec 23; Eastern Herald, Dec 24"
+      "title": "Oil flat into the holiday",
+      "text": "Brent settled at $90.80 on Dec 24, up 15 cents, and WTI at $80.93, down 36 cents. Markets are closed today and reopen Monday. Traders are looking past the Gulf attacks because exports are almost back to pre-war levels and US crude stocks rose.",
+      "src": "The Company Chronicle and The Circuitry, Dec 24"
     },
     {
       "level": "md",
-      "title": "Asian congestion ties up ships",
-      "text": "About 1.5 million TEU of capacity is stuck in North Asia, a third of global congestion. Carriers are quoting $6,500 to $7,000 per 40ft from Shanghai to North Europe for January, against a $4,859 spot rate. Book pre-Lunar New Year cargo early; the holiday is Feb 6.",
-      "src": "The Loadstar, Dec 23"
-    },
-    {
-      "level": "md",
-      "title": "Cargo theft window: Dec 26 to 30",
-      "text": "Those five days account for 52% of reported holiday thefts from 2021 to 2025. Thieves send look-alike emails that change the delivery address. Confirm any change by calling a phone number already on file, and know where loaded trailers are parked.",
-      "src": "Verisk CargoNet, Dec 21"
+      "title": "Chip export bill could strain the China truce",
+      "text": "Congress passed the Export Controls Modernization Act unanimously, and President Trump has until Jan 1 to act on it. China has promised countermeasures, and Reuters reports it is weighing wider rare earth curbs. No direct pharma measure is named, but it is a risk to China-origin inputs.",
+      "src": "Tech Times, Dec 25; Washington Times, Dec 22"
     }
   ],
   "standing": [
     {
       "level": "hi",
-      "title": "Storm, holiday closures and tight trucking",
-      "text": "Heavy rain and gusts to 50 mph in PA and NJ today; Flood Watch to 7 AM Dec 25. Another coastal storm is possible Dec 28. Port Elizabeth gates closed Dec 24 to 27 and Dec 31 to Jan 3. Truckload rejections were 16.47% and spot rates a record $3.81 per mile as of Dec 22. Cargo theft risk is highest Dec 26 to 30."
+      "title": "Nor'easter Monday, holiday closures, tight trucking",
+      "text": "A nor'easter is due Sunday night into Tuesday with a few inches of rain and 40 to 60 mph gusts, after the Dec 24 storm flooded NJ roads. Port Elizabeth gates are closed to Dec 27 and again Dec 31 to Jan 3. Truckload rejections were 16.47% and spot rates a record $3.81 per mile as of Dec 22. Cargo theft risk is highest Dec 26 to 30."
     },
     {
       "level": "hi",
       "title": "Tariffs: China truce, India deal, Section 301",
-      "text": "The US-China truce now runs to July 10, but the 178 China exclusions still expire Jan 9 unless USTR publishes an extension. China pays 12.5% under the forced-labor action and India 10% on non-exempt goods. The India interim deal (Dec 14) caps its proposed Section 301 rate at 17% and keeps generics duty-free; final text pending. Excess-capacity comments close Jan 5, hearings Jan 25."
+      "text": "The US-China truce now runs to July 10, but the 178 China exclusions still expire Jan 9 and China's waivers for some US goods end Dec 31 unless extended. China pays 12.5% under the forced-labor action and India 10% on non-exempt goods. The India interim deal (Dec 14) caps its proposed Section 301 rate at 17% and keeps generics duty-free; final text not yet signed. Excess-capacity comments close Jan 5, hearings Jan 25."
     },
     {
       "level": "hi",
       "title": "Persian Gulf, Hormuz and Gulf of Oman attacks",
-      "text": "A tanker strike off Sohar, Oman caused multiple casualties on Dec 24. Ships were also hit off Shinas, Fujairah and Basra this week. Hormuz crossings fell to 126 last week, down 41% from the week before (Kpler). The US blockade of Iranian ports continues."
+      "text": "Two seafarers are missing after a Dec 24 tanker strike off Oman, and another tanker reported an attack off Khasab. Ships were also hit off Fujairah and Basra this week. Hormuz crossings fell to 126 last week, down 41% from the week before (Kpler). Iran's claims of mine strikes are unverified. The US blockade of Iranian ports continues."
     },
     {
       "level": "hi",
       "title": "Ocean transit times and reliability",
-      "text": "China to US transits averaged 44.4 days in November, 11 days slower than a year ago (Flexport). Global on-time arrivals 22% in November, lowest since 2022 (Xeneta). Build buffer into Asia-origin API and component lead times."
+      "text": "China to US transits averaged 44.4 days in November, 11 days slower than a year ago (Flexport). Only 48.2% of ships arrived on time in November, and late ones averaged 5.86 days behind (Sea-Intelligence). Asian port congestion is tying up 1.5 million TEU. Build buffer into Asia-origin API and component lead times."
     },
     {
       "level": "md",
       "title": "Red Sea and Suez reopening",
-      "text": "Suez carried half of east-west container traffic from Nov 22 to Dec 6, up from 29% in September (Windward). Maersk and Hapag-Lloyd are moving more services back, with AE1 due Jan 14. Risk: the Houthis claim strikes on Jeddah and Jazan ports, which the Saudi coalition has not confirmed. No major line had suspended Jeddah calls as of Dec 23."
+      "text": "Suez carried half of east-west container traffic from Nov 22 to Dec 6, up from 29% in September (Windward). Maersk and Hapag-Lloyd are moving more services back, with AE1 due Jan 14. Risk: the Houthis claimed another strike on Jazan port on Dec 24, and Saudi forces intercepted a missile and a drone on Dec 24 and 25. No major line had suspended Jeddah calls as of Dec 23."
     },
     {
       "level": "md",
       "title": "Customs: importer of record rule Jan 5",
-      "text": "Entries must declare US or foreign importer status from Jan 5, with warnings only until May 5. CBP plans to delay the CTPAT-validated broker requirement for foreign importers to July 27, 2028, but brokers without validation must apply for CTPAT by Jan 31. The brokers' lawsuit continues."
+      "text": "Entries must declare US or foreign importer status from Jan 5, with warnings only until May 5. CBP plans to delay the CTPAT-validated broker requirement for foreign importers to July 27, 2028, but brokers without validation must apply for CTPAT by Jan 31. The brokers' request for an injunction is pending, with the court expected to take up the case in January."
     },
     {
       "level": "md",
-      "title": "Fuel: oil near $90, diesel $4.79",
-      "text": "Brent settled at $90.65 on Dec 23, down 3.5%, ending a five-day rise. EIA diesel was $4.786 on Dec 21, down 22.9 cents in a week but $1.24 above a year ago; Central Atlantic $5.469. Next EIA update is due next week."
+      "title": "Fuel: oil near $91, diesel $4.79",
+      "text": "Brent settled at $90.80 on Dec 24, little changed after a 3.5% drop on Dec 23. Oil trading resumes Dec 28. EIA diesel was $4.786 on Dec 21, down 22.9 cents in a week but $1.24 above a year ago; Central Atlantic $5.469. The next EIA update is due next week."
     },
     {
       "level": "md",
       "title": "Europe ports and export controls",
-      "text": "Rotterdam feeders and barges run 48 to 72 hours late after a pipeline fire; Antwerp yard is 95% full; Maersk and CMA CGM are skipping Southampton on some services until April 1. The US added 47 entities in 12 countries to the Entity List on Dec 18, including firms in China, Singapore, Taiwan and the UAE. Rescreen suppliers and forwarders."
+      "text": "Rotterdam feeders and barges run 48 to 72 hours late after a pipeline fire, and low Rhine water is adding barge surcharges. Antwerp yard is 95% full; Maersk and CMA CGM are skipping Southampton on some services until April 1. The US added 47 entities in 12 countries to the Entity List on Dec 18, including firms in China, Singapore, Taiwan and the UAE. Rescreen suppliers and forwarders."
     }
   ],
   "dates": [
     [
-      "2026-12-22",
-      "Joint status report in importer of record lawsuit"
-    ],
-    [
-      "2026-12-23",
-      "BIS savings clause ends"
-    ],
-    [
-      "2026-12-24",
-      "Flood Watch to 7 AM Dec 25; Port Elizabeth (APM) gates closed, reopen Dec 28"
-    ],
-    [
       "2026-12-27",
       "Panama Canal Neopanamax draft cut to 14.94 m"
+    ],
+    [
+      "2026-12-28",
+      "Port Elizabeth (APM) reopens; nor'easter peaks; oil trading resumes"
     ],
     [
       "2026-12-30",
       "EU Deforestation Regulation applies"
     ],
     [
+      "2026-12-31",
+      "China's tariff waivers for some US goods end; Port Elizabeth gates closed, reopen Jan 4"
+    ],
+    [
       "2027-01-01",
       "January carrier rate increases take effect"
+    ],
+    [
+      "2027-01-01",
+      "Trump deadline to act on chip export controls bill"
     ],
     [
       "2027-01-05",
@@ -111,7 +111,7 @@
     ],
     [
       "2027-01-09",
-      "178 China Section 301 exclusions expire unless extended"
+      "178 China Section 301 exclusions expire unless extended; pause on US port fees ends"
     ],
     [
       "2027-01-14",

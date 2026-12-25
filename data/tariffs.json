@@ -1,12 +1,12 @@
 {
-  "asof": "2026-12-24",
+  "asof": "2026-12-25",
   "rows": [
     {
       "c": "India",
       "k": "Generic finished drugs",
       "v": "0% added",
       "level": "lo",
-      "why": "Exempt from 301 forced-labor and 232 pharma; India deal keeps 0%. Trump's July plan for 100% from Aug 2028 is not formalized"
+      "why": "Exempt from 301 forced-labor and 232 pharma; India deal keeps 0% once signed. Trump's July plan for 100% from Aug 2028 is not formalized"
     },
     {
       "c": "India",
@@ -44,12 +44,12 @@
     },
     {
       "d": "2027-01-09",
-      "t": "178 China Section 301 exclusions expire unless USTR publishes an extension. The Dec 23 truce extension to July 10 did not mention them."
+      "t": "178 China Section 301 exclusions expire unless USTR publishes an extension. None published as of Dec 24; the last one came out a day after the old end date."
     },
     {
       "d": "2027-01-25",
       "t": "Section 301 excess-capacity hearings begin. China could face up to 20% on most goods, net of the 12.5% forced-labor duty; India 17% with its trade deal."
     }
   ],
-  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Sandler Travis, Thompson Hine, American Action Forum, GTRI via Business Standard, Supply Chain Dive; truce extension from Business Upturn, B2BNN and Edge Consultancy, Dec 23 to 24). India interim deal announced Dec 14; final text and rates pending. Confirm HTS-level treatment with your customs broker."
+  "note": "Summary from law-firm, government and trade-press notices (Morgan Lewis, Covington, Baker Donelson, Sandler Travis, Thompson Hine, American Action Forum, GTRI via Business Standard, Supply Chain Dive; truce extension from Business Upturn, B2BNN and Edge Consultancy, Dec 23 to 24; measure end dates from the USTR notice and Tech Times, Dec 25). India interim deal announced Dec 14; final text not yet signed (PIB, Citeline). Confirm HTS-level treatment with your customs broker."
 }

@@ -1,12 +1,12 @@
 {
-  "asof": "2026-12-24",
+  "asof": "2026-12-25",
   "items": [
     {
       "name": "Red Sea / Bab el-Mandeb",
       "lat": 12.6,
       "lon": 43.3,
       "level": "md",
-      "note": "Houthis claim hits on Jeddah and Jazan ports, unconfirmed; no major line has left Jeddah."
+      "note": "Houthis claim a new Jazan port strike Dec 24; no major line has left Jeddah."
     },
     {
       "name": "Suez Canal",
@@ -20,14 +20,14 @@
       "lat": 26.6,
       "lon": 56.3,
       "level": "hi",
-      "note": "Casualties in Dec 24 tanker strike off Oman; Hormuz crossings down 41% last week."
+      "note": "Two missing after Dec 24 tanker strike off Oman; Hormuz crossings down 41% last week."
     },
     {
       "name": "North Europe / UK ports",
       "lat": 51.95,
       "lon": 1.3,
       "level": "md",
-      "note": "Rotterdam feeders 48 to 72h late; Antwerp 95% full; some services skip Southampton."
+      "note": "Rotterdam feeders 48 to 72h late; Antwerp 95% full; low Rhine water adds barge fees."
     },
     {
       "name": "North Atlantic weather",
@@ -41,7 +41,7 @@
       "lat": 31.2,
       "lon": 121.5,
       "level": "hi",
-      "note": "1.5M TEU stuck in North Asia; truce now to July 10, but exclusions still end Jan 9."
+      "note": "1.5M TEU stuck in North Asia; truce to July 10, but exclusions still end Jan 9."
     },
     {
       "name": "India / Nhava Sheva",
@@ -55,7 +55,7 @@
       "lat": 40.67,
       "lon": -74.05,
       "level": "hi",
-      "note": "Heavy rain, 50 mph gusts today; Port Elizabeth gates closed to Dec 27."
+      "note": "Port Elizabeth gates reopen Dec 28 as a nor'easter brings 40 to 60 mph gusts."
     },
     {
       "name": "Russia / Black Sea",
